@@ -11,15 +11,15 @@ window.AFYALISHE_MOTION_CONFIG = {
   // Global Motion Master Switch (set false to disable all 3D motion)
   enabled: true,
 
-  // Custom Cursor (small Lime Green dot with trailing elastic ring)
+  // Custom Cursor disabled sitewide (native OS cursor only)
   customCursor: {
-    enabled: true,
+    enabled: false,
     dotColor: '#7AC143',
     ringColor: 'rgba(122, 193, 67, 0.7)',
     dotSize: 8,
     ringSize: 38,
-    damping: 0.18,          // Spring responsiveness (0.05 to 0.3)
-    hideOnTouch: true,      // Automatically disables on touchscreens
+    damping: 0.18,
+    hideOnTouch: true,
   },
 
   // Magnetic Buttons (primary buttons pull slightly within radius)
