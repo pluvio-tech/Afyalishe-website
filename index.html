@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Afyalishe Wellness | Food as Medicine — Probiotic Drinks, Chia & Herbal Teas</title>
-  
-  <meta name="description" content="AFYALISHE WELLNESS LTD, Kenya. Natural, innovative functional foods promoting vitality and wellbeing. Yacon prebiotics, Chia yoghurt, cold-pressed chia oil, and hibiscus herbal teas free from artificial additives.">
+  <title>Afyalishe Wellness | Food as Medicine — Kenyan Functional Foods</title>
+
+  <meta name="description" content="AFYALISHE WELLNESS LTD, Nyeri, Kenya. Natural functional foods promoting vitality and wellbeing: cold-pressed Chia Oil, Yacon Probiotics, Hibiscus Herbal Teas, and Artisan Granola.">
   <meta name="author" content="AFYALISHE WELLNESS LTD">
-  
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://afyalishewellness.co.ke/">
   <meta property="og:title" content="Afyalishe Wellness | Food as Medicine — Premium Kenyan Functional Foods">
-  <meta property="og:description" content="Natural, innovative food products that promote vitality and wellbeing, all free from artificial additives. Crafted in Nyeri, Kenya.">
+  <meta property="og:description" content="Natural food products promoting vitality and wellbeing, free from artificial additives. Crafted in Nyeri, Kenya.">
   <meta property="og:image" content="assets/images/logo.png">
 
-  <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,30 +34,28 @@
   }
   </script>
 
-  <!-- Preconnect Google Fonts -->
+  <!-- Fonts: Display (League Spartan) + Body/UI (Hanken Grotesk) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/3d-motion.css?v=4">
   <link rel="stylesheet" href="assets/css/pages.css">
-  <link rel="stylesheet" href="assets/css/micha-carousel.css?v=2">
+  <link rel="stylesheet" href="assets/css/motionsites-hero.css?v=1">
   <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=1">
 </head>
-<body>
+<body class="page-cinematic-home">
 
-  <!-- Sticky Header -->
+  <!-- Sticky Transparent-to-Glass Header -->
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="header-logo" aria-label="Afyalishe Wellness Home">
         <img src="assets/images/logo.png" alt="Afyalishe Wellness">
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="nav-desktop" aria-label="Main Navigation">
         <a href="index.html" class="nav-link active">Home</a>
         <a href="shop.html" class="nav-link">Shop</a>
@@ -69,24 +66,23 @@
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
-      <!-- Actions -->
       <div class="header-actions">
         <button class="icon-btn btn-open-search" aria-label="Search products" title="Search products">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </button>
 
-        <a href="checkout.html" class="icon-btn" aria-label="My Account" title="My Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <a href="checkout.html" class="icon-btn" aria-label="Checkout" title="Checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </a>
 
         <button class="icon-btn icon-btn-cart btn-open-cart" aria-label="View Inquiry Bag" title="Inquiry Bag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -105,10 +101,10 @@
 
   <!-- Mobile Drawer Navigation -->
   <div class="cart-overlay mobile-nav-overlay"></div>
-  <aside class="cart-drawer-panel mobile-nav-drawer" style="right: -320px; max-width: 300px;">
+  <aside class="cart-drawer-panel mobile-nav-drawer" style="right: -320px; max-width: 300px;" aria-label="Mobile Navigation">
     <div class="cart-drawer-head">
       <h3 style="font-size: 17px;">Menu</h3>
-      <button class="cart-stepper-btn mobile-nav-close" onclick="document.querySelector('.mobile-nav-drawer').classList.remove('open'); document.querySelector('.mobile-nav-overlay').classList.remove('open');">&times;</button>
+      <button class="cart-stepper-btn mobile-nav-close" aria-label="Close navigation" onclick="document.querySelector('.mobile-nav-drawer').classList.remove('open'); document.querySelector('.mobile-nav-overlay').classList.remove('open');">&times;</button>
     </div>
     <nav style="display: flex; flex-direction: column; padding: 20px; gap: 14px;">
       <a href="index.html" class="nav-link active" style="font-size: 17px;">Home</a>
@@ -125,203 +121,351 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         HERO SHOWCASE: MICHA.ASIA INSPIRED MID-FRAME PRODUCT CAROUSEL
+         CINEMATIC FULL-VIEWPORT PRODUCT SLIDER HERO (Smoothie Slider Blueprint)
          ==================================================================== -->
-    <section class="micha-hero" id="micha-hero" data-family="chia" aria-label="Afyalishe Product Showcase">
-      <div class="micha-stage-grid">
-        <!-- Left Column: Tagline, Intro Headline & Primary CTA -->
-        <div class="micha-intro-col">
-          <span class="micha-tagline">Food as medicine</span>
-          <h1 class="micha-headline">
-            Cold-pressed chia oil, living kefir, and whole hibiscus teas grown in Nyeri.
-          </h1>
-          <p class="micha-intro-copy">
-            We're all about natural innovative food products that promote vitality and wellbeing. Free from artificial additives — direct from Mount Kenya smallholder farms.
-          </p>
-          <div class="micha-intro-actions">
-            <a href="shop.html" class="btn btn-primary" data-magnetic="true">
-              <span>Shop All 11 Products</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="where-to-buy.html" class="micha-stockist-link">
-              <span>Find 24 stockists</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+    <section class="ms-hero" id="ms-hero" aria-label="Afyalishe Signature Product Lines">
+      <div class="ms-grain" aria-hidden="true"></div>
+
+      <!-- Fixed Overlay UI Chrome -->
+      <div class="ms-ui">
+        <div class="ms-tabs-wrap">
+          <div class="ms-tabs" role="tablist" aria-label="Select product family">
+            <button type="button" class="ms-tab" role="tab" aria-current="true">Chia</button>
+            <button type="button" class="ms-tab" role="tab" aria-current="false">Yacon</button>
+            <button type="button" class="ms-tab" role="tab" aria-current="false">Hibiscus</button>
+            <button type="button" class="ms-tab" role="tab" aria-current="false">Granola</button>
+            <span class="ms-tab-line" aria-hidden="true"></span>
           </div>
         </div>
 
-        <!-- Center Column: Single Mid-Frame Product Stage -->
-        <div class="micha-center-col">
-          <div class="micha-bg-word" id="micha-bg-word" aria-hidden="true">CHIA OIL</div>
+        <div class="ms-caption">
+          <div class="ms-caption-meta" id="ms-caption-meta">01 / 04 · Food as medicine</div>
+          <h1 class="ms-caption-title" id="ms-caption-title">Chia Oil</h1>
+          <p class="ms-caption-sub" id="ms-caption-sub">100 ml · 60 ml · 30 ml — Consume one tablespoon daily</p>
+        </div>
 
-          <div class="micha-product-stage" id="micha-product-stage" role="region" aria-label="Mid-Frame Product Carousel (Drag or Use Arrows)">
-            <div class="micha-botanical-burst" id="micha-botanical-burst" aria-hidden="true"></div>
+        <div class="ms-controls-dock">
+          <button type="button" class="ms-nav-arrow" id="ms-prev-btn" aria-label="Previous product line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
 
-            <button type="button" class="micha-arrow micha-arrow-prev" id="micha-prev" aria-label="Previous product">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-
-            <div class="micha-product-viewport has-cutout" id="micha-product-viewport" title="Click to toggle product info pop-up">
-              <img src="assets/products/chia-oil.png" alt="Chia Oil" class="micha-product-img is-cutout" id="micha-active-img" draggable="false" style="--img-shift-x: 0%; --img-scale: 1.18; --img-clip: inset(0% 38% 12% 37% round 24px);">
-              <div class="micha-ground-shadow" aria-hidden="true"></div>
-            </div>
-
-            <button type="button" class="micha-arrow micha-arrow-next" id="micha-next" aria-label="Next product">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
-
-          <div class="micha-center-controls">
-            <div class="micha-counter-row">
-              <span class="micha-counter-num" id="micha-counter-num">01 / 11</span>
-              <span class="micha-counter-name" id="micha-counter-name">Chia Oil</span>
-            </div>
-            <div class="micha-dots" id="micha-dots" role="tablist" aria-label="Select product"></div>
-            <button type="button" class="micha-info-toggle" id="micha-info-toggle" aria-expanded="true" aria-controls="micha-info-popup">
+          <a href="product.html?id=chia-oil" class="ms-shop-cta" id="ms-shop-cta">
+            <span id="ms-shop-cta-label">Shop Chia</span>
+            <span class="ms-shop-cta-disc" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
-              <span id="micha-info-toggle-label">Hide Info</span>
-            </button>
-          </div>
-        </div>
+            </span>
+          </a>
 
-        <!-- Right Column: Interactive Side Info Pop-Up -->
-        <div class="micha-popup-col">
-          <aside class="micha-info-popup is-open" id="micha-info-popup" aria-live="polite" aria-label="Active Product Details">
-            <div class="micha-popup-top">
-              <span class="micha-popup-family" id="micha-popup-family">Chia Range</span>
-              <button type="button" class="micha-popup-close" id="micha-popup-close" aria-label="Close product info pop-up">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-
-            <h3 class="micha-popup-title" id="micha-popup-title">Chia Oil</h3>
-            <div class="micha-popup-sizes" id="micha-popup-sizes">Available in 100 ml · 60 ml · 30 ml</div>
-            <div class="micha-popup-flavours" id="micha-popup-flavours" hidden></div>
-
-            <p class="micha-popup-desc" id="micha-popup-desc">
-              Cold-pressed virgin extraction rich in heart-friendly ALA Omega-3 fatty acids, antioxidants, and essential lipids.
-            </p>
-
-            <p class="micha-popup-use" id="micha-popup-use">
-              Suggested use: consume one tablespoon daily
-            </p>
-
-            <div class="micha-popup-actions">
-              <a href="https://wa.me/254759561657?text=Hello%20Afyalishe%20Wellness%2C%20I%20would%20like%20to%20order%20Chia%20Oil%20(100%20ml%20%C2%B7%2060%20ml%20%C2%B7%2030%20ml)." target="_blank" rel="noopener noreferrer" class="micha-wa-cta" id="micha-popup-wa">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.04 2a9.91 9.91 0 0 0-8.59 14.86L2.05 22l5.25-1.38A9.91 9.91 0 1 0 12.04 2zm4.52 13.31c-.25-.13-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.96-.15.17-.3.19-.55.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.13.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/>
-                </svg>
-                <span>Order on WhatsApp</span>
-              </a>
-              <a href="product.html?id=chia-oil" class="micha-details-link" id="micha-popup-details">
-                <span>View Product Details</span>
-              </a>
-            </div>
-          </aside>
+          <button type="button" class="ms-nav-arrow" id="ms-next-btn" aria-label="Next product line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <!-- Bottom 4-Family Colour-Blocked Switcher Bar -->
-      <nav class="micha-family-bar" aria-label="Product Family Switcher">
-        <button type="button" class="micha-family-tab is-active" data-family="chia" aria-pressed="true">
-          <span>Chia Range</span>
-          <span class="micha-family-count">04</span>
-        </button>
-        <button type="button" class="micha-family-tab" data-family="hibiscus" aria-pressed="false">
-          <span>Hibiscus Teas</span>
-          <span class="micha-family-count">03</span>
-        </button>
-        <button type="button" class="micha-family-tab" data-family="yacon" aria-pressed="false">
-          <span>Yacon Probiotics</span>
-          <span class="micha-family-count">03</span>
-        </button>
-        <button type="button" class="micha-family-tab" data-family="granola" aria-pressed="false">
-          <span>Granola</span>
-          <span class="micha-family-count">01</span>
-        </button>
-      </nav>
+      <!-- SLIDE 1: CHIA RANGE -->
+      <article class="ms-slide is-active" data-product="chia" aria-label="Chia Range">
+        <div class="ms-frame">
+          <div class="ms-layer ms-layer-word">
+            <div class="ms-word" aria-hidden="true">CHIA</div>
+          </div>
+          <div class="ms-layer ms-layer-shadow">
+            <div class="ms-shadow-ellipse" style="left: calc(350 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(150 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(720 * var(--ms-u)); top: calc(722 * var(--ms-u)); width: calc(290 * var(--ms-u)); height: calc(32 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(1090 * var(--ms-u)); top: calc(658 * var(--ms-u)); width: calc(150 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+          </div>
+          <div class="ms-layer ms-layer-bottle">
+            <a href="product.html?id=chia-oil" class="ms-bottle-link" style="left: calc(622.5 * var(--ms-u)); top: calc(156 * var(--ms-u)); width: calc(195 * var(--ms-u)); height: calc(558 * var(--ms-u));" aria-label="View Cold-Pressed Chia Oil details">
+              <img src="assets/products/hero/chia-oil-hero.png" alt="Afyalishe Organic Cold-Pressed Chia Oil bottle" class="ms-bottle-img" draggable="false">
+            </a>
+          </div>
+          <div class="ms-layer ms-layer-botanical" aria-hidden="true">
+            <div class="ms-piece" style="--px: 382; --py: 178; --pw: 96; --ph: 96; --prot: -14deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="22" ry="34" fill="#2A2623"/><ellipse cx="44" cy="42" rx="7" ry="13" fill="rgba(255,255,255,0.22)"/><circle cx="54" cy="60" r="3" fill="#8C7E72"/><circle cx="43" cy="56" r="2.5" fill="#B6A899"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 964; --py: 214; --pw: 112; --ph: 112; --prot: 18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 8 C66 36, 82 54, 82 70 A32 32 0 1 1 18 70 C18 54, 34 36, 50 8 Z" fill="#E6B23C"/><path d="M36 62 C36 48, 44 36, 50 26" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 296; --py: 472; --pw: 124; --ph: 124; --prot: -18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M18 78 C20 34, 52 16, 86 20 C84 56, 62 82, 18 78 Z" fill="#2D5A1E"/><path d="M22 76 L76 28" stroke="#A6D975" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1090; --py: 446; --pw: 106; --ph: 106; --prot: 26deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="20" ry="30" fill="#E3DDD5"/><ellipse cx="45" cy="44" rx="8" ry="12" fill="#FFFFFF" opacity="0.6"/><circle cx="56" cy="56" r="3" fill="#7D7469"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 946; --py: 590; --pw: 116; --ph: 116; --prot: 12deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M22 76 C24 38, 50 20, 82 24 C80 56, 60 78, 22 76 Z" fill="#3F7A28"/><path d="M26 72 L72 30" stroke="#BDE88F" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="ms-layer ms-layer-corner" aria-hidden="true">
+            <div class="ms-piece" style="--px: -24; --py: 580; --pw: 220; --ph: 220; --prot: 16deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M18 78 C20 34, 52 16, 86 20 C84 56, 62 82, 18 78 Z" fill="#224916"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1272; --py: 46; --pw: 190; --ph: 190; --prot: -24deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="24" ry="36" fill="#2A2623"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: YACON PROBIOTICS -->
+      <article class="ms-slide" data-product="yacon" aria-label="Yacon Probiotics">
+        <div class="ms-frame">
+          <div class="ms-layer ms-layer-word">
+            <div class="ms-word" aria-hidden="true">YACON</div>
+          </div>
+          <div class="ms-layer ms-layer-shadow">
+            <div class="ms-shadow-ellipse" style="left: calc(355 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(150 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(720 * var(--ms-u)); top: calc(714 * var(--ms-u)); width: calc(300 * var(--ms-u)); height: calc(32 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(1085 * var(--ms-u)); top: calc(658 * var(--ms-u)); width: calc(150 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+          </div>
+          <div class="ms-layer ms-layer-bottle">
+            <a href="product.html?id=yacon-probiotic-immune-boost" class="ms-bottle-link" style="left: calc(607.5 * var(--ms-u)); top: calc(174 * var(--ms-u)); width: calc(225 * var(--ms-u)); height: calc(535 * var(--ms-u));" aria-label="View Yacon Probiotic Immune Boost details">
+              <img src="assets/products/hero/yacon-immune-hero.png" alt="Afyalishe Herbal Probiotic Immune Boost Fermented With Yacon Root" class="ms-bottle-img" draggable="false">
+            </a>
+          </div>
+          <div class="ms-layer ms-layer-botanical" aria-hidden="true">
+            <div class="ms-piece" style="--px: 380; --py: 170; --pw: 112; --ph: 112; --prot: -10deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#F2C96B" stroke="#7A4419" stroke-width="6"/><circle cx="50" cy="50" r="14" fill="#F9DF9B"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 966; --py: 218; --pw: 108; --ph: 108; --prot: 18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 10 C68 38, 82 54, 82 70 A32 32 0 1 1 18 70 C18 54, 32 38, 50 10 Z" fill="#6D320F"/><path d="M36 62 C36 48, 44 36, 50 26" stroke="rgba(255,220,175,0.45)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 294; --py: 472; --pw: 132; --ph: 132; --prot: -16deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M16 58 C24 30, 62 24, 86 42 C78 68, 38 78, 16 58 Z" fill="#8C4E1F"/><ellipse cx="64" cy="48" rx="18" ry="11" fill="#E8B95B"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1088; --py: 458; --pw: 112; --ph: 112; --prot: 22deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M22 76 C24 38, 50 20, 82 24 C80 56, 60 78, 22 76 Z" fill="#467E2B"/><path d="M26 72 L72 30" stroke="#B7E489" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 954; --py: 590; --pw: 118; --ph: 118; --prot: -20deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#F2C96B" stroke="#7A4419" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="#FFF0C2"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="ms-layer ms-layer-corner" aria-hidden="true">
+            <div class="ms-piece" style="--px: -20; --py: 580; --pw: 220; --ph: 220; --prot: 14deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#E8B95B" stroke="#6D320F" stroke-width="6"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1272; --py: 44; --pw: 190; --ph: 190; --prot: -20deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M20 78 C22 36, 54 18, 86 22 C84 56, 62 80, 20 78 Z" fill="#35681F"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: HIBISCUS TEAS -->
+      <article class="ms-slide" data-product="hibiscus" aria-label="Hibiscus Herbal Teas">
+        <div class="ms-frame">
+          <div class="ms-layer ms-layer-word">
+            <div class="ms-word" aria-hidden="true">HIBISCUS</div>
+          </div>
+          <div class="ms-layer ms-layer-shadow">
+            <div class="ms-shadow-ellipse" style="left: calc(345 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(155 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(720 * var(--ms-u)); top: calc(694 * var(--ms-u)); width: calc(340 * var(--ms-u)); height: calc(34 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(1095 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(155 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+          </div>
+          <div class="ms-layer ms-layer-bottle">
+            <a href="product.html?id=hibiscus-herbal-blend" class="ms-bottle-link" style="left: calc(560 * var(--ms-u)); top: calc(196 * var(--ms-u)); width: calc(320 * var(--ms-u)); height: calc(480 * var(--ms-u));" aria-label="View Hibiscus Herbal Blend Teabags details">
+              <img src="assets/products/hero/hibiscus-hero.png" alt="Afyalishe Hibiscus Herbal Blend 25 Teabags" class="ms-bottle-img" draggable="false">
+            </a>
+          </div>
+          <div class="ms-layer ms-layer-botanical" aria-hidden="true">
+            <div class="ms-piece" style="--px: 374; --py: 162; --pw: 122; --ph: 122; --prot: -12deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="18" fill="#8E1238"/><circle cx="69" cy="44" r="18" fill="#A81744"/><circle cx="62" cy="67" r="18" fill="#7D0E30"/><circle cx="38" cy="67" r="18" fill="#9D163F"/><circle cx="31" cy="44" r="18" fill="#B51E4D"/><circle cx="50" cy="50" r="8" fill="#F6C84C"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 970; --py: 212; --pw: 112; --ph: 112; --prot: 20deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 12 C68 30, 74 58, 52 86 C32 62, 34 32, 50 12 Z" fill="#7C0F31"/><path d="M50 24 L50 76" stroke="#DF5E89" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 292; --py: 468; --pw: 132; --ph: 132; --prot: -18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M18 78 C24 34, 52 16, 86 20 C84 56, 62 82, 18 78 Z" fill="#2E6822"/><path d="M22 76 L76 28" stroke="#9EE07A" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1096; --py: 452; --pw: 114; --ph: 114; --prot: 24deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="17" fill="#D1265A"/><circle cx="68" cy="44" r="17" fill="#B91D4D"/><circle cx="61" cy="66" r="17" fill="#9A143E"/><circle cx="39" cy="66" r="17" fill="#B91D4D"/><circle cx="32" cy="44" r="17" fill="#D93267"/><circle cx="50" cy="50" r="7" fill="#FAD25A"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 966; --py: 582; --pw: 120; --ph: 120; --prot: 10deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 14 C68 34, 72 60, 50 86 C30 62, 32 34, 50 14 Z" fill="#9A143E"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="ms-layer ms-layer-corner" aria-hidden="true">
+            <div class="ms-piece" style="--px: -20; --py: 575; --pw: 230; --ph: 230; --prot: 12deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="18" fill="#7D0E30"/><circle cx="69" cy="44" r="18" fill="#8E1238"/><circle cx="62" cy="67" r="18" fill="#6E0A28"/><circle cx="38" cy="67" r="18" fill="#7D0E30"/><circle cx="31" cy="44" r="18" fill="#8E1238"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1272; --py: 42; --pw: 196; --ph: 196; --prot: -18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M18 78 C20 34, 52 16, 86 20 C84 56, 62 82, 18 78 Z" fill="#224D18"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4: ARTISAN GRANOLA -->
+      <article class="ms-slide" data-product="granola" aria-label="Artisan Granola">
+        <div class="ms-frame">
+          <div class="ms-layer ms-layer-word">
+            <div class="ms-word" aria-hidden="true">GRANOLA</div>
+          </div>
+          <div class="ms-layer ms-layer-shadow">
+            <div class="ms-shadow-ellipse" style="left: calc(345 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(155 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(720 * var(--ms-u)); top: calc(624 * var(--ms-u)); width: calc(430 * var(--ms-u)); height: calc(36 * var(--ms-u));"></div>
+            <div class="ms-shadow-ellipse" style="left: calc(1095 * var(--ms-u)); top: calc(648 * var(--ms-u)); width: calc(155 * var(--ms-u)); height: calc(22 * var(--ms-u));"></div>
+          </div>
+          <div class="ms-layer ms-layer-bottle">
+            <a href="product.html?id=granola" class="ms-bottle-link" style="left: calc(490 * var(--ms-u)); top: calc(305 * var(--ms-u)); width: calc(460 * var(--ms-u)); height: calc(301 * var(--ms-u));" aria-label="View Artisan Granola details">
+              <img src="assets/products/hero/granola-hero.png" alt="Afyalishe Artisan Granola with plantain, pumpkin seeds & groundnuts" class="ms-bottle-img" draggable="false">
+            </a>
+          </div>
+          <div class="ms-layer ms-layer-botanical" aria-hidden="true">
+            <div class="ms-piece" style="--px: 382; --py: 170; --pw: 112; --ph: 112; --prot: -22deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 12 C68 30, 74 62, 50 88 C26 62, 32 30, 50 12 Z" fill="#466F33"/><path d="M50 22 C60 36, 62 58, 50 78" stroke="#85AF6D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 980; --py: 204; --pw: 120; --ph: 120; --prot: 14deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#F2D485" stroke="#C58B34" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="#F8E2A3"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 288; --py: 472; --pw: 122; --ph: 122; --prot: -14deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="22" ry="33" fill="#D1955A"/><ellipse cx="44" cy="42" rx="7" ry="14" fill="#E8B884"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1094; --py: 454; --pw: 110; --ph: 110; --prot: 28deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 12 C68 30, 74 62, 50 88 C26 62, 32 30, 50 12 Z" fill="#3B5D2A"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 964; --py: 590; --pw: 116; --ph: 116; --prot: -18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="24" ry="34" fill="#C48349"/><ellipse cx="45" cy="42" rx="7" ry="14" fill="#DFAA78"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="ms-layer ms-layer-corner" aria-hidden="true">
+            <div class="ms-piece" style="--px: -20; --py: 580; --pw: 220; --ph: 220; --prot: 18deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#E5BA63" stroke="#9C6118" stroke-width="6"/></svg>
+              </div>
+            </div>
+            <div class="ms-piece" style="--px: 1272; --py: 44; --pw: 192; --ph: 192; --prot: -26deg;">
+              <div class="ms-piece-inner">
+                <svg viewBox="0 0 100 100"><path d="M50 10 C70 30, 76 62, 50 90 C24 62, 30 30, 50 10 Z" fill="#325222"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- ====================================================================
-         VALUE PILLARS: GROUPED WITH SPACING (Rule 8, Rule 12: Consistent SVG)
+         FOOD AS MEDICINE MANIFESTO SHEET (Scroll Word-by-Word Reveal + Stats)
          ==================================================================== -->
-    <section class="section-sm" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <section class="ms-manifesto-sheet" aria-label="Food as medicine manifesto">
       <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;">
+        <div class="ms-manifesto-grid">
           <div>
-            <h4 style="margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Zero Artificial Additives
-            </h4>
-            <p style="font-size: 14px; margin-bottom: 0;">Unadulterated whole botanicals, living probiotic cultures, and pure hydraulic cold-pressed seeds.</p>
+            <span class="ms-manifesto-eyebrow">Nyeri Highlands · Food as Medicine</span>
+            <p class="ms-manifesto-quote" data-highlight-text>
+              We're all about natural innovative food products that promote vitality and wellbeing, completely free from artificial additives.
+            </p>
+            <p class="ms-manifesto-sub">
+              Cold-pressed chia oils, living yacon probiotics, stone-milled sorghum uji, and sun-dried Kenyan roselle harvested with Mount Kenya smallholder growers.
+            </p>
           </div>
-          <div>
-            <h4 style="margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-primary);"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-              Prebiotic & Omega-3 Rich
-            </h4>
-            <p style="font-size: 14px; margin-bottom: 0;">Kenyan yacon root FOS fiber feeds healthy gut microflora alongside heart-friendly ALA fatty acids.</p>
-          </div>
-          <div>
-            <h4 style="margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-primary);"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              Nyeri Highland Harvest
-            </h4>
-            <p style="font-size: 14px; margin-bottom: 0;">Ethically cultivated by regional farming partners in fertile volcanic soils under Mount Kenya.</p>
+
+          <div class="ms-stats-strip" aria-label="Afyalishe metrics">
+            <div>
+              <div class="ms-stat-num">11</div>
+              <div class="ms-stat-label">Functional foods across 4 ranges</div>
+            </div>
+            <div>
+              <div class="ms-stat-num">24</div>
+              <div class="ms-stat-label">Company shops &amp; Kenyan stockists</div>
+            </div>
+            <div>
+              <div class="ms-stat-num">0%</div>
+              <div class="ms-stat-label">Artificial additives or dyes</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         FEATURED PRODUCT COLLECTION (Rule 6, 7, 8, 9, 10)
+         FEATURED PRODUCT COLLECTION (Cursor Spotlight Glow Cards)
          ==================================================================== -->
-    <section class="section" aria-label="Featured Products">
+    <section class="section ms-collection" aria-label="Featured Products">
       <div class="container">
         <div class="section-header">
-          <!-- Rule 9: Concrete headline -->
           <h2>11 Functional Foods Fermented and Milled in Nyeri</h2>
           <p class="section-subtitle">
             Probiotic drinks, cold-pressed seed oils, stone-milled porridge flours, and caffeine-free roselle teas.
           </p>
         </div>
 
-        <!-- 4 Featured Cards Grid -->
         <div class="grid grid-4 grid-products" id="home-featured-products">
-          <!-- Injected dynamically via main.js following all 20 rules -->
+          <!-- Populated dynamically via main.js -->
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
-          <a href="shop.html" class="btn btn-secondary btn-lg" data-magnetic="true">
+          <a href="shop.html" class="btn btn-secondary btn-lg">
             <span>View All 11 Products &amp; Sizes</span>
           </a>
         </div>
       </div>
     </section>
 
-
-
     <!-- ====================================================================
-         DR. MONICA VIDEO & FUNCTIONAL NUTRITION (Rule 6, 9)
+         DR. MONICA VIDEO & FUNCTIONAL NUTRITION
          ==================================================================== -->
-    <section class="section" style="background: #FFFFFF;">
+    <section class="section" style="background: #FFFFFF; position: relative; z-index: 12;">
       <div class="container">
         <div class="section-header">
           <h2>Dr. Monica on Gut Microbiome Health and Whole Foods</h2>
@@ -332,11 +476,11 @@
 
         <div style="max-width: 900px; margin: 0 auto;">
           <div class="video-responsive-wrap" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-md); background: #000;">
-            <iframe 
-              src="https://www.youtube.com/embed/bYVp3EyTkxg" 
-              title="Dr. Monica on Afyalishe Wellness and Food as Medicine" 
+            <iframe
+              src="https://www.youtube.com/embed/bYVp3EyTkxg"
+              title="Dr. Monica on Afyalishe Wellness and Food as Medicine"
               style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
           </div>
@@ -353,15 +497,15 @@
     </section>
 
     <!-- ====================================================================
-         STOCKISTS & WHERE TO BUY (Rule 8, 9, 18)
+         STOCKISTS & INFINITE KENYAN TOWN MARQUEE
          ==================================================================== -->
-    <section class="section">
+    <section class="section" style="background: var(--color-bg-page); position: relative; z-index: 12;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+        <div class="ms-stockist-split">
           <div>
             <h2>Find Afyalishe in 24 Locations &amp; Company Shops Across Kenya</h2>
             <p style="font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-              Visit our physical company shops in <strong>Nyeri Uptown</strong> and <strong>Nakuru</strong>, or pick up fresh Chia Yoghurt, Chia Oil, and herbal teas at partner supermarkets in Nairobi, Juja, Nyahururu, Nanyuki, Naromoru, Meru, Embu, Mweiga, and Chaka.
+              Visit our physical company shops in <strong>Nyeri Uptown</strong> and <strong>Nakuru</strong>, or pick up fresh Chia Yoghurt, Chia Oil, and herbal teas at partner supermarkets across 11 Kenyan towns.
             </p>
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="where-to-buy.html" class="btn btn-primary">Find Your Nearest Location</a>
@@ -369,33 +513,58 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div style="background: #FFFFFF; padding: 14px; border-radius: var(--radius-md); border: 2px solid var(--color-primary);">
-              <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(88,144,56,0.15); color: var(--color-primary); font-weight: 700; display: inline-block; margin-bottom: 4px;">Company Flagship</span>
-              <strong style="color: var(--color-primary); display: block; margin-bottom: 2px;">Nyeri Uptown Shop</strong>
-              <span style="font-size: 12.5px; color: var(--color-text-secondary);">Near Total station, next to former 019 club</span>
+          <div class="ms-stockist-cards">
+            <div style="background: #FFFFFF; padding: 16px; border-radius: var(--radius-md); border: 2px solid var(--color-primary);">
+              <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">Nyeri Uptown Flagship</strong>
+              <span style="font-size: 13px; color: var(--color-text-secondary);">Near Total station, next to former 019 club</span>
             </div>
-            <div style="background: #FFFFFF; padding: 14px; border-radius: var(--radius-md); border: 2px solid var(--color-primary);">
-              <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(88,144,56,0.15); color: var(--color-primary); font-weight: 700; display: inline-block; margin-bottom: 4px;">Company Shop</span>
-              <strong style="color: var(--color-primary); display: block; margin-bottom: 2px;">Nakuru Brand Shop</strong>
-              <span style="font-size: 12.5px; color: var(--color-text-secondary);">Hyrax Business Centre, near Naivas downtown</span>
+            <div style="background: #FFFFFF; padding: 16px; border-radius: var(--radius-md); border: 2px solid var(--color-primary);">
+              <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">Nakuru Brand Shop</strong>
+              <span style="font-size: 13px; color: var(--color-text-secondary);">Hyrax Business Centre, near Naivas downtown</span>
             </div>
-            <div style="background: #FFFFFF; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-              <strong style="color: var(--color-primary); display: block; margin-bottom: 2px;">Juja (5 Stores)</strong>
-              <span style="font-size: 13px; color: var(--color-text-secondary);">Lakewood, Ecomatt, Alkins, County</span>
+            <div style="background: #FFFFFF; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">Nairobi &amp; Juja (8 Stores)</strong>
+              <span style="font-size: 13px; color: var(--color-text-secondary);">Mkulima, Jambo, Skyhome, Lakewood, Ecomatt</span>
             </div>
-            <div style="background: #FFFFFF; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-              <strong style="color: var(--color-primary); display: block; margin-bottom: 2px;">Nanyuki &amp; Nyahururu</strong>
-              <span style="font-size: 13px; color: var(--color-text-secondary);">Chieni Metro, JMart Bargain</span>
+            <div style="background: #FFFFFF; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <strong style="color: var(--color-primary); display: block; margin-bottom: 4px;">Nanyuki &amp; Nyahururu</strong>
+              <span style="font-size: 13px; color: var(--color-text-secondary);">Chieni Metro, Siel, JMart Bargain</span>
             </div>
+          </div>
+        </div>
+
+        <div class="ms-town-marquee" aria-label="Kenyan towns stocked">
+          <div class="ms-town-track">
+            <span class="ms-town-item">Nyeri Uptown</span>
+            <span class="ms-town-item">Nakuru Hyrax</span>
+            <span class="ms-town-item">Nairobi</span>
+            <span class="ms-town-item">Juja</span>
+            <span class="ms-town-item">Nanyuki</span>
+            <span class="ms-town-item">Nyahururu</span>
+            <span class="ms-town-item">Meru</span>
+            <span class="ms-town-item">Embu</span>
+            <span class="ms-town-item">Naromoru</span>
+            <span class="ms-town-item">Mweiga</span>
+            <span class="ms-town-item">Chaka</span>
+            <span class="ms-town-item" aria-hidden="true">Nyeri Uptown</span>
+            <span class="ms-town-item" aria-hidden="true">Nakuru Hyrax</span>
+            <span class="ms-town-item" aria-hidden="true">Nairobi</span>
+            <span class="ms-town-item" aria-hidden="true">Juja</span>
+            <span class="ms-town-item" aria-hidden="true">Nanyuki</span>
+            <span class="ms-town-item" aria-hidden="true">Nyahururu</span>
+            <span class="ms-town-item" aria-hidden="true">Meru</span>
+            <span class="ms-town-item" aria-hidden="true">Embu</span>
+            <span class="ms-town-item" aria-hidden="true">Naromoru</span>
+            <span class="ms-town-item" aria-hidden="true">Mweiga</span>
+            <span class="ms-town-item" aria-hidden="true">Chaka</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Clean Footer (Solid AA Contrast, No Clutter) -->
-  <footer class="site-footer">
+  <!-- Clean Footer -->
+  <footer class="site-footer" style="position: relative; z-index: 12;">
     <div class="container footer-top">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -465,15 +634,15 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Action (Rule 13: Clean, no pulse rings) -->
+  <!-- Floating WhatsApp Action (Clean valid SVG phone glyph, zero parse errors) -->
   <div class="floating-whatsapp">
-    <a href="https://wa.me/254759561657?text=Hello%20Afyalishe%20Wellness%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-whatsapp-btn" 
+    <a href="https://wa.me/254759561657?text=Hello%20Afyalishe%20Wellness%2C%20I%20would%20like%20to%20inquire%20about%20your%20products."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="floating-whatsapp-btn"
        aria-label="Contact on WhatsApp">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.947 2.796.947 3.179 0 5.766-2.587 5.767-5.766.001-3.187-2.575-5.77-5.772zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.355.101.173.45 1.011 1.233 1.708.783.697 1.447.915 1.65.987.202.072.321.058.44-.08.118-.138.506-.59.64-.792.134-.202.268-.17.447-.101.179.07 1.134.535 1.33.633.196.098.326.145.373.226.047.081.047.468-.097.873z"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
       </svg>
     </a>
   </div>
@@ -504,27 +673,11 @@
     </div>
   </div>
 
-  <!-- Local Vendor Scripts -->
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-
-  <!-- Reusable 3D Motion & App Modules -->
-  <script src="assets/js/motion-config.js"></script>
-  <script src="assets/js/custom-cursor.js"></script>
-  <script src="assets/js/magnetic-btn.js"></script>
-  <script src="assets/js/tilt-card.js"></script>
-  <script src="assets/js/hero-scene.js?v=4"></script>
-  <script src="assets/js/scroll-showcase.js"></script>
-  <script src="assets/js/product-viewer-3d.js"></script>
+  <!-- App & MotionSites Interactive Scripts -->
   <script src="assets/js/store.js?v=3"></script>
-  <script src="assets/js/micha-carousel.js?v=2"></script>
-  <script src="assets/js/checkout.js?v=2"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/main.js?v=3"></script>
-  <script src="assets/vendor/RGBELoader.js"></script>
-  <script src="assets/vendor/GLTFLoader.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/motionsites-hero.js?v=1"></script>
   <script src="assets/js/chatbot-widget.js?v=1" defer></script>
 </body>
 </html>

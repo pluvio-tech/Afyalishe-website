@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/3d-motion.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/pages.css?v=2">
   <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=1">
 </head>
 <body>
@@ -37,8 +37,8 @@
         <a href="contact.html" class="nav-link active">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn btn-open-search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-        <button class="icon-btn icon-btn-cart btn-open-cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="cart-count-badge" style="display: none;">0</span></button>
+        <button class="icon-btn btn-open-search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        <button class="icon-btn icon-btn-cart btn-open-cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="cart-count-badge" style="display: none;">0</span></button>
         <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -46,23 +46,23 @@
 
   <main class="section">
     <div class="container">
-      <!-- Page Header (Rule 3: Unitalicize, Rule 9: Specific Headline) -->
+      <!-- Page Header -->
       <div class="container-reading" style="text-align: center; margin-bottom: 48px;">
         <span class="brand-tagline" style="font-size: 18px; margin-bottom: 6px; display: block;">Food as medicine</span>
         <h1 style="font-size: var(--font-size-hero); margin-bottom: 12px;">
           Direct Contact &amp; Production Facility
         </h1>
         <p class="lead" style="margin-bottom: 0;">
-          Speak with our formulation and client support team in Nyeri. Reach us by phone, email, WhatsApp, or through the direct message form below.
+          Speak with our formulation and client support team in Nyeri. Reach us by phone, email, WhatsApp, or through the direct inquiry form below.
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; margin-bottom: 64px;">
-        <!-- Contact Information Cards (Rule 8: Group with Spacing, Rule 12: SVG icons, Rule 18: Tabular numbers) -->
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="contact-layout">
+        <!-- Contact Information Cards -->
+        <div class="contact-info-stack">
           <div class="stockist-item-card" data-tilt="true" style="padding: 24px;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-deep)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               <h3 style="font-size: 18px; margin: 0;">Postal &amp; Facility Address</h3>
             </div>
             <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 0; color: var(--color-text-secondary);">
@@ -74,80 +74,101 @@
 
           <div class="stockist-item-card" data-tilt="true" style="padding: 24px;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-deep)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               <h3 style="font-size: 18px; margin: 0;">Phone Contacts</h3>
             </div>
-            <p style="font-size: 14.5px; line-height: 1.8; margin-bottom: 16px; color: var(--color-text-secondary);">
-              Primary: <a href="tel:+254759561657" class="tabular-nums" style="font-weight: 600; color: var(--color-primary-deep);">+254 759 561657</a><br>
+            <p style="font-size: 14.5px; line-height: 1.85; margin-bottom: 16px; color: var(--color-text-secondary);">
+              Primary: <a href="tel:+254759561657" class="tabular-nums" style="font-weight: 600; color: var(--color-primary-dark);">+254 759 561657</a><br>
               Support: <a href="tel:+254100901170" class="tabular-nums">+254 100 901170</a><br>
               Logistics: <a href="tel:+254714915397" class="tabular-nums">+254 714 915397</a>
             </p>
-            <a href="https://wa.me/254759561657" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 8px;" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.947 2.796.947 3.179 0 5.766-2.587 5.767-5.766.001-3.187-2.575-5.77-5.772zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.355.101.173.45 1.011 1.233 1.708.783.697 1.447.915 1.65.987.202.072.321.058.44-.08.118-.138.506-.59.64-.792.134-.202.268-.17.447-.101.179.07 1.134.535 1.33.633.196.098.326.145.373.226.047.081.047.468-.097.873z"/></svg>
+            <a href="https://wa.me/254759561657" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 8px; width: fit-content;" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
               <span>Message on WhatsApp</span>
             </a>
           </div>
 
           <div class="stockist-item-card" data-tilt="true" style="padding: 24px;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-deep)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               <h3 style="font-size: 18px; margin: 0;">Email Dispatch</h3>
             </div>
             <p style="font-size: 14.5px; margin-bottom: 4px;">
-              <a href="mailto:info@afyalishewellness.co.ke" style="color: var(--color-primary-deep); font-weight: 500;">info@afyalishewellness.co.ke</a>
+              <a href="mailto:info@afyalishewellness.co.ke" style="color: var(--color-primary-dark); font-weight: 600;">info@afyalishewellness.co.ke</a>
             </p>
             <span style="font-size: 13px; color: var(--color-text-secondary);">Inquiries are responded to within one business day.</span>
           </div>
         </div>
 
-        <!-- Interactive Contact Form (Rule 2: Drop redundant labels, Rule 10: Dominant CTA, Rule 14: Concentric radii) -->
-        <div style="background: #FFFFFF; border-radius: var(--radius-panel-outer); border: 1px solid var(--color-border); padding: var(--padding-panel);">
-          <h2 style="font-size: 22px; margin-bottom: 6px;">Send an Inquiry</h2>
-          <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px;">
-            For orders, wholesale distribution inquiries, or formulation questions.
-          </p>
+        <!-- Well-Arranged Inquiry Form Card -->
+        <section class="contact-inquiry-panel" aria-labelledby="inquiry-heading">
+          <div class="contact-panel-head">
+            <div>
+              <h2 id="inquiry-heading">Send an Inquiry</h2>
+              <p class="contact-panel-sub">
+                For orders, wholesale distribution inquiries, or formulation questions.
+              </p>
+            </div>
+            <span class="contact-response-note">Reply within 1 business day</span>
+          </div>
 
           <form id="main-contact-form">
-            <!-- Anti-Bot Honeypot Field (Invisible to human users, traps automated phishing bots) -->
+            <!-- Anti-Bot Honeypot Field -->
             <input type="text" name="_bot_trap" id="contact-bot-trap" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="form-group">
               <label class="form-label" for="contact-fullname">Full Name</label>
-              <input type="text" id="contact-fullname" class="form-control" required placeholder="Dr. Monica / Jane Wanjiku">
+              <input type="text" id="contact-fullname" class="form-control" required autocomplete="name" placeholder="Dr. Monica / Jane Wanjiku">
             </div>
 
-            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div>
+            <div class="contact-form-row-2">
+              <div class="form-group">
                 <label class="form-label" for="contact-phone-input">Phone Number</label>
-                <input type="tel" id="contact-phone-input" class="form-control tabular-nums" required placeholder="+254 759 561657">
+                <input type="tel" id="contact-phone-input" class="form-control tabular-nums" required autocomplete="tel" placeholder="+254 759 561657">
               </div>
-              <div>
+              <div class="form-group">
                 <label class="form-label" for="contact-email-input">Email Address</label>
-                <input type="email" id="contact-email-input" class="form-control" required placeholder="name@domain.co.ke">
+                <input type="email" id="contact-email-input" class="form-control" required autocomplete="email" placeholder="name@domain.co.ke">
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="contact-subject-select">Topic</label>
-              <select id="contact-subject-select" class="form-control">
-                <option value="product-inquiry">Product Inquiries &amp; Dosage</option>
+              <select id="contact-subject-select" class="contact-select-sr" aria-label="Topic">
+                <option value="product-inquiry" selected>Product Inquiries &amp; Dosage</option>
                 <option value="wholesale-order">Supermarket &amp; Retail Stocking</option>
                 <option value="order-delivery">Order Delivery Status</option>
                 <option value="consulting">Nutritional Consulting Booking</option>
                 <option value="other">General Inquiry</option>
               </select>
+              <div class="contact-topic-chips" id="contact-topic-chips" role="group" aria-label="Select inquiry topic">
+                <button type="button" class="contact-topic-chip is-active" data-topic="product-inquiry" aria-pressed="true">Product Inquiries &amp; Dosage</button>
+                <button type="button" class="contact-topic-chip" data-topic="wholesale-order" aria-pressed="false">Supermarket &amp; Retail Stocking</button>
+                <button type="button" class="contact-topic-chip" data-topic="order-delivery" aria-pressed="false">Order Delivery Status</button>
+                <button type="button" class="contact-topic-chip" data-topic="consulting" aria-pressed="false">Nutritional Consulting Booking</button>
+                <button type="button" class="contact-topic-chip" data-topic="other" aria-pressed="false">General Inquiry</button>
+              </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 0;">
               <label class="form-label" for="contact-message-body">Message</label>
               <textarea id="contact-message-body" class="form-control" rows="4" required placeholder="How can Afyalishe support your health or business?"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full" data-magnetic="true" style="margin-top: 8px;">
-              Send Message
-            </button>
+            <div class="contact-form-footer">
+              <button type="submit" class="btn btn-primary btn-lg btn-full" data-magnetic="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Send Message</span>
+              </button>
+              <p class="contact-privacy-note">
+                Handled strictly under the Kenya Data Protection Act 2019 · Nyeri dispatch desk
+              </p>
+            </div>
           </form>
-        </div>
+        </section>
       </div>
     </div>
   </main>
@@ -169,7 +190,9 @@
   <!-- Floating WhatsApp & Cart Drawer -->
   <div class="floating-whatsapp">
     <a href="https://wa.me/254759561657" target="_blank" class="floating-whatsapp-btn" aria-label="WhatsApp" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.947 2.796.947 3.179 0 5.766-2.587 5.767-5.766.001-3.187-2.575-5.77-5.772zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.355.101.173.45 1.011 1.233 1.708.783.697 1.447.915 1.65.987.202.072.321.058.44-.08.118-.138.506-.59.64-.792.134-.202.268-.17.447-.101.179.07 1.134.535 1.33.633.196.098.326.145.373.226.047.081.047.468-.097.873z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
     </a>
   </div>
 
@@ -185,6 +208,26 @@
       <a href="checkout.html" class="btn btn-primary btn-full">Proceed to Checkout</a>
     </div>
   </aside>
+
+  <!-- Topic Chips Sync -->
+  <script>
+    (function () {
+      var select = document.getElementById('contact-subject-select');
+      var chips = document.querySelectorAll('#contact-topic-chips .contact-topic-chip');
+      if (!select || !chips.length) return;
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var val = chip.getAttribute('data-topic');
+          if (val) select.value = val;
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.classList.toggle('is-active', active);
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
 
   <!-- Scripts -->
   <script src="assets/vendor/three.min.js"></script>

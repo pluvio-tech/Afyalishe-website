@@ -349,3 +349,193 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   5. Contact Page & Inquiry Form (Concentric Radii, Clear Field Rhythm)
+   -------------------------------------------------------------------------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.92fr) 1.35fr;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: var(--space-16);
+}
+
+.contact-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-inquiry-panel {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-panel-outer);
+  border: 1px solid var(--color-border);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-panel-head {
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.contact-panel-head h2 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.contact-panel-sub {
+  font-size: 14.5px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.contact-response-note {
+  font-size: 12.5px;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contact-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: #FAF8F7;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.form-control::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.form-control:focus {
+  background: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(88, 144, 56, 0.14);
+}
+
+textarea.form-control {
+  min-height: 118px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+/* Topic Selector Chips (synced with #contact-subject-select) */
+.contact-select-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contact-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-topic-chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: #FAF8F7;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.contact-topic-chip:hover {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+}
+
+.contact-topic-chip.is-active {
+  border-color: var(--color-primary);
+  background: rgba(88, 144, 56, 0.12);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.contact-topic-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.contact-form-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-privacy-note {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-inquiry-panel {
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .contact-form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

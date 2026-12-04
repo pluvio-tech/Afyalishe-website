@@ -1,0 +1,864 @@
+/* ==========================================================================
+   AFYALISHE WELLNESS — MOTIONSITES CINEMATIC HERO & BELOW-THE-FOLD CRAFT
+   Adapted from MotionSites Blueprint: Smoothie Slider
+   ========================================================================== */
+
+/* 1. Anti-white-flash guard: match first slide colour before first paint */
+html:has(body.page-cinematic-home),
+body.page-cinematic-home {
+  background-color: #6E9F4A;
+  overflow-x: clip;
+}
+
+body.page-cinematic-home {
+  --ms-u: 1px;
+  --ms-n: 1px;
+  --ms-fy: 0px;
+}
+
+::selection {
+  background: rgba(122, 193, 67, 0.28);
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   2. Adaptive Transparent-to-Glass Site Header
+   -------------------------------------------------------------------------- */
+body.page-cinematic-home .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(16, 24, 14, 0.26) 0%, rgba(16, 24, 14, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+body.page-cinematic-home .site-header .header-logo img {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  height: 46px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+body.page-cinematic-home .site-header .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(16, 24, 14, 0.24);
+}
+
+body.page-cinematic-home .site-header .nav-link:hover,
+body.page-cinematic-home .site-header .nav-link.active {
+  color: #FFFFFF;
+}
+
+body.page-cinematic-home .site-header .nav-link.active::after {
+  background-color: #FFFFFF;
+}
+
+body.page-cinematic-home .site-header .icon-btn {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.10);
+  width: 44px;
+  height: 44px;
+}
+
+body.page-cinematic-home .site-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+body.page-cinematic-home .site-header .hamburger-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+@media (min-width: 961px) {
+  body.page-cinematic-home .site-header .hamburger-btn {
+    display: none;
+  }
+}
+
+body.page-cinematic-home .site-header .hamburger-btn span {
+  background-color: #FFFFFF;
+}
+
+/* Scrolled header transitions back cleanly into Afyalishe frosted cream */
+body.page-cinematic-home .site-header.scrolled {
+  background: var(--glass-header);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom-color: var(--color-border);
+}
+
+body.page-cinematic-home .site-header.scrolled .header-logo img {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+body.page-cinematic-home .site-header.scrolled .nav-link {
+  color: var(--color-text-primary);
+  text-shadow: none;
+}
+
+body.page-cinematic-home .site-header.scrolled .nav-link:hover,
+body.page-cinematic-home .site-header.scrolled .nav-link.active {
+  color: var(--color-primary);
+}
+
+body.page-cinematic-home .site-header.scrolled .nav-link.active::after {
+  background-color: var(--color-primary);
+}
+
+body.page-cinematic-home .site-header.scrolled .icon-btn {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  background: transparent;
+}
+
+body.page-cinematic-home .site-header.scrolled .icon-btn:hover {
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+body.page-cinematic-home .site-header.scrolled .hamburger-btn span {
+  background-color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Full-Viewport Smoothie-Slider Hero Stage
+   -------------------------------------------------------------------------- */
+.ms-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  max-height: 980px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  background-color: #6E9F4A;
+}
+
+/* Subtle organic grain overlay (zero banding, unifies colour fields) */
+.ms-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ms-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ms-slide.is-active {
+  visibility: visible;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.ms-slide.is-under {
+  visibility: visible;
+  z-index: 1;
+}
+
+.ms-slide[data-product="chia"] { background-color: #6E9F4A; }
+.ms-slide[data-product="yacon"] { background-color: #B8733E; }
+.ms-slide[data-product="hibiscus"] { background-color: #B8456E; }
+.ms-slide[data-product="granola"] { background-color: #A97D38; }
+
+/* Scaled 1440x900 design frame */
+.ms-frame {
+  position: absolute;
+  width: calc(1440 * var(--ms-u));
+  height: calc(900 * var(--ms-u));
+  left: calc(50% - 720 * var(--ms-u));
+  top: calc(50% - 450 * var(--ms-u) + var(--ms-fy));
+  pointer-events: none;
+}
+
+.ms-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Layer 1: Giant Product Word behind Cutout */
+.ms-word {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 0.92;
+  color: rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  text-shadow: 0 calc(16 * var(--ms-u)) calc(42 * var(--ms-u)) rgba(14, 20, 12, 0.14);
+}
+
+/* Layer 2: Soft Elliptical Floor Shadows */
+.ms-shadow-ellipse {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(16, 22, 14, 0.28) 0%, rgba(16, 22, 14, 0) 100%);
+  filter: blur(calc(5 * var(--ms-u)));
+}
+
+/* Layer 3: Centered Real Product Cutout (Never Bobs) */
+.ms-bottle-link {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  border-radius: 16px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-bottle-link:hover {
+  transform: scale(1.028) translateY(-4px);
+}
+
+.ms-bottle-link:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 6px;
+}
+
+.ms-bottle-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 calc(14 * var(--ms-u)) calc(24 * var(--ms-u)) rgba(12, 18, 10, 0.24));
+}
+
+/* Layer 4 & 5: Floating Botanical Pieces & Blurred Foreground Corners */
+.ms-piece {
+  position: absolute;
+  left: calc(var(--px) * var(--ms-u));
+  top: calc(var(--py) * var(--ms-u));
+  width: calc(var(--pw) * var(--ms-u));
+  height: calc(var(--ph) * var(--ms-u));
+  transform: var(--pmirror, none);
+}
+
+.ms-piece-inner {
+  width: 100%;
+  height: 100%;
+  --rot: var(--prot, 0deg);
+  transform: rotate(var(--rot));
+  animation: ms-bob var(--dur, 4.2s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.ms-layer-corner .ms-piece-inner {
+  filter: blur(calc(8 * var(--ms-u)));
+}
+
+.ms-piece svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 calc(10 * var(--ms-u)) calc(18 * var(--ms-u)) rgba(12, 18, 10, 0.18));
+}
+
+@keyframes ms-bob {
+  0% {
+    transform: translateY(calc(-7 * var(--ms-u))) rotate(calc(var(--rot) - 3deg));
+  }
+  100% {
+    transform: translateY(calc(7 * var(--ms-u))) rotate(calc(var(--rot) + 3deg));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Fixed Hero UI Chrome (Tabs, Quiet Caption & Unified Bottom Controls)
+   -------------------------------------------------------------------------- */
+.ms-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  color: #FFFFFF;
+}
+
+.ms-ui a,
+.ms-ui button {
+  pointer-events: auto;
+}
+
+/* Family Switcher Tabs + Gliding Underline */
+.ms-tabs-wrap {
+  position: absolute;
+  top: calc(var(--header-height) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.ms-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(38 * var(--ms-n));
+  padding-bottom: 6px;
+}
+
+.ms-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, calc(16 * var(--ms-n)), 17px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 6px 2px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(16, 24, 14, 0.24);
+  transition: color 0.2s ease;
+}
+
+.ms-tab:hover,
+.ms-tab[aria-current="true"] {
+  color: #FFFFFF;
+}
+
+.ms-tab[aria-current="true"] {
+  font-weight: 600;
+}
+
+.ms-tab:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ms-tab:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.ms-tab-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: #FFFFFF;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Quiet Editorial Bottom-Left Caption */
+.ms-caption {
+  position: absolute;
+  left: clamp(24px, 3.2vw, 52px);
+  bottom: 44px;
+  max-width: 280px;
+  text-shadow: 0 1px 10px rgba(16, 24, 14, 0.28);
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.ms-caption-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-caption-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.ms-caption-sub {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+/* Unified Bottom-Center Controls: [ ← ] [ SHOP NOW ↗ ] [ → ] */
+.ms-controls-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.ms-nav-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(16, 24, 14, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ms-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ms-nav-arrow:active {
+  transform: scale(0.96);
+}
+
+.ms-nav-arrow:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.ms-nav-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ms-shop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #142907;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(14, 20, 12, 0.22);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.ms-shop-cta:hover {
+  transform: translateY(-2px);
+  color: #142907;
+}
+
+.ms-shop-cta:active {
+  transform: scale(0.97);
+}
+
+.ms-shop-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.ms-shop-cta-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #142907;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-shop-cta:hover .ms-shop-cta-disc {
+  transform: rotate(-45deg);
+}
+
+.ms-shop-cta-disc svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Entrance choreography revealed class */
+.ms-ui.is-ready .ms-tabs-wrap,
+.ms-ui.is-ready .ms-caption,
+.ms-ui.is-ready .ms-controls-dock {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.8, 0.3, 1),
+    translate 0.9s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.ms-ui.is-ready .ms-tabs-wrap { transition-delay: 140ms; }
+.ms-ui.is-ready .ms-caption { transition-delay: 260ms; }
+.ms-ui.is-ready .ms-controls-dock { transition-delay: 340ms; }
+
+/* --------------------------------------------------------------------------
+   5. Below-the-Fold Manifesto Sheet (Scroll Word-by-Word Highlight)
+   -------------------------------------------------------------------------- */
+.ms-manifesto-sheet {
+  position: relative;
+  z-index: 12;
+  margin-top: -28px;
+  border-radius: 32px 32px 0 0;
+  background-color: #142212;
+  color: #F0EBE9;
+  padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
+  box-shadow: 0 -12px 36px rgba(10, 16, 10, 0.16);
+}
+
+.ms-manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: end;
+}
+
+.ms-manifesto-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #A4D977;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.ms-manifesto-quote {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  color: #F0EBE9;
+  margin-bottom: 20px;
+}
+
+.ms-manifesto-quote .ms-hl-word {
+  opacity: 0.24;
+  transition: opacity 0.2s ease-out;
+}
+
+.ms-manifesto-quote .ms-hl-word.is-lit {
+  opacity: 1;
+}
+
+.ms-manifesto-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(240, 235, 233, 0.78);
+  max-width: 540px;
+  margin: 0;
+}
+
+.ms-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(240, 235, 233, 0.16);
+}
+
+.ms-stat-num {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+.ms-stat-label {
+  font-size: 13px;
+  color: rgba(240, 235, 233, 0.76);
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   6. Featured Products (Cursor Spotlight Glow + Concentric Craft)
+   -------------------------------------------------------------------------- */
+.ms-collection {
+  position: relative;
+  z-index: 12;
+  background-color: var(--color-bg-page);
+}
+
+#home-featured-products .product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+#home-featured-products .product-card-media {
+  background: #FFFFFF;
+  padding: 46px 14px 14px;
+}
+
+#home-featured-products .product-badge-group {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+}
+
+#home-featured-products .product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(122, 193, 67, 0.16), transparent 68%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#home-featured-products .product-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   7. Stockists Split Grid & Edge-Faded Infinite Town Marquee
+   -------------------------------------------------------------------------- */
+.ms-stockist-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ms-stockist-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ms-town-marquee {
+  margin-top: 40px;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ms-town-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 36px;
+  animation: ms-marquee-scroll 28s linear infinite;
+}
+
+.ms-town-marquee:hover .ms-town-track {
+  animation-play-state: paused;
+}
+
+.ms-town-item {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.ms-town-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.55;
+}
+
+@keyframes ms-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Rules (Tablet & Mobile <= 820px, Small Phones <= 600px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .ms-manifesto-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ms-stockist-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .ms-layer-corner {
+    display: none;
+  }
+
+  .ms-tabs-wrap {
+    top: calc(var(--header-height) + 6px);
+  }
+
+  .ms-tabs {
+    gap: 20px;
+  }
+
+  .ms-tab {
+    font-size: 14px;
+    padding: 6px 2px;
+  }
+
+  .ms-caption {
+    left: 20px;
+    right: 84px;
+    bottom: 94px;
+    max-width: none;
+  }
+
+  .ms-caption-title {
+    font-size: 19px;
+  }
+
+  .ms-caption-sub {
+    font-size: 13px;
+  }
+
+  /* Leave clear right margin so bottom-right WhatsApp & Chatbot toggles never collide */
+  .ms-controls-dock {
+    left: 16px;
+    right: 82px;
+    width: auto;
+    bottom: 24px;
+    transform: none;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .ms-nav-arrow {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .ms-shop-cta {
+    min-height: 44px;
+    padding: 4px 5px 4px 14px;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .ms-shop-cta-disc {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .ms-stockist-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-stats-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .ms-shop-cta {
+    padding: 4px 5px 4px 16px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .ms-nav-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Reduced Motion Fallbacks
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms-piece-inner {
+    animation: none !important;
+    transform: rotate(var(--rot, 0deg)) !important;
+  }
+
+  .ms-tab-line {
+    transition: none !important;
+  }
+
+  .ms-ui .ms-tabs-wrap,
+  .ms-ui .ms-caption,
+  .ms-ui .ms-controls-dock {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    transition: none !important;
+  }
+
+  .ms-manifesto-quote .ms-hl-word {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .ms-town-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 12px 24px;
+  }
+
+  .ms-town-item[aria-hidden="true"] {
+    display: none;
+  }
+}
