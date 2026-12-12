@@ -14,9 +14,9 @@
   <!-- Core Styles -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/components.css?v=3">
   <link rel="stylesheet" href="assets/css/3d-motion.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/pages.css?v=3">
   <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=1">
 </head>
 <body>
@@ -41,15 +41,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="cart-count-badge" style="display: none;">0</span>
         </button>
-        <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main class="section">
     <div class="container">
-      <div style="margin-bottom: 28px;">
-        <h1 style="font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 6px;">Complete Your Order</h1>
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-size: clamp(26px, 3.2vw, 38px); margin-bottom: 6px;">Complete Your Order</h1>
         <p style="font-size: 15px; color: var(--color-text-secondary); margin: 0;">
           Fast checkout synced with Afyalishe's WooCommerce dispatch system in Nyeri.
         </p>
@@ -64,21 +64,26 @@
           <div class="checkout-section-panel">
             <h2>1. Billing &amp; Delivery Details</h2>
 
-            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-field checkout-field-row">
               <input type="text" id="checkout-first-name" class="form-input" required autocomplete="given-name" placeholder="First Name">
               <input type="text" id="checkout-last-name" class="form-input" required autocomplete="family-name" placeholder="Last Name">
             </div>
 
-            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-              <input type="tel" id="checkout-phone" class="form-input tabular-nums" required autocomplete="tel" placeholder="Phone / M-Pesa (07XX XXX XXX)">
-              <input type="email" id="checkout-email" class="form-input" required autocomplete="email" placeholder="Email Address (for receipt)">
+            <div class="form-field checkout-field-row">
+              <div>
+                <input type="tel" id="checkout-phone" class="form-input tabular-nums" inputmode="tel" required autocomplete="tel" placeholder="Phone / M-Pesa (07XX XXX XXX)">
+                <div id="checkout-phone-hint" class="checkout-field-hint" aria-live="polite"></div>
+              </div>
+              <div>
+                <input type="email" id="checkout-email" class="form-input" required autocomplete="email" placeholder="Email Address (for receipt)">
+              </div>
             </div>
 
             <div class="form-field">
               <input type="text" id="checkout-address" class="form-input" required autocomplete="street-address" placeholder="Street, Apartment, Building or Landmark">
             </div>
 
-            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-field checkout-field-row">
               <input type="text" id="checkout-town" class="form-input" required autocomplete="address-level2" placeholder="Town / City (e.g. Nairobi, Nyeri, Nakuru)">
               <input type="text" id="checkout-county" class="form-input" autocomplete="address-level1" placeholder="County (e.g. Nairobi, Nyeri, Kiambu)">
             </div>
@@ -100,26 +105,29 @@
           <div class="checkout-section-panel">
             <h2>3. Payment Method</h2>
 
-            <div id="checkout-payment-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+            <div id="checkout-payment-tabs" class="checkout-payment-tabs">
               <!-- Dynamically populated from WooCommerce payment_methods or M-Pesa / Paybill / COD fallback -->
             </div>
 
             <div id="checkout-payment-body">
               <!-- Active payment method fields rendered by checkout.js -->
             </div>
+
+            <!-- Live M-Pesa STK Push Status & Polling Panel -->
+            <div id="mpesa-stk-panel" class="mpesa-stk-panel" style="display: none;" role="status" aria-live="polite"></div>
           </div>
         </div>
 
-        <!-- Right Column: Sticky Order Summary -->
+        <!-- Right Column: Sticky Order Summary on Desktop, Ergonomic Flow on Mobile/Tablet -->
         <div>
-          <div class="checkout-section-panel" style="position: sticky; top: calc(var(--header-height) + 20px);">
+          <div class="checkout-section-panel checkout-summary-panel">
             <h2>Order Summary</h2>
             <div id="checkout-cart-items" style="max-height: 290px; overflow-y: auto; margin-bottom: 16px;"></div>
 
             <!-- Coupon Code Row -->
             <div id="checkout-coupon-wrap" style="display: flex; gap: 8px; margin-bottom: 14px;">
-              <input type="text" id="checkout-coupon-code" class="form-input" placeholder="Promo or coupon code" style="padding: 8px 12px; font-size: 13.5px;">
-              <button type="button" id="btn-apply-checkout-coupon" class="btn btn-secondary btn-sm">Apply</button>
+              <input type="text" id="checkout-coupon-code" class="form-input" placeholder="Promo or coupon code" style="padding: 9px 12px;">
+              <button type="button" id="btn-apply-checkout-coupon" class="btn btn-secondary btn-sm" style="flex-shrink: 0;">Apply</button>
             </div>
 
             <div style="border-top: 1px solid var(--color-border); padding-top: 14px; margin-bottom: 18px;">
@@ -141,20 +149,20 @@
               </div>
             </div>
 
-            <div id="checkout-error-box" style="display: none; background: var(--color-allergen-bg); border: 1px solid var(--color-allergen-border); color: var(--color-allergen); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px;"></div>
+            <div id="checkout-error-box" style="display: none; background: var(--color-allergen-bg); border: 1px solid var(--color-allergen-border); color: var(--color-allergen); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 12px; line-height: 1.45;"></div>
 
             <!-- Dominant Primary Submit CTA -->
             <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-place-order" style="margin-bottom: 10px;">
               <span>Place Order &amp; Pay</span>
             </button>
 
-            <a id="woo-native-checkout-link" href="https://afyalishewellness.co.ke/checkout/" class="btn btn-secondary btn-sm btn-full" style="display: none; margin-bottom: 10px;">
+            <a id="woo-native-checkout-link" href="https://store.afyalishewellness.co.ke/checkout/" class="btn btn-secondary btn-sm btn-full" style="display: none; margin-bottom: 10px;">
               Open Native WooCommerce Checkout
             </a>
 
             <!-- Subtle Secondary WhatsApp Quick-Assist -->
             <div style="text-align: center; padding-top: 6px;">
-              <button type="button" id="btn-whatsapp-checkout" style="background: none; border: none; color: var(--color-text-secondary); font-size: 13px; text-decoration: underline; cursor: pointer;">
+              <button type="button" id="btn-whatsapp-checkout" style="background: none; border: none; color: var(--color-text-secondary); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px 4px;">
                 Need assistance? Send this cart on WhatsApp (+254 759 561657)
               </button>
             </div>
@@ -175,7 +183,7 @@
       <div style="display: flex; gap: 12px; font-size: 13px;">
         <a href="shop.html" style="color: rgba(255,255,255,0.85);">Shop</a>
         <span>&bull;</span>
-        <a data-wp-blog-link href="https://afyalishewellness.co.ke/blog/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.85);">WordPress Blog</a>
+        <a data-wp-blog-link href="https://store.afyalishewellness.co.ke/blog/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.85);">WordPress Blog</a>
         <span>&bull;</span>
         <a href="where-to-buy.html" style="color: rgba(255,255,255,0.85);">Stockists</a>
       </div>
@@ -194,10 +202,10 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="assets/js/wc-client.js?v=1"></script>
+  <script src="assets/js/wc-client.js?v=2"></script>
   <script src="assets/js/store.js?v=6"></script>
-  <script src="assets/js/checkout.js?v=3"></script>
-  <script src="assets/js/ui.js?v=2"></script>
+  <script src="assets/js/checkout.js?v=4"></script>
+  <script src="assets/js/ui.js?v=3"></script>
   <script src="assets/js/main.js?v=6"></script>
   <script src="assets/js/chatbot-widget.js?v=1" defer></script>
 </body>

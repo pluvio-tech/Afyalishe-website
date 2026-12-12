@@ -216,6 +216,11 @@ button, input, select, textarea {
 }
 
 @media (max-width: 640px) {
+  .container,
+  .container-reading {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .grid-4, .grid-3, .grid-2 {
     grid-template-columns: 1fr;
   }

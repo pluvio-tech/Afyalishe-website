@@ -20,8 +20,7 @@ DirectoryIndex index.html
 
   # 3. Block direct public access to sensitive dotfiles, configs, docs & repo artifacts
   RewriteRule ^(\.git|\.env|\.dev\.vars|\.htaccess|\.htpasswd) - [F,L,NC]
-  RewriteRule ^api/config\.php$ - [F,L,NC]
-  RewriteRule ^api/router\.php$ - [F,L,NC]
+  RewriteRule ^api/(config|secrets|secrets\.example|router)\.php$ - [F,L,NC]
   RewriteRule \.(docx|md|sql|bak|log|zip|tar|gz)$ - [F,L,NC]
   RewriteRule ^wp-config\.php$ - [F,L,NC]
 
@@ -39,7 +38,7 @@ DirectoryIndex index.html
 </IfModule>
 
 # Secondary file-access protection for Apache 2.4
-<FilesMatch "^(\.env|\.dev\.vars|config\.php|router\.php|wp-config\.php)$">
+<FilesMatch "^(\.env|\.dev\.vars|config\.php|secrets\.php|secrets\.example\.php|router\.php|wp-config\.php)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -57,7 +56,7 @@ DirectoryIndex index.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "accelerometer=(), camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; connect-src 'self' https://wa.me https://api.afyalishewellness.co.ke https://afyalishe-chat-api.pluviotech99.workers.dev https://afyalishewellness.co.ke https://store.afyalishewellness.co.ke https://*.cloudflare.com; form-action 'self' https://wa.me; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; connect-src 'self' https://wa.me https://api.afyalishewellness.co.ke https://afyalishe-chat-api.pluviotech99.workers.dev https://afyalishewellness.co.ke https://store.afyalishewellness.co.ke https://*.cloudflare.com; form-action 'self' https://wa.me https://store.afyalishewellness.co.ke; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;"
 
   # HTML & API: always revalidate fresh
   <FilesMatch "\.(html|htm|php)$">

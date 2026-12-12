@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  const DEFAULT_WP_BASE = 'https://afyalishewellness.co.ke';
+  const DEFAULT_WP_BASE = 'https://store.afyalishewellness.co.ke';
   const STORAGE_CART_TOKEN = 'afyalishe_wc_cart_token';
   const STORAGE_NONCE = 'afyalishe_wc_nonce';
 
@@ -372,6 +372,13 @@
       });
       await this.fetchWooCart().catch(() => null);
       return result;
+    },
+
+    async fetchWooOrderStatus(orderId, orderKey) {
+      if (!orderId || !orderKey) return null;
+      return this.wcRequest(`order/${encodeURIComponent(orderId)}?key=${encodeURIComponent(orderKey)}`, {
+        method: 'GET'
+      });
     },
 
     async fetchWordPressPosts(perPage = 9) {

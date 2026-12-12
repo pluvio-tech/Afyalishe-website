@@ -82,7 +82,7 @@ body.page-cinematic-home .site-header .hamburger-btn {
   flex-direction: column;
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1024px) {
   body.page-cinematic-home .site-header .hamburger-btn {
     display: none;
   }

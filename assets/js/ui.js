@@ -37,8 +37,11 @@ window.AFYALISHE_UI = {
   initCartDrawer() {
     const openBtns = document.querySelectorAll('.btn-open-cart, .icon-btn-cart');
     const closeBtn = document.querySelector('.cart-close-btn');
-    const overlay = document.querySelector('.cart-overlay');
-    const panel = document.querySelector('.cart-drawer-panel');
+    const overlay = document.querySelector('.cart-overlay:not(.mobile-nav-overlay)');
+
+    if (closeBtn && !closeBtn.classList.contains('drawer-close-btn')) {
+      closeBtn.classList.add('drawer-close-btn');
+    }
 
     openBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -60,22 +63,32 @@ window.AFYALISHE_UI = {
     }
   },
 
+  syncBodyScrollLock() {
+    const anyOpen = Boolean(
+      document.querySelector('.cart-drawer-panel.open, .mobile-nav-drawer.open')
+    );
+    document.body.classList.toggle('afya-drawer-open', anyOpen);
+  },
+
   openCartDrawer() {
-    const overlay = document.querySelector('.cart-overlay');
-    const panel = document.querySelector('.cart-drawer-panel');
+    this.closeMobileNav();
+    const overlay = document.querySelector('.cart-overlay:not(.mobile-nav-overlay)');
+    const panel = document.querySelector('.cart-drawer-panel:not(.mobile-nav-drawer)');
     if (overlay && panel) {
       overlay.classList.add('open');
       panel.classList.add('open');
+      this.syncBodyScrollLock();
       this.renderCartDrawerItems();
     }
   },
 
   closeCartDrawer() {
-    const overlay = document.querySelector('.cart-overlay');
-    const panel = document.querySelector('.cart-drawer-panel');
+    const overlay = document.querySelector('.cart-overlay:not(.mobile-nav-overlay)');
+    const panel = document.querySelector('.cart-drawer-panel:not(.mobile-nav-drawer)');
     if (overlay && panel) {
       overlay.classList.remove('open');
       panel.classList.remove('open');
+      this.syncBodyScrollLock();
     }
   },
 
@@ -251,26 +264,152 @@ window.AFYALISHE_UI = {
       b.textContent = count;
       b.style.display = count > 0 ? 'flex' : 'none';
     });
+    const mobilePill = document.getElementById('mobile-nav-cart-count');
+    if (mobilePill) {
+      mobilePill.textContent = String(count);
+    }
   },
 
   // ------------------------------------------------------------------------
-  // 2. Mobile Navigation
+  // 2. Universal Mobile & Tablet Pop-Up Sidebar Navigation (<= 1023px)
   // ------------------------------------------------------------------------
+  getCurrentRouteKey() {
+    const path = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase();
+    const last = path.split('/').pop() || 'index.html';
+    return last.replace(/\.html$/, '') || 'index';
+  },
+
+  ensureMobileNavDom() {
+    let overlay = document.querySelector('.mobile-nav-overlay');
+    let panel = document.querySelector('.mobile-nav-drawer');
+
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'mobile-nav-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    } else {
+      overlay.className = 'mobile-nav-overlay';
+    }
+
+    if (!panel) {
+      panel = document.createElement('aside');
+      panel.className = 'mobile-nav-drawer';
+      panel.setAttribute('aria-label', 'Mobile Navigation');
+      panel.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(panel);
+    } else {
+      // Remove legacy cart-drawer-panel class and inline right:-320px override
+      panel.className = 'mobile-nav-drawer';
+      panel.removeAttribute('style');
+      panel.setAttribute('aria-label', 'Mobile Navigation');
+      panel.setAttribute('aria-hidden', 'true');
+    }
+
+    const currentKey = this.getCurrentRouteKey();
+    const links = [
+      { key: 'index', href: 'index.html', label: 'Home' },
+      { key: 'shop', href: 'shop.html', label: 'Shop All 11 Products' },
+      { key: 'about', href: 'about.html', label: 'About Us' },
+      { key: 'where-to-buy', href: 'where-to-buy.html', label: 'Where to Buy (Stockists)' },
+      { key: 'services', href: 'services.html', label: 'Nutritional Services' },
+      { key: 'blog', href: 'blog.html', label: 'Blog' },
+      { key: 'contact', href: 'contact.html', label: 'Contact' }
+    ];
+
+    const cartCount = window.AFYALISHE_STORE ? window.AFYALISHE_STORE.getCartCount() : 0;
+    const linksHtml = links.map((l) => {
+      const isActive = (l.key === currentKey) || (l.key === 'shop' && currentKey === 'product');
+      return `<a href="${l.href}" class="mobile-nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}><span>${l.label}</span></a>`;
+    }).join('');
+
+    panel.innerHTML = `
+      <div class="cart-drawer-head">
+        <h3>Menu</h3>
+        <button type="button" class="drawer-close-btn mobile-nav-close" aria-label="Close navigation">&times;</button>
+      </div>
+      <nav class="mobile-nav-body" aria-label="Mobile Navigation Links">
+        ${linksHtml}
+      </nav>
+      <div class="mobile-nav-foot">
+        <button type="button" class="mobile-nav-cart-btn" id="mobile-nav-open-cart">
+          <span>View Cart &amp; Checkout</span>
+          <span class="mobile-nav-cart-pill" id="mobile-nav-cart-count">${cartCount}</span>
+        </button>
+        <a href="https://wa.me/254759561657" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-action btn-sm btn-full">WhatsApp +254 759 561657</a>
+      </div>
+    `;
+
+    return { overlay, panel };
+  },
+
+  openMobileNav() {
+    this.closeCartDrawer();
+    const overlay = document.querySelector('.mobile-nav-overlay');
+    const panel = document.querySelector('.mobile-nav-drawer');
+    const hamburger = document.querySelector('.hamburger-btn');
+    if (overlay && panel) {
+      overlay.classList.add('open');
+      panel.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      panel.setAttribute('aria-hidden', 'false');
+      hamburger?.setAttribute('aria-expanded', 'true');
+      this.syncBodyScrollLock();
+    }
+  },
+
+  closeMobileNav() {
+    const overlay = document.querySelector('.mobile-nav-overlay');
+    const panel = document.querySelector('.mobile-nav-drawer');
+    const hamburger = document.querySelector('.hamburger-btn');
+    if (overlay && panel) {
+      overlay.classList.remove('open');
+      panel.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('aria-hidden', 'true');
+      hamburger?.setAttribute('aria-expanded', 'false');
+      this.syncBodyScrollLock();
+    }
+  },
+
   initMobileNav() {
     const hamburger = document.querySelector('.hamburger-btn');
-    const mobilePanel = document.querySelector('.mobile-nav-drawer');
-    const overlay = document.querySelector('.mobile-nav-overlay');
+    const { overlay, panel } = this.ensureMobileNavDom();
 
-    if (!hamburger) return;
-
-    hamburger.addEventListener('click', () => {
-      mobilePanel?.classList.toggle('open');
-      overlay?.classList.toggle('open');
+    hamburger?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (panel.classList.contains('open')) {
+        this.closeMobileNav();
+      } else {
+        this.openMobileNav();
+      }
     });
 
-    overlay?.addEventListener('click', () => {
-      mobilePanel?.classList.remove('open');
-      overlay?.classList.remove('open');
+    overlay.addEventListener('click', () => this.closeMobileNav());
+    panel.querySelector('.mobile-nav-close')?.addEventListener('click', () => this.closeMobileNav());
+
+    panel.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => this.closeMobileNav());
+    });
+
+    panel.querySelector('#mobile-nav-open-cart')?.addEventListener('click', () => {
+      this.closeMobileNav();
+      setTimeout(() => this.openCartDrawer(), 80);
+    });
+
+    // Global Escape key closes whichever drawer is open
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closeMobileNav();
+        this.closeCartDrawer();
+      }
+    });
+
+    // Auto-close mobile sidebar if viewport widens to desktop (>= 1024px)
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && panel.classList.contains('open')) {
+        this.closeMobileNav();
+      }
     });
   },
 

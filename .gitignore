@@ -21,6 +21,10 @@ test/
 .env
 .env.*
 wp-config.php
+api/secrets.php
+setup_php74.py
+test_php_cpanel.py
+php74/
 
 # Internal cPanel / operational manuals (never commit to site repo)
 Afyalishe_cPanel_Folder_Manual.docx

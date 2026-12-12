@@ -35,7 +35,7 @@ Get-ChildItem -Path (Join-Path $dist 'assets\products\hero') -Filter '*-cutout.p
 
 # 5. Safety verification: ensure zero sensitive/excluded files leaked into dist-cpanel
 $forbidden = Get-ChildItem -Path $dist -Recurse -Force | Where-Object {
-  $_.Name -match '^(\.git|\.env|\.dev\.vars|wp-config\.php|router\.php|_worker\.js|_headers|_redirects)$' -or
+  $_.Name -match '^(\.git|\.env|\.dev\.vars|wp-config\.php|router\.php|secrets\.php|_worker\.js|_headers|_redirects)$' -or
   $_.Extension -in @('.docx', '.md')
 }
 if ($forbidden) {

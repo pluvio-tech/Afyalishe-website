@@ -2,17 +2,19 @@
 /**
  * AFYALISHE WELLNESS — cPanel PHP 7.4 (ea-php74) Same-Origin API Proxy
  *
- * Replaces Cloudflare Pages _worker.js for direct cPanel Apache + PHP 7.4 hosting.
  * Strict PHP 7.4 syntax (no PHP 8-only functions or operators).
  *
  * Routes (mapped via .htaccess):
- *   GET  /api/config          -> Runtime WordPress/WooCommerce backend URL config
+ *   GET  /api/config          -> Runtime WordPress/WooCommerce & M-Pesa capability config
  *   ANY  /api/wc/*            -> Headless WooCommerce Store API (/wp-json/wc/store/v1/*)
+ *                                Supports products, cart, checkout, batch, and order/{id}
  *                                Forwards Cart-Token, Nonce, Content-Type & status codes
  *   GET  /api/wp/*            -> Read-only WordPress REST API (/wp-json/wp/v2/*)
  *   POST /api/contact         -> Secure contact/consultation inquiry validation
  *   POST /api/order-validate  -> Server-authoritative fallback KES order validation
- *   POST /api/mpesa-stk       -> Safaricom M-Pesa STK fallback handshake
+ *   POST /api/mpesa-stk       -> Real Safaricom Daraja STK Push / WC M-Pesa trigger (no stubs)
+ *   GET  /api/mpesa-status    -> Live payment status polling (WooCommerce Order + Daraja Query)
+ *   POST /api/mpesa-callback  -> Safaricom Daraja STK Callback -> auto-marks WC order paid (syncs iCoreERP)
  *   GET  /api/health          -> Health & PHP/cURL diagnostics
  */
 
@@ -27,9 +29,24 @@ $configPath = __DIR__ . '/config.php';
 $config = file_exists($configPath) ? require $configPath : array();
 $wpBaseUrl = isset($config['wp_base_url']) && $config['wp_base_url'] !== ''
     ? rtrim((string) $config['wp_base_url'], '/')
+    : 'https://store.afyalishewellness.co.ke';
+$siteBaseUrl = isset($config['site_base_url']) && $config['site_base_url'] !== ''
+    ? rtrim((string) $config['site_base_url'], '/')
     : 'https://afyalishewellness.co.ke';
-$upstreamTimeout = isset($config['upstream_timeout']) ? (int) $config['upstream_timeout'] : 20;
+$upstreamTimeout = isset($config['upstream_timeout']) ? (int) $config['upstream_timeout'] : 25;
 $verifySsl = isset($config['verify_ssl']) ? (bool) $config['verify_ssl'] : true;
+
+$mpesaCfg = isset($config['mpesa']) && is_array($config['mpesa']) ? $config['mpesa'] : array();
+$wcRestCfg = isset($config['woocommerce_rest']) && is_array($config['woocommerce_rest']) ? $config['woocommerce_rest'] : array();
+
+$mpesaDarajaReady = (
+    !empty($mpesaCfg['consumer_key']) &&
+    !empty($mpesaCfg['consumer_secret']) &&
+    !empty($mpesaCfg['shortcode']) &&
+    !empty($mpesaCfg['passkey'])
+);
+$mpesaWcEndpointReady = !empty($mpesaCfg['wc_stk_endpoint']);
+$wcRestReady = (!empty($wcRestCfg['consumer_key']) && !empty($wcRestCfg['consumer_secret']));
 
 // Fallback product catalogue for pre-WooCommerce population validation
 $SERVER_CATALOGUE = array(
@@ -104,10 +121,30 @@ function afyalishe_sanitize($str)
     return substr(trim($clean), 0, 1500);
 }
 
+/**
+ * Normalize Kenyan mobile phone numbers (07..., 01..., +254..., 254...) -> 2547XXXXXXXX / 2541XXXXXXXX.
+ * Returns empty string if invalid.
+ */
+function afyalishe_normalize_ke_phone($phone)
+{
+    $digits = preg_replace('/[^\d]/', '', (string) $phone);
+    if ($digits === '') {
+        return '';
+    }
+    if (strlen($digits) === 10 && strpos($digits, '0') === 0) {
+        $digits = '254' . substr($digits, 1);
+    } elseif (strlen($digits) === 9 && (strpos($digits, '7') === 0 || strpos($digits, '1') === 0)) {
+        $digits = '254' . $digits;
+    }
+    if (!preg_match('/^254[17]\d{8}$/', $digits)) {
+        return '';
+    }
+    return $digits;
+}
+
 function afyalishe_valid_ke_phone($phone)
 {
-    $cleaned = preg_replace('/[\s\-\(\)\+]/', '', (string) $phone);
-    return (bool) preg_match('/^(\+?254|0)[17]\d{8}$/', $cleaned);
+    return afyalishe_normalize_ke_phone($phone) !== '';
 }
 
 /**
@@ -199,6 +236,99 @@ function afyalishe_proxy_request($targetUrl, $method, $forwardHeaders, $rawBody,
     return array('ok' => true, 'status' => $status, 'headers' => $responseHeaders, 'body' => $body);
 }
 
+/**
+ * Transient server-side M-Pesa STK session state stored strictly in OS temp dir (non-public).
+ */
+function afyalishe_stk_state_path($checkoutRequestId)
+{
+    $safeHash = hash('sha256', (string) $checkoutRequestId);
+    return rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'afyalishe_stk_' . $safeHash . '.json';
+}
+
+function afyalishe_stk_state_save($checkoutRequestId, $data)
+{
+    if ($checkoutRequestId === '') {
+        return;
+    }
+    $path = afyalishe_stk_state_path($checkoutRequestId);
+    @file_put_contents($path, json_encode($data, JSON_UNESCAPED_SLASHES), LOCK_EX);
+    @chmod($path, 0600);
+}
+
+function afyalishe_stk_state_load($checkoutRequestId)
+{
+    if ($checkoutRequestId === '') {
+        return null;
+    }
+    $path = afyalishe_stk_state_path($checkoutRequestId);
+    if (!is_file($path)) {
+        return null;
+    }
+    $raw = @file_get_contents($path);
+    $decoded = json_decode((string) $raw, true);
+    return is_array($decoded) ? $decoded : null;
+}
+
+/**
+ * Obtain real Safaricom Daraja OAuth access token.
+ */
+function afyalishe_daraja_token($mpesaCfg, $timeoutSec, $verifySsl)
+{
+    $env = isset($mpesaCfg['env']) && strtolower((string) $mpesaCfg['env']) === 'sandbox' ? 'sandbox' : 'production';
+    $host = $env === 'sandbox' ? 'https://sandbox.safaricom.co.ke' : 'https://api.safaricom.co.ke';
+    $url = $host . '/oauth/v1/generate?grant_type=client_credentials';
+
+    $auth = base64_encode($mpesaCfg['consumer_key'] . ':' . $mpesaCfg['consumer_secret']);
+    $headers = array(
+        'Authorization: Basic ' . $auth,
+        'Accept: application/json',
+    );
+    $res = afyalishe_proxy_request($url, 'GET', $headers, null, $timeoutSec, $verifySsl);
+    if (!$res['ok'] || $res['status'] < 200 || $res['status'] >= 300) {
+        return array('ok' => false, 'error' => 'Safaricom Daraja authentication failed (HTTP ' . $res['status'] . ').');
+    }
+    $json = json_decode((string) $res['body'], true);
+    if (!is_array($json) || empty($json['access_token'])) {
+        return array('ok' => false, 'error' => 'Safaricom Daraja returned an invalid OAuth token response.');
+    }
+    return array('ok' => true, 'token' => (string) $json['access_token'], 'host' => $host);
+}
+
+/**
+ * Optionally update a WooCommerce order via REST API v3 when Daraja confirms payment,
+ * so WooCommerce hooks (woocommerce_payment_complete, woocommerce_order_status_processing)
+ * and WooCommerce -> iCoreERP webhooks fire automatically.
+ */
+function afyalishe_wc_mark_order_paid($wpBaseUrl, $wcRestCfg, $wcOrderId, $receiptNumber, $phone, $timeoutSec, $verifySsl)
+{
+    $orderIdInt = (int) $wcOrderId;
+    if ($orderIdInt <= 0 || empty($wcRestCfg['consumer_key']) || empty($wcRestCfg['consumer_secret'])) {
+        return false;
+    }
+
+    $url = $wpBaseUrl . '/wp-json/wc/v3/orders/' . $orderIdInt;
+    $auth = base64_encode($wcRestCfg['consumer_key'] . ':' . $wcRestCfg['consumer_secret']);
+    $payload = array(
+        'status'         => 'processing',
+        'set_paid'       => true,
+        'transaction_id' => (string) $receiptNumber,
+        'meta_data'      => array(
+            array('key' => '_mpesa_receipt_number', 'value' => (string) $receiptNumber),
+            array('key' => '_mpesa_phone', 'value' => (string) $phone),
+            array('key' => '_afyalishe_payment_source', 'value' => 'daraja-stk'),
+        ),
+    );
+
+    $headers = array(
+        'Authorization: Basic ' . $auth,
+        'Content-Type: application/json',
+        'Accept: application/json',
+        'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)',
+    );
+    $res = afyalishe_proxy_request($url, 'PUT', $headers, json_encode($payload), $timeoutSec, $verifySsl);
+    return ($res['ok'] && $res['status'] >= 200 && $res['status'] < 300);
+}
+
 // ----------------------------------------------------------------------------
 // Route Resolution
 // ----------------------------------------------------------------------------
@@ -226,15 +356,119 @@ if ($method === 'OPTIONS') {
 if ($apiRoute === 'config' && $method === 'GET') {
     afyalishe_json(
         array(
-            'wpBaseUrl'     => $wpBaseUrl,
-            'blogUrl'       => $wpBaseUrl . '/blog/',
-            'checkoutUrl'   => $wpBaseUrl . '/checkout/',
-            'storeApiProxy' => '/api/wc',
-            'wpApiProxy'    => '/api/wp',
-            'runtime'       => 'cpanel-php',
+            'wpBaseUrl'             => $wpBaseUrl,
+            'blogUrl'               => $wpBaseUrl . '/blog/',
+            'checkoutUrl'           => $wpBaseUrl . '/checkout/',
+            'storeApiProxy'         => '/api/wc',
+            'wpApiProxy'            => '/api/wp',
+            'runtime'               => 'cpanel-php',
+            'mpesaDarajaConfigured' => $mpesaDarajaReady,
+            'mpesaWcTriggerReady'   => $mpesaWcEndpointReady,
+            'mpesaEnv'              => isset($mpesaCfg['env']) ? (string) $mpesaCfg['env'] : 'production',
+            'mpesaCallbackUrl'      => isset($mpesaCfg['callback_url']) && $mpesaCfg['callback_url'] !== ''
+                ? (string) $mpesaCfg['callback_url']
+                : ($siteBaseUrl . '/api/mpesa-callback'),
+            'wcRestSyncConfigured'  => $wcRestReady,
         ),
         200,
         'public, max-age=60'
+    );
+}
+
+// ----------------------------------------------------------------------------
+// 1b. GET /api/wc/order-status?order_id=...&order_key=...
+//     Secure, order_key-gated WooCommerce payment verification polling endpoint
+// ----------------------------------------------------------------------------
+if ($apiRoute === 'wc/order-status' && $method === 'GET') {
+    $orderId  = isset($_GET['order_id']) ? (int) $_GET['order_id'] : (isset($_GET['wcOrderId']) ? (int) $_GET['wcOrderId'] : 0);
+    $orderKey = isset($_GET['order_key']) ? afyalishe_sanitize((string) $_GET['order_key']) : (isset($_GET['key']) ? afyalishe_sanitize((string) $_GET['key']) : '');
+
+    if ($orderId <= 0 || $orderKey === '') {
+        afyalishe_json(
+            array(
+                'success' => false,
+                'code'    => 'missing_order_credentials',
+                'error'   => 'Both order_id and order_key are required to check payment status.',
+            ),
+            400
+        );
+    }
+
+    $orderUrl = $wpBaseUrl . '/wp-json/wc/store/v1/order/' . $orderId . '?key=' . rawurlencode($orderKey);
+    $oRes = afyalishe_proxy_request(
+        $orderUrl,
+        'GET',
+        array(
+            'Accept: application/json',
+            'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)',
+        ),
+        null,
+        $upstreamTimeout,
+        $verifySsl
+    );
+
+    if (!$oRes['ok']) {
+        afyalishe_json(
+            array(
+                'success' => false,
+                'code'    => 'wc_upstream_unavailable',
+                'error'   => 'Could not reach WooCommerce to verify order status.',
+            ),
+            502
+        );
+    }
+
+    $oJson = json_decode((string) $oRes['body'], true);
+    if ($oRes['status'] < 200 || $oRes['status'] >= 300 || !is_array($oJson) || !isset($oJson['status'])) {
+        $msg = is_array($oJson) && !empty($oJson['message']) ? (string) $oJson['message'] : 'Order not found or invalid order key.';
+        afyalishe_json(
+            array(
+                'success' => false,
+                'code'    => 'order_not_found',
+                'error'   => $msg,
+            ),
+            $oRes['status'] >= 400 ? $oRes['status'] : 404
+        );
+    }
+
+    $wcStatus = strtolower((string) $oJson['status']);
+    $isPaid = ($wcStatus === 'processing' || $wcStatus === 'completed');
+
+    // Extract M-Pesa receipt code if stored on transaction_id or order meta/payment_result
+    $mpesaReceipt = '';
+    if (!empty($oJson['transaction_id'])) {
+        $mpesaReceipt = afyalishe_sanitize((string) $oJson['transaction_id']);
+    }
+    if ($mpesaReceipt === '' && isset($oJson['payment_result']['payment_details']) && is_array($oJson['payment_result']['payment_details'])) {
+        foreach ($oJson['payment_result']['payment_details'] as $detail) {
+            if (is_array($detail) && isset($detail['key'], $detail['value']) && preg_match('/receipt|mpesa.?code|transaction/i', (string) $detail['key'])) {
+                $candidate = afyalishe_sanitize((string) $detail['value']);
+                if ($candidate !== '') {
+                    $mpesaReceipt = $candidate;
+                    break;
+                }
+            }
+        }
+    }
+
+    $totals = isset($oJson['totals']) && is_array($oJson['totals']) ? $oJson['totals'] : array();
+    $minorUnit = isset($totals['currency_minor_unit']) ? (int) $totals['currency_minor_unit'] : 2;
+    $rawTotal = isset($totals['total_price']) ? (float) $totals['total_price'] : 0;
+    $majorTotal = $minorUnit > 0 ? round($rawTotal / pow(10, $minorUnit), 2) : $rawTotal;
+
+    afyalishe_json(
+        array(
+            'success'      => true,
+            'orderId'      => $orderId,
+            'orderNumber'  => isset($oJson['order_number']) ? (string) $oJson['order_number'] : (string) $orderId,
+            'status'       => $wcStatus,
+            'paid'         => $isPaid,
+            'mpesaReceipt' => $mpesaReceipt,
+            'total'        => $majorTotal,
+            'currency'     => isset($totals['currency_code']) ? (string) $totals['currency_code'] : 'KES',
+            'erpEligible'  => $isPaid,
+        ),
+        200
     );
 }
 
@@ -244,8 +478,8 @@ if ($apiRoute === 'config' && $method === 'GET') {
 if (strpos($apiRoute, 'wc/') === 0) {
     $subPath = substr($apiRoute, 3);
 
-    // Restrict strictly to safe public WooCommerce Store API endpoints
-    if (!preg_match('/^(products(\/.*)?|cart(\/.*)?|checkout(\/.*)?|batch)$/i', $subPath)) {
+    // Restrict strictly to safe public WooCommerce Store API endpoints (including order/{id} polling)
+    if (!preg_match('/^(products(\/.*)?|cart(\/.*)?|checkout(\/.*)?|order\/\d+|batch)$/i', $subPath)) {
         afyalishe_json(array('code' => 'forbidden_route', 'message' => 'Store API route not permitted.'), 403);
     }
 
@@ -253,7 +487,7 @@ if (strpos($apiRoute, 'wc/') === 0) {
 
     $fwdHeaders = array(
         'Accept: application/json',
-        'User-Agent: AfyalisheHeadlessStorefront/2.0 (cPanel-PHP74)',
+        'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)',
     );
 
     $contentType = afyalishe_get_header('Content-Type');
@@ -324,7 +558,7 @@ if (strpos($apiRoute, 'wp/') === 0) {
     $targetUrl = $wpBaseUrl . '/wp-json/wp/v2/' . $subPath . $queryString;
     $fwdHeaders = array(
         'Accept: application/json',
-        'User-Agent: AfyalisheHeadlessStorefront/2.0 (cPanel-PHP74)',
+        'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)',
     );
 
     $res = afyalishe_proxy_request($targetUrl, $method, $fwdHeaders, null, $upstreamTimeout, $verifySsl);
@@ -436,7 +670,8 @@ if ($apiRoute === 'order-validate' && $method === 'POST') {
 }
 
 // ----------------------------------------------------------------------------
-// 6. POST /api/mpesa-stk -> Safaricom Phone Validation & Handshake
+// 6. POST /api/mpesa-stk -> Real Safaricom Daraja STK Push / WC M-Pesa Trigger
+//    NEVER returns a fake/simulated STK success if live credentials are missing.
 // ----------------------------------------------------------------------------
 if ($apiRoute === 'mpesa-stk' && $method === 'POST') {
     $raw = file_get_contents('php://input');
@@ -445,45 +680,414 @@ if ($apiRoute === 'mpesa-stk' && $method === 'POST') {
         $body = array();
     }
 
-    $phone   = isset($body['phone']) ? (string) $body['phone'] : '';
-    $amount  = isset($body['amount']) ? (int) round((float) $body['amount']) : 0;
-    $orderId = isset($body['orderId']) && $body['orderId'] !== '' ? afyalishe_sanitize((string) $body['orderId']) : ('AFY-' . mt_rand(100000, 999999));
+    $rawPhone  = isset($body['phone']) ? (string) $body['phone'] : '';
+    $amount    = isset($body['amount']) ? (int) round((float) $body['amount']) : 0;
+    $orderId   = isset($body['orderId']) && $body['orderId'] !== '' ? afyalishe_sanitize((string) $body['orderId']) : '';
+    $wcOrderId = isset($body['wcOrderId']) ? (int) $body['wcOrderId'] : 0;
+    $orderKey  = isset($body['orderKey']) ? afyalishe_sanitize((string) $body['orderKey']) : '';
 
-    $cleanPhone = preg_replace('/[\s\-\(\)\+]/', '', $phone);
-    if (strpos($cleanPhone, '0') === 0) {
-        $cleanPhone = '254' . substr($cleanPhone, 1);
+    $cleanPhone = afyalishe_normalize_ke_phone($rawPhone);
+    if ($cleanPhone === '') {
+        afyalishe_json(
+            array(
+                'success' => false,
+                'code'    => 'invalid_phone',
+                'error'   => 'Please enter a valid Safaricom M-Pesa number (07XX XXX XXX, 01XX XXX XXX, or +2547XX XXX XXX).',
+            ),
+            400
+        );
     }
 
-    if (!preg_match('/^254[17]\d{8}$/', $cleanPhone)) {
-        afyalishe_json(array('success' => false, 'error' => 'Invalid Safaricom phone number.'), 400);
+    if ($amount < 1) {
+        afyalishe_json(
+            array(
+                'success' => false,
+                'code'    => 'invalid_amount',
+                'error'   => 'Order amount must be at least KES 1 to initiate M-Pesa STK Push.',
+            ),
+            400
+        );
     }
 
-    afyalishe_json(
-        array(
-            'success'           => true,
-            'checkoutRequestId' => 'ws_CO_' . time(),
+    if ($orderId === '') {
+        $orderId = $wcOrderId > 0 ? ('WC-' . $wcOrderId) : ('AFY-' . mt_rand(100000, 999999));
+    }
+
+    // Mode A: Direct Safaricom Daraja Express STK Push
+    if ($mpesaDarajaReady) {
+        $tokenRes = afyalishe_daraja_token($mpesaCfg, $upstreamTimeout, $verifySsl);
+        if (!$tokenRes['ok']) {
+            afyalishe_json(
+                array(
+                    'success' => false,
+                    'code'    => 'daraja_auth_failed',
+                    'error'   => $tokenRes['error'],
+                ),
+                502
+            );
+        }
+
+        // Daraja requires East Africa Time (UTC+3) YYYYMMDDHHmmss timestamp
+        $tz = new DateTimeZone('Africa/Nairobi');
+        $now = new DateTime('now', $tz);
+        $timestamp = $now->format('YmdHis');
+
+        $shortcode = (string) $mpesaCfg['shortcode'];
+        $partyB = !empty($mpesaCfg['party_b']) ? (string) $mpesaCfg['party_b'] : $shortcode;
+        $passkey = (string) $mpesaCfg['passkey'];
+        $password = base64_encode($shortcode . $passkey . $timestamp);
+        $txType = !empty($mpesaCfg['transaction_type']) ? (string) $mpesaCfg['transaction_type'] : 'CustomerPayBillOnline';
+        $callbackUrl = !empty($mpesaCfg['callback_url']) ? (string) $mpesaCfg['callback_url'] : ($siteBaseUrl . '/api/mpesa-callback');
+        $prefix = !empty($mpesaCfg['account_prefix']) ? (string) $mpesaCfg['account_prefix'] : 'AFYALISHE';
+
+        // AccountReference max 12 alphanumeric chars per Safaricom spec
+        $cleanRef = preg_replace('/[^A-Za-z0-9\-]/', '', $prefix . '-' . $orderId);
+        $accountRef = substr($cleanRef !== '' ? $cleanRef : 'AFYALISHE', 0, 12);
+        $txDesc = substr('Afyalishe ' . $orderId, 0, 13);
+
+        $stkPayload = array(
+            'BusinessShortCode' => $shortcode,
+            'Password'          => $password,
+            'Timestamp'         => $timestamp,
+            'TransactionType'   => $txType,
+            'Amount'            => $amount,
+            'PartyA'            => $cleanPhone,
+            'PartyB'            => $partyB,
+            'PhoneNumber'       => $cleanPhone,
+            'CallBackURL'       => $callbackUrl,
+            'AccountReference'  => $accountRef,
+            'TransactionDesc'   => $txDesc,
+        );
+
+        $stkHeaders = array(
+            'Authorization: Bearer ' . $tokenRes['token'],
+            'Content-Type: application/json',
+            'Accept: application/json',
+        );
+        $stkUrl = $tokenRes['host'] . '/mpesa/stkpush/v1/processrequest';
+        $stkRes = afyalishe_proxy_request($stkUrl, 'POST', $stkHeaders, json_encode($stkPayload), $upstreamTimeout, $verifySsl);
+
+        $stkJson = json_decode((string) $stkRes['body'], true);
+        if (!$stkRes['ok'] || !is_array($stkJson) || (isset($stkJson['ResponseCode']) && (string) $stkJson['ResponseCode'] !== '0') || empty($stkJson['CheckoutRequestID'])) {
+            $errText = is_array($stkJson) && !empty($stkJson['errorMessage'])
+                ? (string) $stkJson['errorMessage']
+                : (is_array($stkJson) && !empty($stkJson['ResponseDescription'])
+                    ? (string) $stkJson['ResponseDescription']
+                    : 'Safaricom M-Pesa could not dispatch the STK prompt. Please try again.');
+            afyalishe_json(
+                array(
+                    'success' => false,
+                    'code'    => 'daraja_stk_rejected',
+                    'error'   => $errText,
+                ),
+                502
+            );
+        }
+
+        $checkoutRequestId = (string) $stkJson['CheckoutRequestID'];
+        $merchantRequestId = isset($stkJson['MerchantRequestID']) ? (string) $stkJson['MerchantRequestID'] : '';
+        $customerMessage = isset($stkJson['CustomerMessage']) && $stkJson['CustomerMessage'] !== ''
+            ? (string) $stkJson['CustomerMessage']
+            : ('Check your phone (' . $cleanPhone . ') for the M-Pesa PIN prompt.');
+
+        afyalishe_stk_state_save($checkoutRequestId, array(
+            'checkoutRequestId' => $checkoutRequestId,
+            'merchantRequestId' => $merchantRequestId,
             'orderId'           => $orderId,
+            'wcOrderId'         => $wcOrderId,
+            'orderKey'          => $orderKey,
             'phone'             => $cleanPhone,
             'amount'            => $amount,
-            'currency'          => 'KES',
-            'message'           => 'M-Pesa STK prompt initiated to ' . $cleanPhone . '. Please enter your M-Pesa PIN.',
+            'status'            => 'pending',
+            'mpesaReceipt'      => '',
+            'resultCode'        => null,
+            'resultDesc'        => 'Waiting for customer M-Pesa PIN confirmation',
+            'createdAt'         => gmdate('c'),
+            'updatedAt'         => gmdate('c'),
+        ));
+
+        afyalishe_json(
+            array(
+                'success'           => true,
+                'provider'          => 'safaricom-daraja',
+                'status'            => 'pending',
+                'checkoutRequestId' => $checkoutRequestId,
+                'merchantRequestId' => $merchantRequestId,
+                'orderId'           => $orderId,
+                'wcOrderId'         => $wcOrderId,
+                'phone'             => $cleanPhone,
+                'amount'            => $amount,
+                'currency'          => 'KES',
+                'message'           => $customerMessage,
+            ),
+            200
+        );
+    }
+
+    // Mode B: Configured WooCommerce M-Pesa Plugin Server-Side Trigger URL
+    if ($mpesaWcEndpointReady) {
+        $wcTriggerUrl = (string) $mpesaCfg['wc_stk_endpoint'];
+        $triggerPayload = json_encode(array(
+            'phone'     => $cleanPhone,
+            'amount'    => $amount,
+            'order_id'  => $wcOrderId > 0 ? $wcOrderId : $orderId,
+            'order_key' => $orderKey,
+        ));
+        $triggerHeaders = array(
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)',
+        );
+        $tRes = afyalishe_proxy_request($wcTriggerUrl, 'POST', $triggerHeaders, $triggerPayload, $upstreamTimeout, $verifySsl);
+        $tJson = json_decode((string) $tRes['body'], true);
+        if (!$tRes['ok'] || $tRes['status'] < 200 || $tRes['status'] >= 300) {
+            $errMsg = is_array($tJson) && !empty($tJson['message']) ? (string) $tJson['message'] : 'WooCommerce M-Pesa gateway failed to send STK Push.';
+            afyalishe_json(array('success' => false, 'code' => 'wc_mpesa_failed', 'error' => $errMsg), 502);
+        }
+        afyalishe_json(
+            array(
+                'success'           => true,
+                'provider'          => 'woocommerce-mpesa',
+                'status'            => 'pending',
+                'checkoutRequestId' => is_array($tJson) && !empty($tJson['CheckoutRequestID']) ? (string) $tJson['CheckoutRequestID'] : '',
+                'orderId'           => $orderId,
+                'wcOrderId'         => $wcOrderId,
+                'phone'             => $cleanPhone,
+                'amount'            => $amount,
+                'currency'          => 'KES',
+                'message'           => 'Check your phone (' . $cleanPhone . ') for the M-Pesa PIN prompt.',
+            ),
+            200
+        );
+    }
+
+    // Neither live Daraja credentials nor a WooCommerce M-Pesa plugin trigger is armed yet.
+    // Return honest 503 — NEVER simulate a fake STK Push prompt!
+    afyalishe_json(
+        array(
+            'success' => false,
+            'code'    => 'mpesa_not_configured',
+            'phone'   => $cleanPhone,
+            'amount'  => $amount,
+            'error'   => 'Live M-Pesa STK Push is not yet armed on the server. Please install and enable your M-Pesa gateway in store.afyalishewellness.co.ke/wp-admin (or add Safaricom Daraja credentials to api/secrets.php), or choose M-Pesa Paybill / Pay on Delivery.',
         ),
-        200
+        503
     );
 }
 
 // ----------------------------------------------------------------------------
-// 7. GET /api/health
+// 7. GET /api/mpesa-status -> Live Order & M-Pesa STK Status Polling
+// ----------------------------------------------------------------------------
+if ($apiRoute === 'mpesa-status' && $method === 'GET') {
+    $checkoutRequestId = isset($_GET['checkoutRequestId']) ? afyalishe_sanitize((string) $_GET['checkoutRequestId']) : '';
+    $wcOrderId         = isset($_GET['wcOrderId']) ? (int) $_GET['wcOrderId'] : 0;
+    $orderKey          = isset($_GET['orderKey']) ? afyalishe_sanitize((string) $_GET['orderKey']) : '';
+
+    if ($checkoutRequestId === '' && $wcOrderId <= 0) {
+        afyalishe_json(array('success' => false, 'error' => 'Missing checkoutRequestId or wcOrderId.'), 400);
+    }
+
+    $result = array(
+        'success'           => true,
+        'status'            => 'pending',
+        'wcStatus'          => null,
+        'mpesaReceipt'      => '',
+        'resultDesc'        => 'Waiting for M-Pesa PIN confirmation on your phone...',
+        'checkoutRequestId' => $checkoutRequestId,
+        'wcOrderId'         => $wcOrderId,
+    );
+
+    // 7a. Check live WooCommerce Store API order status if order_id + key provided
+    if ($wcOrderId > 0 && $orderKey !== '') {
+        $orderUrl = $wpBaseUrl . '/wp-json/wc/store/v1/order/' . $wcOrderId . '?key=' . rawurlencode($orderKey);
+        $oRes = afyalishe_proxy_request(
+            $orderUrl,
+            'GET',
+            array('Accept: application/json', 'User-Agent: AfyalisheHeadlessStorefront/2.1 (cPanel-PHP74)'),
+            null,
+            $upstreamTimeout,
+            $verifySsl
+        );
+        if ($oRes['ok'] && $oRes['status'] === 200) {
+            $oJson = json_decode((string) $oRes['body'], true);
+            if (is_array($oJson) && isset($oJson['status'])) {
+                $wcStatus = strtolower((string) $oJson['status']);
+                $result['wcStatus'] = $wcStatus;
+                if ($wcStatus === 'processing' || $wcStatus === 'completed') {
+                    $result['status'] = 'paid';
+                    $result['resultDesc'] = 'Payment confirmed and synced with Afyalishe WooCommerce.';
+                } elseif ($wcStatus === 'failed') {
+                    $result['status'] = 'failed';
+                    $result['resultDesc'] = 'M-Pesa payment failed. You can resend the M-Pesa prompt below.';
+                } elseif ($wcStatus === 'cancelled') {
+                    $result['status'] = 'cancelled';
+                    $result['resultDesc'] = 'Order was cancelled. You can resend the M-Pesa prompt below.';
+                }
+            }
+        }
+    }
+
+    // 7b. Check recorded Daraja callback state + live Safaricom STK Push Query if still pending
+    if ($checkoutRequestId !== '' && $result['status'] === 'pending') {
+        $state = afyalishe_stk_state_load($checkoutRequestId);
+        if (is_array($state) && isset($state['status']) && $state['status'] !== 'pending') {
+            $result['status'] = (string) $state['status'];
+            $result['mpesaReceipt'] = isset($state['mpesaReceipt']) ? (string) $state['mpesaReceipt'] : '';
+            $result['resultDesc'] = isset($state['resultDesc']) ? (string) $state['resultDesc'] : $result['resultDesc'];
+            afyalishe_json($result, 200);
+        }
+
+        if ($mpesaDarajaReady) {
+            $tokenRes = afyalishe_daraja_token($mpesaCfg, $upstreamTimeout, $verifySsl);
+            if ($tokenRes['ok']) {
+                $tz = new DateTimeZone('Africa/Nairobi');
+                $now = new DateTime('now', $tz);
+                $timestamp = $now->format('YmdHis');
+                $shortcode = (string) $mpesaCfg['shortcode'];
+                $password = base64_encode($shortcode . (string) $mpesaCfg['passkey'] . $timestamp);
+
+                $qPayload = array(
+                    'BusinessShortCode' => $shortcode,
+                    'Password'          => $password,
+                    'Timestamp'         => $timestamp,
+                    'CheckoutRequestID' => $checkoutRequestId,
+                );
+                $qRes = afyalishe_proxy_request(
+                    $tokenRes['host'] . '/mpesa/stkpushquery/v1/query',
+                    'POST',
+                    array(
+                        'Authorization: Bearer ' . $tokenRes['token'],
+                        'Content-Type: application/json',
+                        'Accept: application/json',
+                    ),
+                    json_encode($qPayload),
+                    $upstreamTimeout,
+                    $verifySsl
+                );
+                $qJson = json_decode((string) $qRes['body'], true);
+                if ($qRes['ok'] && is_array($qJson) && isset($qJson['ResultCode'])) {
+                    $rc = (string) $qJson['ResultCode'];
+                    $rd = isset($qJson['ResultDesc']) ? (string) $qJson['ResultDesc'] : '';
+                    if ($rc === '0') {
+                        $result['status'] = 'paid';
+                        $result['resultDesc'] = $rd !== '' ? $rd : 'M-Pesa payment confirmed.';
+                        if (is_array($state)) {
+                            $state['status'] = 'paid';
+                            $state['resultCode'] = 0;
+                            $state['resultDesc'] = $result['resultDesc'];
+                            $state['updatedAt'] = gmdate('c');
+                            afyalishe_stk_state_save($checkoutRequestId, $state);
+                        }
+                    } elseif ($rc === '1032') {
+                        $result['status'] = 'cancelled';
+                        $result['resultDesc'] = 'M-Pesa prompt was cancelled on your phone. Tap "Resend M-Pesa Prompt" to try again.';
+                    } elseif ($rc !== '' && $rc !== '4999') {
+                        $result['status'] = 'failed';
+                        $result['resultDesc'] = $rd !== '' ? $rd : 'M-Pesa payment could not be completed. Tap "Resend M-Pesa Prompt" to try again.';
+                    }
+                }
+            }
+        }
+    }
+
+    afyalishe_json($result, 200);
+}
+
+// ----------------------------------------------------------------------------
+// 8. POST /api/mpesa-callback -> Safaricom Daraja STK Callback Receiver
+// ----------------------------------------------------------------------------
+if ($apiRoute === 'mpesa-callback' && $method === 'POST') {
+    $raw = file_get_contents('php://input');
+    $body = json_decode((string) $raw, true);
+    $cb = (is_array($body) && isset($body['Body']['stkCallback']) && is_array($body['Body']['stkCallback']))
+        ? $body['Body']['stkCallback']
+        : null;
+
+    if (!$cb || empty($cb['CheckoutRequestID'])) {
+        afyalishe_json(array('ResultCode' => 1, 'ResultDesc' => 'Invalid callback payload'), 400);
+    }
+
+    $checkoutRequestId = (string) $cb['CheckoutRequestID'];
+    $resultCode = isset($cb['ResultCode']) ? (int) $cb['ResultCode'] : -1;
+    $resultDesc = isset($cb['ResultDesc']) ? (string) $cb['ResultDesc'] : '';
+
+    $receiptNumber = '';
+    $paidAmount = 0;
+    $paidPhone = '';
+    if (isset($cb['CallbackMetadata']['Item']) && is_array($cb['CallbackMetadata']['Item'])) {
+        foreach ($cb['CallbackMetadata']['Item'] as $metaItem) {
+            if (!is_array($metaItem) || !isset($metaItem['Name'])) {
+                continue;
+            }
+            $mName = (string) $metaItem['Name'];
+            $mVal = isset($metaItem['Value']) ? $metaItem['Value'] : '';
+            if ($mName === 'MpesaReceiptNumber') {
+                $receiptNumber = (string) $mVal;
+            } elseif ($mName === 'Amount') {
+                $paidAmount = (int) round((float) $mVal);
+            } elseif ($mName === 'PhoneNumber') {
+                $paidPhone = (string) $mVal;
+            }
+        }
+    }
+
+    $state = afyalishe_stk_state_load($checkoutRequestId);
+    if (!is_array($state)) {
+        $state = array('checkoutRequestId' => $checkoutRequestId, 'wcOrderId' => 0, 'phone' => $paidPhone);
+    }
+
+    if ($resultCode === 0) {
+        $state['status'] = 'paid';
+        $state['mpesaReceipt'] = $receiptNumber;
+        if ($paidAmount > 0) {
+            $state['amount'] = $paidAmount;
+        }
+        if ($paidPhone !== '') {
+            $state['phone'] = $paidPhone;
+        }
+    } elseif ($resultCode === 1032) {
+        $state['status'] = 'cancelled';
+    } else {
+        $state['status'] = 'failed';
+    }
+
+    $state['resultCode'] = $resultCode;
+    $state['resultDesc'] = $resultDesc;
+    $state['updatedAt'] = gmdate('c');
+    afyalishe_stk_state_save($checkoutRequestId, $state);
+
+    // Automatically mark WooCommerce order Paid/Processing so WooCommerce -> iCoreERP sync fires
+    if ($resultCode === 0 && !empty($state['wcOrderId']) && $wcRestReady) {
+        afyalishe_wc_mark_order_paid(
+            $wpBaseUrl,
+            $wcRestCfg,
+            (int) $state['wcOrderId'],
+            $receiptNumber,
+            isset($state['phone']) ? (string) $state['phone'] : $paidPhone,
+            $upstreamTimeout,
+            $verifySsl
+        );
+    }
+
+    // Standard Safaricom acknowledgement response
+    afyalishe_json(array('ResultCode' => 0, 'ResultDesc' => 'Accepted'), 200);
+}
+
+// ----------------------------------------------------------------------------
+// 9. GET /api/health
 // ----------------------------------------------------------------------------
 if ($apiRoute === 'health' && $method === 'GET') {
     afyalishe_json(
         array(
-            'status'      => 'healthy',
-            'timestamp'   => gmdate('c'),
-            'service'     => 'Afyalishe Wellness cPanel PHP API Proxy',
-            'phpVersion'  => PHP_VERSION,
-            'curlEnabled' => function_exists('curl_init'),
-            'wpBaseUrl'   => $wpBaseUrl,
+            'status'                => 'healthy',
+            'timestamp'             => gmdate('c'),
+            'service'               => 'Afyalishe Wellness cPanel PHP API Proxy',
+            'phpVersion'            => PHP_VERSION,
+            'curlEnabled'           => function_exists('curl_init'),
+            'wpBaseUrl'             => $wpBaseUrl,
+            'mpesaDarajaConfigured' => $mpesaDarajaReady,
+            'mpesaWcTriggerReady'   => $mpesaWcEndpointReady,
+            'wcRestSyncConfigured'  => $wcRestReady,
         ),
         200
     );

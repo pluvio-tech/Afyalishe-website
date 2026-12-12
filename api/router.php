@@ -11,7 +11,7 @@ $uriPath = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : 
 $docRoot = dirname(__DIR__);
 
 // 1. Block sensitive files identically to .htaccess
-if (preg_match('#^/(\.git|\.env|\.dev\.vars|api/config\.php|api/router\.php|wp-config\.php)|(\.(docx|md|sql|bak|log|zip))$#i', $uriPath)) {
+if (preg_match('#^/(\.git|\.env|\.dev\.vars|api/config\.php|api/secrets\.php|api/secrets\.example\.php|api/router\.php|wp-config\.php)|(\.(docx|md|sql|bak|log|zip))$#i', $uriPath)) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
     echo '403 Forbidden';

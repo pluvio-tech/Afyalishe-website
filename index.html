@@ -42,9 +42,9 @@
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
-  <link rel="stylesheet" href="assets/css/motionsites-hero.css?v=3">
+  <link rel="stylesheet" href="assets/css/components.css?v=3">
+  <link rel="stylesheet" href="assets/css/pages.css?v=3">
+  <link rel="stylesheet" href="assets/css/motionsites-hero.css?v=2">
   <link rel="stylesheet" href="assets/css/ad-carousel.css?v=1">
   <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=1">
 </head>
@@ -100,24 +100,25 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer Navigation -->
-  <div class="cart-overlay mobile-nav-overlay"></div>
-  <aside class="cart-drawer-panel mobile-nav-drawer" style="right: -320px; max-width: 300px;" aria-label="Mobile Navigation">
+  <!-- Mobile Drawer Navigation (Hydrated & Managed Globally by ui.js) -->
+  <div class="mobile-nav-overlay" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="cart-drawer-head">
-      <h3 style="font-size: 17px;">Menu</h3>
-      <button class="cart-stepper-btn mobile-nav-close" aria-label="Close navigation" onclick="document.querySelector('.mobile-nav-drawer').classList.remove('open'); document.querySelector('.mobile-nav-overlay').classList.remove('open');">&times;</button>
+      <h3>Menu</h3>
+      <button type="button" class="drawer-close-btn mobile-nav-close" aria-label="Close navigation">&times;</button>
     </div>
-    <nav style="display: flex; flex-direction: column; padding: 20px; gap: 14px;">
-      <a href="index.html" class="nav-link active" style="font-size: 17px;">Home</a>
-      <a href="shop.html" class="nav-link" style="font-size: 17px;">Shop All 11 Products</a>
-      <a href="about.html" class="nav-link" style="font-size: 17px;">About Us</a>
-      <a href="where-to-buy.html" class="nav-link" style="font-size: 17px;">Where to Buy (Stockists)</a>
-      <a href="services.html" class="nav-link" style="font-size: 17px;">Nutritional Services</a>
-      <a href="blog.html" class="nav-link" style="font-size: 17px;">Blog</a>
-      <a href="contact.html" class="nav-link" style="font-size: 17px;">Contact</a>
-      <hr style="border: 0; border-top: 1px solid var(--color-border); margin: 6px 0;">
-      <a href="https://wa.me/254759561657" target="_blank" class="btn btn-whatsapp-action btn-sm" rel="noopener noreferrer">WhatsApp +254 759 561657</a>
+    <nav class="mobile-nav-body" aria-label="Mobile Navigation Links">
+      <a href="index.html" class="mobile-nav-link active" aria-current="page">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop All 11 Products</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="where-to-buy.html" class="mobile-nav-link">Where to Buy (Stockists)</a>
+      <a href="services.html" class="mobile-nav-link">Nutritional Services</a>
+      <a href="blog.html" class="mobile-nav-link">Blog</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
     </nav>
+    <div class="mobile-nav-foot">
+      <a href="https://wa.me/254759561657" target="_blank" class="btn btn-whatsapp-action btn-sm btn-full" rel="noopener noreferrer">WhatsApp +254 759 561657</a>
+    </div>
   </aside>
 
   <main id="main-content">
@@ -831,7 +832,7 @@
   <!-- App & Headless WooCommerce / MotionSites Interactive Scripts -->
   <script src="assets/js/wc-client.js?v=2"></script>
   <script src="assets/js/store.js?v=6"></script>
-  <script src="assets/js/ui.js?v=2"></script>
+  <script src="assets/js/ui.js?v=3"></script>
   <script src="assets/js/main.js?v=6"></script>
   <script src="assets/js/motionsites-hero.js?v=3"></script>
   <script src="assets/js/ad-carousel.js?v=3"></script>

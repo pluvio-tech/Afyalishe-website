@@ -14,8 +14,8 @@
   <!-- Core Styles -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/components.css?v=3">
+  <link rel="stylesheet" href="assets/css/pages.css?v=3">
   <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=1">
 </head>
 <body>
@@ -38,26 +38,29 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="cart-count-badge" style="display: none;">0</span>
         </button>
+        <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main class="section">
     <div class="container" style="max-width: 720px;">
-      <div style="background: #FFFFFF; border-radius: 22px; border: 1.5px solid var(--color-primary); padding: clamp(24px, 4vw, 40px); box-shadow: 0 20px 50px -16px rgba(20, 34, 18, 0.14);">
+      <div style="background: #FFFFFF; border-radius: 22px; border: 1.5px solid var(--color-primary); padding: clamp(22px, 4vw, 40px); box-shadow: 0 20px 50px -16px rgba(20, 34, 18, 0.14);">
         <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px;">
           <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(88, 144, 56, 0.14); color: var(--color-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </span>
           <div>
             <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary);">Order Received</div>
-            <h1 id="oc-title" style="font-size: clamp(24px, 3vw, 30px); margin: 0;">Thank you for your order</h1>
+            <h1 id="oc-title" style="font-size: clamp(22px, 3vw, 30px); margin: 0;">Thank you for your order</h1>
           </div>
         </div>
 
         <p style="font-size: 15px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 24px;">
           Your Afyalishe Wellness order has been recorded for dispatch from our Nyeri facility. Keep your order reference below for courier updates.
         </p>
+
+        <div id="oc-mpesa-live-banner" class="mpesa-stk-panel" style="display: none; margin-bottom: 20px;" role="status" aria-live="polite"></div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; background: var(--color-bg-page); border-radius: 14px; padding: 18px; margin-bottom: 24px; font-size: 13.5px;">
           <div>
@@ -75,6 +78,10 @@
           <div>
             <div style="color: var(--color-text-secondary); margin-bottom: 2px;">Status</div>
             <strong id="oc-status" style="color: var(--color-primary);">Confirmed for Dispatch</strong>
+          </div>
+          <div id="oc-receipt-wrap" style="display: none;">
+            <div style="color: var(--color-text-secondary); margin-bottom: 2px;">M-Pesa Receipt</div>
+            <strong id="oc-mpesa-receipt" class="mono-id" style="font-size: 14.5px; color: var(--color-primary);"></strong>
           </div>
         </div>
 
@@ -110,21 +117,21 @@
       <div style="display: flex; gap: 12px; font-size: 13px;">
         <a href="shop.html" style="color: rgba(255,255,255,0.85);">Shop</a>
         <span>&bull;</span>
-        <a data-wp-blog-link href="https://afyalishewellness.co.ke/blog/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.85);">WordPress Blog</a>
+        <a data-wp-blog-link href="https://store.afyalishewellness.co.ke/blog/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.85);">WordPress Blog</a>
       </div>
     </div>
   </footer>
 
   <div class="cart-overlay"></div>
   <aside class="cart-drawer-panel" aria-label="Cart">
-    <div class="cart-drawer-head"><h3>Your Cart</h3><button class="cart-stepper-btn cart-close-btn">&times;</button></div>
+    <div class="cart-drawer-head"><h3>Your Cart</h3><button class="cart-stepper-btn cart-close-btn" aria-label="Close cart">&times;</button></div>
     <div class="cart-drawer-items" id="cart-drawer-items"></div>
     <div class="cart-drawer-foot"></div>
   </aside>
 
-  <script src="assets/js/wc-client.js?v=1"></script>
+  <script src="assets/js/wc-client.js?v=2"></script>
   <script src="assets/js/store.js?v=6"></script>
-  <script src="assets/js/ui.js?v=2"></script>
+  <script src="assets/js/ui.js?v=3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
@@ -140,6 +147,63 @@
       if (receipt.paymentMethod) document.getElementById('oc-payment').textContent = receipt.paymentMethod;
       if (receipt.address) document.getElementById('oc-address').textContent = receipt.address;
       if (receipt.status) document.getElementById('oc-status').textContent = receipt.status;
+      if (receipt.mpesaReceipt) {
+        document.getElementById('oc-receipt-wrap').style.display = 'block';
+        document.getElementById('oc-mpesa-receipt').textContent = receipt.mpesaReceipt;
+      }
+
+      // If order is linked to live WooCommerce / Daraja and still pending, poll /api/wc/order-status cleanly
+      const isPending = /pending/i.test(String(receipt.status || ''));
+      if (isPending && (receipt.checkoutRequestId || (receipt.wcOrderId && receipt.orderKey))) {
+        const banner = document.getElementById('oc-mpesa-live-banner');
+        const refreshStatus = async () => {
+          try {
+            let paid = false;
+            let statusText = 'pending';
+            let receiptCode = '';
+            let descText = 'Enter your M-Pesa PIN on your phone to complete payment.';
+
+            if (receipt.wcOrderId && receipt.orderKey) {
+              const wcRes = await fetch(
+                `/api/wc/order-status?order_id=${encodeURIComponent(receipt.wcOrderId)}&order_key=${encodeURIComponent(receipt.orderKey)}`,
+                { headers: { Accept: 'application/json' } }
+              );
+              const wcData = await wcRes.json().catch(() => null);
+              if (wcRes.ok && wcData && wcData.success) {
+                paid = Boolean(wcData.paid);
+                statusText = wcData.status || 'pending';
+                if (wcData.mpesaReceipt) receiptCode = wcData.mpesaReceipt;
+              }
+            } else if (receipt.checkoutRequestId) {
+              const res = await fetch(
+                `/api/mpesa-status?checkoutRequestId=${encodeURIComponent(receipt.checkoutRequestId)}`,
+                { headers: { Accept: 'application/json' } }
+              );
+              const data = await res.json().catch(() => null);
+              if (res.ok && data) {
+                paid = data.status === 'paid';
+                statusText = data.status || 'pending';
+                if (data.mpesaReceipt) receiptCode = data.mpesaReceipt;
+                if (data.resultDesc) descText = data.resultDesc;
+              }
+            }
+
+            if (paid) {
+              document.getElementById('oc-status').textContent = 'Payment Verified & Order Confirmed';
+              if (receiptCode) {
+                document.getElementById('oc-receipt-wrap').style.display = 'block';
+                document.getElementById('oc-mpesa-receipt').textContent = receiptCode;
+              }
+              if (banner) banner.style.display = 'none';
+            } else if (banner) {
+              banner.style.display = 'block';
+              banner.className = `mpesa-stk-panel is-${statusText === 'pending' ? 'pending' : 'failed'}`;
+              banner.innerHTML = `<div class="mpesa-stk-head"><div><strong class="mpesa-stk-title">${statusText === 'pending' ? 'Waiting for M-Pesa PIN Confirmation' : 'Payment Not Completed'}</strong><p class="mpesa-stk-detail">${descText}</p></div></div>`;
+            }
+          } catch (_) {}
+        };
+        refreshStatus();
+      }
 
       const items = Array.isArray(receipt.items) ? receipt.items : [];
       const listEl = document.getElementById('oc-items-list');
