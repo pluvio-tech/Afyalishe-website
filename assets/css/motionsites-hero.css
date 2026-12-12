@@ -6,7 +6,7 @@
 /* 1. Anti-white-flash guard: match first slide colour before first paint */
 html:has(body.page-cinematic-home),
 body.page-cinematic-home {
-  background-color: #6E9F4A;
+  background-color: #527D3B;
   overflow-x: clip;
 }
 
@@ -149,7 +149,7 @@ body.page-cinematic-home .site-header.scrolled .hamburger-btn span {
   overflow: hidden;
   user-select: none;
   touch-action: pan-y;
-  background-color: #6E9F4A;
+  background-color: #527D3B;
 }
 
 /* Subtle organic grain overlay (zero banding, unifies colour fields) */
@@ -182,10 +182,11 @@ body.page-cinematic-home .site-header.scrolled .hamburger-btn span {
   z-index: 1;
 }
 
-.ms-slide[data-product="chia"] { background-color: #6E9F4A; }
-.ms-slide[data-product="yacon"] { background-color: #B8733E; }
-.ms-slide[data-product="hibiscus"] { background-color: #B8456E; }
-.ms-slide[data-product="granola"] { background-color: #A97D38; }
+.ms-slide[data-product="chia"] { background-color: #527D3B; }
+.ms-slide[data-product="yoghurt"] { background-color: #C07C28; }
+.ms-slide[data-product="yacon"] { background-color: #8C4B1F; }
+.ms-slide[data-product="hibiscus"] { background-color: #A62C54; }
+.ms-slide[data-product="granola"] { background-color: #8A5C27; }
 
 /* Scaled 1440x900 design frame */
 .ms-frame {
@@ -228,22 +229,31 @@ body.page-cinematic-home .site-header.scrolled .hamburger-btn span {
   filter: blur(calc(5 * var(--ms-u)));
 }
 
-/* Layer 3: Centered Real Product Cutout (Never Bobs) */
+/* Layer 3: Background-Free Transparent Studio Product Cutout */
 .ms-bottle-link {
   position: absolute;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: auto;
-  border-radius: 16px;
+  background: transparent;
+  border: none;
+  perspective: 1100px;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ms-bottle-link:hover {
-  transform: scale(1.028) translateY(-4px);
+.ms-cutout-stage {
+  animation: ms-hero-levitate 5.4s ease-in-out infinite alternate;
+}
+
+.ms-cutout-stage:hover {
+  animation-play-state: paused;
 }
 
 .ms-bottle-link:focus-visible {
   outline: 2px solid #FFFFFF;
-  outline-offset: 6px;
+  outline-offset: 8px;
+  border-radius: 16px;
 }
 
 .ms-bottle-img {
@@ -251,7 +261,23 @@ body.page-cinematic-home .site-header.scrolled .hamburger-btn span {
   height: 100%;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 calc(14 * var(--ms-u)) calc(24 * var(--ms-u)) rgba(12, 18, 10, 0.24));
+  transform: perspective(1000px) rotateX(var(--htx, 0deg)) rotateY(var(--hty, 0deg));
+  filter:
+    drop-shadow(0 calc(26 * var(--ms-u)) calc(38 * var(--ms-u)) rgba(10, 16, 8, 0.34))
+    drop-shadow(0 calc(8 * var(--ms-u)) calc(14 * var(--ms-u)) rgba(10, 16, 8, 0.18));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.ms-cutout-stage:hover .ms-bottle-img {
+  transform: perspective(1000px) rotateX(var(--htx, 0deg)) rotateY(var(--hty, 0deg)) scale(1.035);
+  filter:
+    drop-shadow(0 calc(34 * var(--ms-u)) calc(46 * var(--ms-u)) rgba(8, 14, 6, 0.42))
+    drop-shadow(0 calc(10 * var(--ms-u)) calc(18 * var(--ms-u)) rgba(8, 14, 6, 0.22));
+}
+
+@keyframes ms-hero-levitate {
+  0% { transform: translateY(calc(-5 * var(--ms-u))); }
+  100% { transform: translateY(calc(5 * var(--ms-u))); }
 }
 
 /* Layer 4 & 5: Floating Botanical Pieces & Blurred Foreground Corners */

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout & Delivery | Afyalishe Wellness Kenya</title>
-  <meta name="description" content="Guest checkout with standardized Kenyan delivery zones (Nairobi Metro KES 350, Nyeri KES 250, Rest of Kenya KES 450) and M-Pesa STK push payment.">
+  <title>Checkout &amp; Delivery | Afyalishe Wellness Kenya</title>
+  <meta name="description" content="In-web checkout for Afyalishe Wellness powered by Headless WooCommerce Store API with M-Pesa mobile money and nationwide Kenyan delivery.">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Styles -->
   <link rel="stylesheet" href="assets/css/variables.css">
@@ -37,262 +37,168 @@
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn icon-btn-cart btn-open-cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="cart-count-badge" style="display: none;">0</span></button>
+        <button class="icon-btn icon-btn-cart btn-open-cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count-badge" style="display: none;">0</span>
+        </button>
+        <button class="hamburger-btn" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main class="section">
     <div class="container">
-      <div id="checkout-container">
-        <!-- Confirmed View Placeholder -->
-        <div id="confirmed-view" style="display: none; max-width: 600px; margin: 0 auto; background: #FFFFFF; border-radius: var(--radius-panel-outer); border: 1.5px solid var(--color-primary); padding: var(--padding-panel); box-shadow: var(--shadow-modal); text-align: center;">
-          <h1 style="font-size: 26px; margin-bottom: 8px;" id="confirmed-order-number">Order Confirmed</h1>
-          <p style="font-size: 15px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 24px;">
-            Your order has been registered at our Nyeri dispatch hub. Our logistics desk will reach out via WhatsApp to confirm the courier schedule.
-          </p>
-
-          <div style="background: var(--color-bg-page); border-radius: var(--radius-md); padding: 16px; text-align: left; margin-bottom: 24px; font-size: 14px;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-              <span style="color: var(--color-text-secondary);">Payment:</span>
-              <strong id="confirmed-payment-method">M-Pesa STK Push</strong>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-              <span style="color: var(--color-text-secondary);">Delivery Destination:</span>
-              <strong id="confirmed-delivery-dest">Nairobi Metro</strong>
-            </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: var(--color-text-secondary);">Status:</span>
-              <strong style="color: var(--color-primary);">Dispatching from Nyeri</strong>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <a href="https://wa.me/254759561657?text=Hello%2C%20I%20just%20placed%20an%20order%20online%20and%20would%20like%20to%20track%20it." target="_blank" class="btn btn-whatsapp-action" rel="noopener noreferrer">
-              <span>Track on WhatsApp (+254 759 561657)</span>
-            </a>
-            <a href="shop.html" class="btn btn-secondary">Continue Shopping</a>
-          </div>
-        </div>
-
-        <!-- Checkout Form Grid (Rule 2: Drop redundant labels, Rule 8: Group with spacing) -->
-        <div id="checkout-form-view" class="checkout-grid">
-          <div>
-            <!-- Step 1: Customer Details -->
-            <div class="checkout-section-panel">
-              <h2>1. Delivery Destination</h2>
-              
-              <div class="form-field">
-                <input type="text" id="checkout-name" class="form-input" required placeholder="Full Name">
-              </div>
-
-              <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <input type="tel" id="checkout-phone" class="form-input tabular-nums" required placeholder="Safaricom Phone (0759 561657)">
-                <input type="email" id="checkout-email" class="form-input" placeholder="Email Address">
-              </div>
-
-              <div class="form-field">
-                <input type="text" id="checkout-address" class="form-input" required placeholder="Street / Building / Landmark">
-              </div>
-
-              <div class="form-field">
-                <input type="text" id="checkout-town" class="form-input" required placeholder="Town / County (e.g. Nairobi, Nyeri, Juja)">
-              </div>
-            </div>
-
-            <!-- Step 2: Kenyan Delivery Zones (Rule 18: Tabular numerals) -->
-            <div class="checkout-section-panel">
-              <h2>2. Delivery Zone</h2>
-              <div class="delivery-tier-list">
-                <div class="delivery-tier-item active" data-zone-id="nairobi">
-                  <div>
-                    <strong style="display: block; font-size: 14.5px;">Nairobi Metro</strong>
-                    <span style="font-size: 12.5px; color: var(--color-text-secondary);">Same-day or next-day courier to doorstep.</span>
-                  </div>
-                  <span class="delivery-tier-fee">KES 350</span>
-                </div>
-
-                <div class="delivery-tier-item" data-zone-id="nyeri-central">
-                  <div>
-                    <strong style="display: block; font-size: 14.5px;">Nyeri &amp; Central Kenya</strong>
-                    <span style="font-size: 12.5px; color: var(--color-text-secondary);">Direct dispatch from Nyeri facility within 12–24 hours.</span>
-                  </div>
-                  <span class="delivery-tier-fee">KES 250</span>
-                </div>
-
-                <div class="delivery-tier-item" data-zone-id="rest-of-kenya">
-                  <div>
-                    <strong style="display: block; font-size: 14.5px;">Rest of Kenya</strong>
-                    <span style="font-size: 12.5px; color: var(--color-text-secondary);">Mombasa, Nakuru, Kisumu, Eldoret, etc. (24–48 hours).</span>
-                  </div>
-                  <span class="delivery-tier-fee">KES 450</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 3: Payment (Rule 10: Dominant CTA, Rule 19: Loading states) -->
-            <div class="checkout-section-panel">
-              <h2>3. Payment Method</h2>
-
-              <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-sm btn-secondary payment-tab-btn active" data-payment-method="mpesa-stk">
-                  M-Pesa STK Push
-                </button>
-                <button type="button" class="btn btn-sm btn-secondary payment-tab-btn" data-payment-method="mpesa-paybill">
-                  Paybill / Buy Goods
-                </button>
-                <button type="button" class="btn btn-sm btn-secondary payment-tab-btn" data-payment-method="card">
-                  Card Payment
-                </button>
-              </div>
-
-              <!-- Panel 1: STK Push -->
-              <div class="payment-panel" id="panel-mpesa-stk">
-                <div style="background: var(--color-bg-page); border-radius: var(--radius-md); padding: 16px;">
-                  <p style="font-size: 13.5px; margin-bottom: 12px; color: var(--color-text-primary);">
-                    Enter your Safaricom phone number to receive an immediate payment prompt on your phone screen:
-                  </p>
-                  <div class="form-field" style="margin-bottom: 12px;">
-                    <input type="tel" id="mpesa-phone" class="form-input tabular-nums" placeholder="0759 561657">
-                  </div>
-                  <!-- Rule 10: Dominant Primary CTA in Fresh Lime -->
-                  <button type="button" class="btn btn-primary btn-full btn-lg" id="btn-mpesa-pay">
-                    <span>Send M-Pesa Prompt to Phone</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Panel 2: Paybill -->
-              <div class="payment-panel" id="panel-mpesa-paybill" style="display: none;">
-                <div style="background: var(--color-bg-page); border-radius: var(--radius-md); padding: 16px; font-size: 13.5px; line-height: 1.6;">
-                  Paybill / Business No: <strong class="mono-id">522522</strong><br>
-                  Account: <strong class="mono-id">AFYALISHE</strong><br>
-                  Once transferred, our dispatch desk will confirm your payment.
-                  <div style="margin-top: 14px;">
-                    <button type="button" class="btn btn-secondary btn-full" onclick="window.AFYALISHE_CHECKOUT.completeOrder('M-Pesa Paybill')">Confirm Transfer</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 3: Card -->
-              <div class="payment-panel" id="panel-card" style="display: none;">
-                <div style="background: var(--color-bg-page); border-radius: var(--radius-md); padding: 16px;">
-                  <div class="form-field">
-                    <input type="text" id="card-number" class="form-input tabular-nums" placeholder="Card Number (16 Digits)">
-                  </div>
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-                    <input type="text" id="card-expiry" class="form-input tabular-nums" placeholder="MM/YY">
-                    <input type="password" id="card-cvv" class="form-input tabular-nums" placeholder="CVV" maxlength="4">
-                  </div>
-                  <button type="button" class="btn btn-primary btn-full btn-lg" id="btn-card-pay">
-                    <span>Pay Securely with Card</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Order Summary & Direct WhatsApp (Rule 8, 10, 18) -->
-          <div>
-            <div class="checkout-section-panel" style="position: sticky; top: calc(var(--header-height) + 20px);">
-              <h2>Order Summary</h2>
-              <div id="checkout-cart-items" style="max-height: 260px; overflow-y: auto; margin-bottom: 16px;"></div>
-
-              <div style="border-top: 1px solid var(--color-border); padding-top: 14px; margin-bottom: 16px;">
-                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px;">
-                  <span>Delivery Courier:</span>
-                  <strong id="checkout-delivery-fee" class="tabular-nums" style="color: var(--color-primary);">KES 350</strong>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px;">
-                  <span>Product Pricing:</span>
-                  <span>Confirmed on Order</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 15px; border-top: 1px solid var(--color-border-subtle); padding-top: 10px;">
-                  <strong>Total:</strong>
-                  <strong id="checkout-total-val" class="tabular-nums" style="color: var(--color-primary);">KES 350 + Products</strong>
-                </div>
-              </div>
-
-              <!-- Direct WhatsApp Ordering -->
-              <div style="background: var(--color-bg-page); border-radius: var(--radius-md); padding: 14px; text-align: center; margin-bottom: 12px;">
-                <span style="font-family: var(--font-heading); font-size: 13.5px; font-weight: 700; display: block; margin-bottom: 4px;">Prefer WhatsApp Order?</span>
-                <p style="font-size: 12.5px; color: var(--color-text-secondary); margin-bottom: 10px;">
-                  Skip checkout forms and route your inquiry directly to our sales rep.
-                </p>
-                <button type="button" class="btn btn-whatsapp-action btn-sm btn-full" id="btn-whatsapp-checkout">
-                  <span>Send Order to WhatsApp (+254 759 561657)</span>
-                </button>
-              </div>
-
-              <div style="font-size: 12px; color: var(--color-text-tertiary); text-align: center;">
-                256-bit SSL encrypted &bull; Kenya Data Protection Act 2019
-              </div>
-            </div>
-          </div>
-        </div>
+      <div style="margin-bottom: 28px;">
+        <h1 style="font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 6px;">Complete Your Order</h1>
+        <p style="font-size: 15px; color: var(--color-text-secondary); margin: 0;">
+          Fast checkout synced with Afyalishe's WooCommerce dispatch system in Nyeri.
+        </p>
       </div>
+
+      <!-- Subtle Backend Sync Notice (shown dynamically only when WooCommerce catalog/gateways are pending activation) -->
+      <div id="checkout-sync-notice" style="display: none; background: rgba(88, 144, 56, 0.08); border: 1px solid rgba(88, 144, 56, 0.28); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 24px; font-size: 13.5px; color: var(--color-text-primary); line-height: 1.5;"></div>
+
+      <form id="afyalishe-checkout-form" class="checkout-grid" novalidate>
+        <div>
+          <!-- 1. Billing & Delivery Details -->
+          <div class="checkout-section-panel">
+            <h2>1. Billing &amp; Delivery Details</h2>
+
+            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <input type="text" id="checkout-first-name" class="form-input" required autocomplete="given-name" placeholder="First Name">
+              <input type="text" id="checkout-last-name" class="form-input" required autocomplete="family-name" placeholder="Last Name">
+            </div>
+
+            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <input type="tel" id="checkout-phone" class="form-input tabular-nums" required autocomplete="tel" placeholder="Phone / M-Pesa (07XX XXX XXX)">
+              <input type="email" id="checkout-email" class="form-input" required autocomplete="email" placeholder="Email Address (for receipt)">
+            </div>
+
+            <div class="form-field">
+              <input type="text" id="checkout-address" class="form-input" required autocomplete="street-address" placeholder="Street, Apartment, Building or Landmark">
+            </div>
+
+            <div class="form-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <input type="text" id="checkout-town" class="form-input" required autocomplete="address-level2" placeholder="Town / City (e.g. Nairobi, Nyeri, Nakuru)">
+              <input type="text" id="checkout-county" class="form-input" autocomplete="address-level1" placeholder="County (e.g. Nairobi, Nyeri, Kiambu)">
+            </div>
+
+            <div class="form-field" style="margin-bottom: 0;">
+              <textarea id="checkout-note" class="form-input" rows="2" placeholder="Delivery notes or preferred time window (optional)"></textarea>
+            </div>
+          </div>
+
+          <!-- 2. Delivery / Shipping Method -->
+          <div class="checkout-section-panel">
+            <h2>2. Delivery Method</h2>
+            <div class="delivery-tier-list" id="checkout-shipping-list">
+              <!-- Dynamically rendered from live WooCommerce shipping_rates or Kenyan zones fallback -->
+            </div>
+          </div>
+
+          <!-- 3. Payment Method -->
+          <div class="checkout-section-panel">
+            <h2>3. Payment Method</h2>
+
+            <div id="checkout-payment-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+              <!-- Dynamically populated from WooCommerce payment_methods or M-Pesa / Paybill / COD fallback -->
+            </div>
+
+            <div id="checkout-payment-body">
+              <!-- Active payment method fields rendered by checkout.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Order Summary -->
+        <div>
+          <div class="checkout-section-panel" style="position: sticky; top: calc(var(--header-height) + 20px);">
+            <h2>Order Summary</h2>
+            <div id="checkout-cart-items" style="max-height: 290px; overflow-y: auto; margin-bottom: 16px;"></div>
+
+            <!-- Coupon Code Row -->
+            <div id="checkout-coupon-wrap" style="display: flex; gap: 8px; margin-bottom: 14px;">
+              <input type="text" id="checkout-coupon-code" class="form-input" placeholder="Promo or coupon code" style="padding: 8px 12px; font-size: 13.5px;">
+              <button type="button" id="btn-apply-checkout-coupon" class="btn btn-secondary btn-sm">Apply</button>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-border); padding-top: 14px; margin-bottom: 18px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px;">
+                <span style="color: var(--color-text-secondary);">Subtotal</span>
+                <strong id="checkout-subtotal-val" class="tabular-nums">KES 0</strong>
+              </div>
+              <div id="checkout-discount-row" style="display: none; justify-content: space-between; font-size: 14px; margin-bottom: 6px; color: var(--color-primary);">
+                <span>Discount</span>
+                <strong id="checkout-discount-val" class="tabular-nums">-KES 0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px;">
+                <span style="color: var(--color-text-secondary);">Delivery</span>
+                <strong id="checkout-delivery-fee" class="tabular-nums" style="color: var(--color-primary);">KES 350</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 17px; border-top: 1px solid var(--color-border-subtle); padding-top: 12px;">
+                <strong>Total</strong>
+                <strong id="checkout-total-val" class="tabular-nums" style="font-family: var(--font-heading); font-size: 20px; color: var(--color-primary);">KES 350</strong>
+              </div>
+            </div>
+
+            <div id="checkout-error-box" style="display: none; background: var(--color-allergen-bg); border: 1px solid var(--color-allergen-border); color: var(--color-allergen); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px;"></div>
+
+            <!-- Dominant Primary Submit CTA -->
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-place-order" style="margin-bottom: 10px;">
+              <span>Place Order &amp; Pay</span>
+            </button>
+
+            <a id="woo-native-checkout-link" href="https://afyalishewellness.co.ke/checkout/" class="btn btn-secondary btn-sm btn-full" style="display: none; margin-bottom: 10px;">
+              Open Native WooCommerce Checkout
+            </a>
+
+            <!-- Subtle Secondary WhatsApp Quick-Assist -->
+            <div style="text-align: center; padding-top: 6px;">
+              <button type="button" id="btn-whatsapp-checkout" style="background: none; border: none; color: var(--color-text-secondary); font-size: 13px; text-decoration: underline; cursor: pointer;">
+                Need assistance? Send this cart on WhatsApp (+254 759 561657)
+              </button>
+            </div>
+
+            <div style="font-size: 12px; color: var(--color-text-tertiary); text-align: center; margin-top: 14px;">
+              SSL encrypted &bull; Synced with Afyalishe WooCommerce &bull; Nyeri Dispatch
+            </div>
+          </div>
+        </div>
+      </form>
     </div>
   </main>
-
-  <!-- M-Pesa Prompt Simulation Modal -->
-  <div class="cart-overlay" id="mpesa-stk-modal" role="dialog" aria-modal="true">
-    <div style="background: #FFFFFF; max-width: 400px; width: 90%; margin: 100px auto; border-radius: var(--radius-panel-outer); padding: 28px; text-align: center; box-shadow: var(--shadow-modal);">
-      <h3 style="font-size: 18px; margin-bottom: 6px;">M-Pesa STK Prompt</h3>
-      <p style="font-size: 13.5px; margin-bottom: 16px;">
-        Sent to Safaricom number: <strong class="mpesa-target-phone mono-id">0759 561657</strong>
-      </p>
-      <div style="background: var(--color-bg-page); border-radius: var(--radius-sm); padding: 14px; font-size: 13.5px; margin-bottom: 16px;" class="mpesa-status-step">
-        Please check your mobile handset screen now.
-      </div>
-      <div style="font-size: 12px; color: var(--color-text-secondary);">
-        Enter your secret 4-digit M-Pesa PIN on your phone.
-      </div>
-    </div>
-  </div>
 
   <!-- Clean Footer -->
   <footer class="site-footer">
     <div class="container footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div>&copy; 2026 AFYALISHE WELLNESS LTD. Nyeri, Kenya.</div>
       <div style="display: flex; gap: 12px; font-size: 13px;">
-        <span>M-Pesa Verified</span>
+        <a href="shop.html" style="color: rgba(255,255,255,0.85);">Shop</a>
         <span>&bull;</span>
-        <span>Nationwide Courier Dispatch</span>
+        <a data-wp-blog-link href="https://afyalishewellness.co.ke/blog/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.85);">WordPress Blog</a>
+        <span>&bull;</span>
+        <a href="where-to-buy.html" style="color: rgba(255,255,255,0.85);">Stockists</a>
       </div>
     </div>
   </footer>
 
+  <!-- Cart Drawer -->
+  <div class="cart-overlay"></div>
+  <aside class="cart-drawer-panel" aria-label="Cart">
+    <div class="cart-drawer-head">
+      <h3>Your Cart</h3>
+      <button class="cart-stepper-btn cart-close-btn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cart-drawer-items"></div>
+    <div class="cart-drawer-foot"></div>
+  </aside>
+
   <!-- Scripts -->
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/js/motion-config.js"></script>
-  <script src="assets/js/custom-cursor.js"></script>
-  <script src="assets/js/magnetic-btn.js"></script>
-  <script src="assets/js/tilt-card.js"></script>
-  <script src="assets/js/store.js?v=3"></script>
-  <script src="assets/js/checkout.js?v=2"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/main.js?v=3"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('confirmed') === '1') {
-        const formView = document.getElementById('checkout-form-view');
-        const confirmedView = document.getElementById('confirmed-view');
-        if (formView) formView.style.display = 'none';
-        if (confirmedView) {
-          confirmedView.style.display = 'block';
-          const order = JSON.parse(localStorage.getItem('afyalishe_latest_order') || '{}');
-          if (order.orderNumber) {
-            document.getElementById('confirmed-order-number').textContent = `Order #${order.orderNumber}`;
-            document.getElementById('confirmed-payment-method').textContent = order.paymentMethod || 'M-Pesa';
-            document.getElementById('confirmed-delivery-dest').textContent = order.deliveryZone || 'Nairobi Metro';
-          }
-        }
-      }
-    });
-  </script>
+  <script src="assets/js/wc-client.js?v=1"></script>
+  <script src="assets/js/store.js?v=6"></script>
+  <script src="assets/js/checkout.js?v=3"></script>
+  <script src="assets/js/ui.js?v=2"></script>
+  <script src="assets/js/main.js?v=6"></script>
   <script src="assets/js/chatbot-widget.js?v=1" defer></script>
 </body>
 </html>

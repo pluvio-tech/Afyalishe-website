@@ -1,0 +1,619 @@
+/* ==========================================================================
+   AFYALISHE WELLNESS — 3D INTERACTIVE PRODUCT AD CAROUSEL & CAMPAIGN STAGE
+   Physics-driven 3D coverflow carousel, pointer specular glare, and poster lightbox.
+   Strictly adheres to all 20 UI & Frontend Design Standards.
+   ========================================================================== */
+
+.ad-showcase-section {
+  position: relative;
+  z-index: 12;
+  background: var(--color-bg-page);
+  padding: clamp(64px, 7vw, 104px) 0 clamp(56px, 6vw, 88px);
+  overflow: hidden;
+}
+
+.ad-showcase-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background: radial-gradient(640px circle at 50% 42%, var(--ad-accent, #5C8D40), transparent 72%);
+  transition: background 0.6s ease;
+}
+
+.ad-showcase-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.ad-showcase-head h2 {
+  font-size: clamp(28px, 3.3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.ad-showcase-head p {
+  font-size: 15.5px;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin: 0;
+}
+
+/* Range Filter Tabs */
+.ad-filter-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ad-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ad-filter-btn {
+  background: #FFFFFF;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.ad-filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.ad-filter-btn.is-active {
+  background: #142212;
+  border-color: #142212;
+  color: #FFFFFF;
+}
+
+.ad-stage-counter {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* 3D Coverflow Stage */
+.ad-coverflow-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(410px, 52vw, 510px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ad-coverflow-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.ad-coverflow-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Individual 3D Product Ad Card (Concentric: 22px outer - 6px pad = 16px inner) */
+.ad-card-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(248px, 24vw, 316px);
+  aspect-ratio: 3 / 4;
+  margin-left: calc(clamp(248px, 24vw, 316px) / -2);
+  margin-top: calc((clamp(248px, 24vw, 316px) * 4 / 3) / -2);
+  border-radius: 22px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 26px 56px -14px rgba(18, 24, 16, 0.28);
+  will-change: transform, opacity;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ad-card-item.is-center {
+  box-shadow: 0 36px 76px -14px rgba(18, 26, 14, 0.38), 0 0 0 2px rgba(122, 193, 67, 0.55);
+  border-color: rgba(122, 193, 67, 0.72);
+}
+
+.ad-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1B2418;
+}
+
+.ad-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ad-card-item.is-center:hover .ad-card-media img {
+  transform: scale(1.045);
+}
+
+/* Specular Light Reflection Layer on Active Card */
+.ad-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 35%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.ad-card-item.is-center:hover .ad-card-glare {
+  opacity: 1;
+}
+
+/* Subtle Bottom Gradient Label Inside Side Cards */
+.ad-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 18, 10, 0.78) 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 0.92;
+  transition: opacity 0.25s ease;
+}
+
+.ad-card-item.is-center .ad-card-caption {
+  opacity: 0;
+}
+
+.ad-card-caption strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ad-card-caption span {
+  font-size: 11.5px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* Synchronized Active Product Spotlight Bar */
+.ad-spotlight-bar {
+  position: relative;
+  z-index: 3;
+  max-width: 980px;
+  margin: 18px auto 0;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 14px 36px -12px rgba(20, 30, 16, 0.08);
+}
+
+.ad-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.ad-arrow-btn:hover {
+  background: #142212;
+  border-color: #142212;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ad-arrow-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ad-spotlight-info {
+  min-width: 0;
+}
+
+.ad-spotlight-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-spotlight-title {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin: 0 0 6px;
+}
+
+.ad-spotlight-meta {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ad-spotlight-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SIGNATURE CAMPAIGN POSTERS SHOWCASE (4 Reference-Inspired Editorial Ads)
+   ========================================================================== */
+.campaign-posters-block {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(56px, 6vw, 84px);
+  padding-top: clamp(44px, 5vw, 64px);
+  border-top: 1px solid var(--color-border);
+}
+
+.campaign-posters-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.campaign-posters-head h3 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.campaign-posters-head p {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: 520px;
+}
+
+.campaign-posters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.campaign-poster-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+}
+
+.campaign-poster-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+  box-shadow: 0 24px 46px -14px rgba(18, 28, 14, 0.22);
+}
+
+.campaign-poster-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #142212;
+}
+
+.campaign-poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campaign-poster-card:hover .campaign-poster-frame img {
+  transform: scale(1.04);
+}
+
+/* Specular Diagonal Sheen Sweep on Poster Hover */
+.campaign-poster-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.28) 48%, transparent 72%);
+  transform: translateX(-140%);
+  pointer-events: none;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.campaign-poster-card:hover .campaign-poster-frame::after {
+  transform: translateX(140%);
+}
+
+.campaign-poster-footer {
+  padding: 12px 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.campaign-poster-footer strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+
+.campaign-poster-footer span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.campaign-poster-expand {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.campaign-poster-card:hover .campaign-poster-expand {
+  background: #142212;
+  color: #FFFFFF;
+}
+
+.campaign-poster-expand svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Full-Screen Campaign Ad Lightbox */
+.ad-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(12, 18, 10, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.ad-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ad-lightbox-panel {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  background: #142212;
+  color: #F4F1ED;
+  border-radius: 24px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ad-lightbox.is-open .ad-lightbox-panel {
+  transform: translateY(0) scale(1);
+}
+
+.ad-lightbox-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0D160B;
+}
+
+.ad-lightbox-img-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  display: block;
+}
+
+.ad-lightbox-copy {
+  padding: 12px 14px 12px 0;
+}
+
+.ad-lightbox-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A4D977;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.ad-lightbox-copy h3 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  color: #FFFFFF;
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.ad-lightbox-copy p {
+  font-size: 15px;
+  color: rgba(244, 241, 237, 0.82);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.ad-lightbox-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ad-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 24, 12, 0.72);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.ad-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .campaign-posters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ad-spotlight-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) {
+  .ad-coverflow-stage {
+    height: 390px;
+  }
+
+  .ad-card-item {
+    width: 236px;
+    margin-left: -118px;
+    margin-top: -157px;
+  }
+
+  .ad-spotlight-bar {
+    padding: 18px;
+  }
+
+  .ad-lightbox-panel {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+    overflow-y: auto;
+    gap: 16px;
+  }
+
+  .ad-lightbox-copy {
+    padding: 4px 6px 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .campaign-posters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-card-item,
+  .ad-card-media img,
+  .campaign-poster-card,
+  .campaign-poster-frame img,
+  .campaign-poster-frame::after {
+    transition: none !important;
+  }
+}

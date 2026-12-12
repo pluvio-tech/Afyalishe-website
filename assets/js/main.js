@@ -23,6 +23,19 @@ window.AFYALISHE_APP = {
     this.initHeaderScroll();
     this.initForms();
     this.routePage();
+
+    // Re-render live catalog views automatically when Headless WooCommerce sync finishes
+    window.addEventListener('wc:catalog-updated', () => {
+      if (document.getElementById('shop-product-grid')) {
+        this.renderCategorySidebar();
+        this.renderShopProducts();
+      }
+      if (document.getElementById('product-detail-view')) {
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id') || (window.AFYALISHE_STORE.products[0] && window.AFYALISHE_STORE.products[0].id);
+        if (productId) this.initProductPage(productId);
+      }
+    });
   },
 
   initForms() {
@@ -169,13 +182,14 @@ window.AFYALISHE_APP = {
   },
 
   // ------------------------------------------------------------------------
-  // 1. Home Page Initialization
+  // 1. Home Page Initialization (Live WordPress Journal Preview)
   // ------------------------------------------------------------------------
   initHomePage() {
+    this.initHomeJournalPreview();
+
     const container = document.getElementById('home-featured-products');
     if (!container) return;
 
-    // Show 4 cornerstone products on Home (one per category)
     const featuredIds = ['chia-oil', 'chia-yoghurt', 'hibiscus-herbal-blend', 'granola'];
     const products = window.AFYALISHE_STORE.products.filter((p) => featuredIds.includes(p.id));
 
@@ -186,6 +200,50 @@ window.AFYALISHE_APP = {
     container.innerHTML = html;
 
     this.rebindMotion();
+  },
+
+  async initHomeJournalPreview() {
+    const grid = document.getElementById('home-wp-journal-grid');
+    if (!grid) return;
+
+    // Clean skeleton loading state (Rule 19)
+    grid.innerHTML = [1, 2, 3].map(() => `
+      <div class="stockist-item-card" style="padding: 18px; min-height: 310px;">
+        <div class="skeleton-box" style="height: 170px; width: 100%; border-radius: 10px; margin-bottom: 14px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 42%; border-radius: 4px; margin-bottom: 10px;"></div>
+        <div class="skeleton-box" style="height: 20px; width: 88%; border-radius: 4px; margin-bottom: 8px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 96%; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 72%; border-radius: 4px;"></div>
+      </div>
+    `).join('');
+
+    await window.AFYALISHE_WC?.init().catch(() => null);
+    const livePosts = await window.AFYALISHE_WC?.fetchWordPressPosts(3);
+    const posts = (livePosts && livePosts.length) ? livePosts : window.AFYALISHE_STORE.blogPosts.slice(0, 3);
+
+    grid.innerHTML = posts.map((post) => {
+      const href = post.link || ((window.AFYALISHE_WC && window.AFYALISHE_WC.config.blogUrl) || 'blog.html');
+      const isExternal = /^https?:\/\//i.test(href);
+      return `
+        <article class="stockist-item-card" style="padding: 18px; cursor: default;">
+          <a href="${href}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} style="display: block; overflow: hidden; border-radius: 10px; margin-bottom: 14px; background: #1B2418;">
+            <img src="${post.image}" alt="${post.title}" loading="lazy" style="height: 180px; width: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;">
+          </a>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+            <span class="category-label">${post.category}</span>
+            <span style="font-size: 12px; color: var(--color-text-secondary);">${post.readTime}</span>
+          </div>
+          <h3 style="font-size: 17px; line-height: 1.35; margin-bottom: 8px;">
+            <a href="${href}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} style="color: inherit; text-decoration: none;">${post.title}</a>
+          </h3>
+          <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 16px; flex-grow: 1;">${post.excerpt}</p>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span style="font-size: 12px; color: var(--color-text-tertiary);">${post.date}</span>
+            <a href="${href}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-secondary btn-sm">Read Article</a>
+          </div>
+        </article>
+      `;
+    }).join('');
   },
 
   // ------------------------------------------------------------------------
@@ -283,8 +341,8 @@ window.AFYALISHE_APP = {
     }
 
     let html = '';
-    filtered.forEach((p) => {
-      html += this.buildProductCardHtml(p);
+    filtered.forEach((p, idx) => {
+      html += this.buildProductCardHtml(p, idx < 3);
     });
     grid.innerHTML = html;
 
@@ -292,10 +350,11 @@ window.AFYALISHE_APP = {
   },
 
   // ------------------------------------------------------------------------
-  // Product Card Template (Rule 1, 6, 7, 8, 10, 12, 14, 18)
+  // Product Card Template (In-Web Add to Cart Primary CTA + Secondary WhatsApp)
   // ------------------------------------------------------------------------
-  buildProductCardHtml(p) {
+  buildProductCardHtml(p, eager = false) {
     const waLink = window.AFYALISHE_STORE.getWhatsAppOrderLink(p);
+    const outOfStock = p.isInStock === false;
 
     let sizeChips = '';
     if (p.sizes && p.sizes.length) {
@@ -304,10 +363,9 @@ window.AFYALISHE_APP = {
       });
     }
 
-    // Rule 1: No filler status badges. Only category tag and mandatory allergen warning.
     const allergenTag = p.allergenWarning
       ? `<span class="allergen-warning-tag">${p.allergenWarning}</span>`
-      : '';
+      : (outOfStock ? `<span class="allergen-warning-tag">Out of Stock</span>` : '');
 
     return `
       <div class="product-card" data-tilt="true" id="card-${p.id}" onclick="window.location.href='product.html?id=${p.id}'">
@@ -316,7 +374,7 @@ window.AFYALISHE_APP = {
             <span class="category-label">${p.categoryName}</span>
             ${allergenTag}
           </div>
-          <img src="${p.image}?v=3" alt="${p.name}" loading="lazy">
+          <img src="${p.image}?v=4" alt="${p.name}" loading="${eager ? 'eager' : 'lazy'}">
         </div>
 
         <div class="product-card-body">
@@ -331,21 +389,61 @@ window.AFYALISHE_APP = {
             ${sizeChips}
           </div>
 
-          <div class="product-card-actions">
-            <span class="price-text-display">${p.priceText}</span>
+          <div class="product-card-actions" style="display: flex; flex-direction: column; gap: 10px; margin-top: auto;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+              <strong class="price-text-display tabular-nums" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary);">${p.priceText}</strong>
+              <span style="font-size: 12px; color: ${outOfStock ? 'var(--color-allergen)' : 'var(--color-primary)'}; font-weight: 600;">${outOfStock ? 'Out of stock' : 'In stock'}</span>
+            </div>
 
-            <!-- Rule 10: Primary Emphasized CTA in Fresh Lime with High Contrast -->
-            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="event.stopPropagation();">
-              <!-- Rule 12: Clean consistent SVG icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-              <span>Order via WhatsApp</span>
-            </a>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <!-- Rule 10: Primary Emphasized In-Web Add to Cart CTA -->
+              <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" ${outOfStock ? 'disabled' : ''} onclick="event.stopPropagation(); window.AFYALISHE_APP.quickAddCardToCart('${p.id}', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>${outOfStock ? 'Unavailable' : 'Add to Cart'}</span>
+              </button>
+
+              <!-- Optional Secondary WhatsApp Quick-Assist -->
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding: 8px 10px;" title="Ask or order on WhatsApp" aria-label="Ask about ${p.name} on WhatsApp" onclick="event.stopPropagation();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     `;
+  },
+
+  async quickAddCardToCart(productId, btn) {
+    const card = document.getElementById(`card-${productId}`);
+    const selectedSize = card?.dataset.selectedSize || card?.querySelector('.size-chip.active')?.textContent.trim() || null;
+    const origHtml = btn ? btn.innerHTML : '';
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> <span>Adding...</span>`;
+    }
+
+    try {
+      await window.AFYALISHE_STORE.addToCart(productId, selectedSize, null, 1);
+      if (btn) btn.innerHTML = `<span>Added to Cart</span>`;
+      window.AFYALISHE_UI?.showToast('Added to cart.');
+      window.AFYALISHE_UI?.openCartDrawer();
+    } catch (err) {
+      window.AFYALISHE_UI?.showToast(err.message || 'Could not add item to cart.');
+    } finally {
+      setTimeout(() => {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }, 800);
+    }
   },
 
   selectCardSize(chip, productId, size) {
@@ -411,11 +509,20 @@ window.AFYALISHE_APP = {
     container.innerHTML = `
       <div class="container section">
         <div class="product-stage">
-          <!-- Left: Dominant Interactive 3D/Zoom Viewport (Rule 6, 7) -->
-          <div class="product-viewer-box">
-            <img src="${product.image}?v=3" alt="${product.name}" class="product-3d-target-img">
-            <div class="viewer-hint">
-              <span>Interactive 3D: drag to rotate &bull; hover to zoom</span>
+          <!-- Left: Dominant Interactive 3D/Zoom Ad Viewport (Rule 6, 7) -->
+          <div class="product-viewer-box product-interactive-viewer">
+            <div class="product-viewer-stage-card">
+              <img src="${product.image}?v=4" alt="${product.name}" class="product-3d-target-img" draggable="false">
+              <div class="viewer-specular-glare" aria-hidden="true"></div>
+            </div>
+            <div class="viewer-controls-bar">
+              <div class="viewer-hint">
+                <span>Drag or move cursor to tilt in 3D</span>
+              </div>
+              <div class="viewer-btn-group">
+                ${product.poster ? `<button type="button" class="viewer-action-btn btn-poster-toggle" data-studio-src="${product.image}?v=4" data-poster-src="${product.poster}?v=4">Campaign Poster</button>` : ''}
+                <button type="button" class="viewer-action-btn btn-zoom-toggle">Zoom 1.25x</button>
+              </div>
             </div>
           </div>
 
@@ -457,16 +564,33 @@ window.AFYALISHE_APP = {
               ${keyPointsHtml}
             </ul>
 
-            <!-- Rule 10: Dominant Primary CTA -->
+            <!-- Quantity + Dominant In-Web Add to Cart CTA (Rule 10, 18) -->
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+              <span style="font-family: var(--font-heading); font-size: 13.5px; font-weight: 700;">Quantity</span>
+              <div class="cart-stepper" style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 4px 8px;">
+                <button type="button" class="cart-stepper-btn" onclick="window.AFYALISHE_APP.stepDetailQty(-1)" aria-label="Decrease quantity">&minus;</button>
+                <span class="cart-stepper-val tabular-nums" id="detail-qty-val" style="min-width: 26px; text-align: center;">1</span>
+                <button type="button" class="cart-stepper-btn" onclick="window.AFYALISHE_APP.stepDetailQty(1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
             <div class="product-actions-stack">
-              <button class="btn btn-primary btn-lg" onclick="window.AFYALISHE_APP.orderProductViaWhatsApp('${product.id}')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <button type="button" class="btn btn-primary btn-lg" onclick="window.AFYALISHE_APP.addProductToCart('${product.id}', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Add to Cart — ${product.priceText}</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" onclick="window.AFYALISHE_APP.buyNowProduct('${product.id}', this)">
+                <span>Buy Now (In-Web Checkout)</span>
+              </button>
+              <button type="button" class="btn btn-sm" style="background: transparent; color: var(--color-text-secondary); border: none; padding: 6px 0; justify-content: flex-start; font-weight: 600;" onclick="window.AFYALISHE_APP.orderProductViaWhatsApp('${product.id}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #128C7E;">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-                <span>Order on WhatsApp (+254 759 561657)</span>
-              </button>
-              <button class="btn btn-secondary btn-lg" onclick="window.AFYALISHE_APP.addProductToCart('${product.id}')">
-                <span>Add to Inquiry Bag</span>
+                <span>Have a question? Ask on WhatsApp (+254 759 561657)</span>
               </button>
             </div>
           </div>
@@ -521,27 +645,177 @@ window.AFYALISHE_APP = {
     window.open(link, '_blank');
   },
 
-  addProductToCart(productId) {
+  stepDetailQty(delta) {
+    const el = document.getElementById('detail-qty-val');
+    if (!el) return;
+    const current = parseInt(el.textContent, 10) || 1;
+    el.textContent = String(Math.max(1, Math.min(50, current + delta)));
+  },
+
+  async addProductToCart(productId, btn) {
     const activeSize = document.querySelector('#detail-size-options .variant-chip.active')?.textContent.trim();
     const activeFlavour = document.querySelector('#detail-flavour-options .variant-chip.active')?.textContent.trim() || null;
-    window.AFYALISHE_STORE.addToCart(productId, activeSize, activeFlavour, 1);
-    window.AFYALISHE_UI?.showToast('Added to inquiry bag.');
-    window.AFYALISHE_UI?.openCartDrawer();
+    const qty = parseInt(document.getElementById('detail-qty-val')?.textContent, 10) || 1;
+    const origHtml = btn ? btn.innerHTML : '';
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> <span>Adding to Cart...</span>`;
+    }
+    try {
+      await window.AFYALISHE_STORE.addToCart(productId, activeSize, activeFlavour, qty);
+      window.AFYALISHE_UI?.showToast('Added to cart.');
+      window.AFYALISHE_UI?.openCartDrawer();
+    } catch (err) {
+      window.AFYALISHE_UI?.showToast(err.message || 'Could not add product to cart.');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+  },
+
+  async buyNowProduct(productId, btn) {
+    const activeSize = document.querySelector('#detail-size-options .variant-chip.active')?.textContent.trim();
+    const activeFlavour = document.querySelector('#detail-flavour-options .variant-chip.active')?.textContent.trim() || null;
+    const qty = parseInt(document.getElementById('detail-qty-val')?.textContent, 10) || 1;
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> <span>Opening Checkout...</span>`;
+    }
+    try {
+      await window.AFYALISHE_STORE.addToCart(productId, activeSize, activeFlavour, qty);
+      window.location.href = 'checkout.html';
+    } catch (err) {
+      window.AFYALISHE_UI?.showToast(err.message || 'Could not proceed to checkout.');
+      if (btn) btn.disabled = false;
+    }
   },
 
   // ------------------------------------------------------------------------
-  // 4. Stockists Page (Rule 8, 9, 18)
+  // 4. Stockists Page & Interactive Map Pin Locator (Rule 8, 9, 18, 19)
   // ------------------------------------------------------------------------
   initStockistsPage() {
     const container = document.getElementById('stockists-grid');
     const tabsContainer = document.getElementById('town-filter-tabs');
+    const mapPanel = document.getElementById('stockist-map-panel');
+    const mapIframe = document.getElementById('stockist-map-iframe');
+    const mapLoading = document.getElementById('stockist-map-loading');
+    const mapKicker = document.getElementById('map-pin-kicker');
+    const mapTitle = document.getElementById('map-pin-title');
+    const mapAddress = document.getElementById('map-pin-address');
+    const mapDirections = document.getElementById('map-directions-link');
+    const mapWhatsApp = document.getElementById('map-whatsapp-link');
     if (!container) return;
 
+    // Flatten all stockist locations with normalized map pin metadata
+    const allLocations = [];
+    window.AFYALISHE_STORE.stockists.forEach((group) => {
+      group.stores.forEach((store) => {
+        const isObj = typeof store === 'object';
+        const name = isObj ? store.name : store;
+        const id = isObj && store.id
+          ? store.id
+          : `${name}-${group.town}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const type = isObj && store.isCompanyShop
+          ? (store.type || 'Official Company Shop')
+          : 'Authorized Retailer';
+        const location = isObj && store.location
+          ? store.location
+          : `Authorized Afyalishe stockist in ${group.town}, Kenya.`;
+        const mapQuery = isObj && store.mapQuery
+          ? store.mapQuery
+          : `${name}, ${group.town}, Kenya`;
+        const zoom = isObj && store.zoom ? store.zoom : 16;
+        allLocations.push({
+          id,
+          town: group.town,
+          name,
+          type,
+          location,
+          mapQuery,
+          zoom,
+          isCompanyShop: Boolean(isObj && store.isCompanyShop)
+        });
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramTown = params.get('town');
+    const paramPin = params.get('pin');
+
     let activeTown = 'all';
+    if (paramTown) {
+      const matchedTown = window.AFYALISHE_STORE.stockists.find(
+        (s) => s.town.toLowerCase() === paramTown.toLowerCase()
+      );
+      if (matchedTown) activeTown = matchedTown.town;
+    }
+
+    let pinnedId = allLocations[0]?.id || '';
+    if (paramPin) {
+      const matchedLoc = allLocations.find((l) => l.id === paramPin);
+      if (matchedLoc) {
+        pinnedId = matchedLoc.id;
+        if (!paramTown) activeTown = 'all';
+      }
+    } else if (activeTown !== 'all') {
+      const firstInTown = allLocations.find((l) => l.town === activeTown);
+      if (firstInTown) pinnedId = firstInTown.id;
+    }
+
+    if (mapIframe && mapLoading) {
+      mapIframe.addEventListener('load', () => {
+        mapLoading.classList.remove('is-visible');
+      });
+    }
+
+    const pinLocationOnMap = (locId, shouldScroll = false) => {
+      const loc = allLocations.find((l) => l.id === locId) || allLocations[0];
+      if (!loc) return;
+      pinnedId = loc.id;
+
+      const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(loc.mapQuery)}&t=&z=${loc.zoom}&ie=UTF8&iwloc=B&output=embed`;
+      const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.mapQuery)}`;
+      const waUrl = `https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I would like to visit or check stock at ${loc.name} in ${loc.town}.`)}`;
+
+      if (mapIframe) {
+        if (mapIframe.src !== embedUrl) {
+          mapLoading?.classList.add('is-visible');
+          mapIframe.src = embedUrl;
+          // Failsafe hide loading overlay if iframe loads from cache quickly
+          setTimeout(() => mapLoading?.classList.remove('is-visible'), 2400);
+        }
+        mapIframe.title = `Map pin for ${loc.name}, ${loc.town}`;
+      }
+      if (mapKicker) mapKicker.textContent = `${loc.town} · ${loc.type}`;
+      if (mapTitle) mapTitle.textContent = loc.name;
+      if (mapAddress) mapAddress.textContent = loc.location;
+      if (mapDirections) mapDirections.href = directionsUrl;
+      if (mapWhatsApp) mapWhatsApp.href = waUrl;
+
+      container.querySelectorAll('.stockist-item-card').forEach((card) => {
+        const isCurrent = card.dataset.locId === loc.id;
+        card.classList.toggle('is-pinned', isCurrent);
+        const btnLabel = card.querySelector('.stockist-pin-btn span');
+        if (btnLabel) btnLabel.textContent = isCurrent ? 'Pinned on Map' : 'Show Map Pin';
+      });
+
+      if (shouldScroll && mapPanel) {
+        const y = mapPanel.getBoundingClientRect().top + window.scrollY - 92;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    };
+
+    this.pinStockistLocation = (locId) => {
+      pinLocationOnMap(locId, true);
+    };
 
     const renderTabs = () => {
       if (!tabsContainer) return;
-      const totalStores = window.AFYALISHE_STORE.stockists.reduce((acc, s) => acc + s.stores.length, 0);
+      const totalStores = allLocations.length;
       let html = `<button class="town-tab ${activeTown === 'all' ? 'active' : ''}" onclick="window.AFYALISHE_APP.filterTown('all')">All Towns (${totalStores})</button>`;
       window.AFYALISHE_STORE.stockists.forEach((s) => {
         html += `<button class="town-tab ${activeTown === s.town ? 'active' : ''}" onclick="window.AFYALISHE_APP.filterTown('${s.town}')">${s.town} (${s.stores.length})</button>`;
@@ -550,39 +824,39 @@ window.AFYALISHE_APP = {
     };
 
     const renderStockistCards = () => {
-      let filtered = window.AFYALISHE_STORE.stockists;
-      if (activeTown !== 'all') {
-        filtered = filtered.filter((s) => s.town === activeTown);
-      }
+      const filtered = activeTown === 'all'
+        ? allLocations
+        : allLocations.filter((l) => l.town === activeTown);
 
       let html = '';
-      filtered.forEach((group) => {
-        group.stores.forEach((store) => {
-          const isObj = typeof store === 'object';
-          const storeName = isObj ? store.name : store;
-          const storeType = isObj && store.isCompanyShop ? 'Official Company Shop' : 'Authorized Retailer';
-          const storeDesc = isObj ? store.location : 'Authorized retail distributor of Afyalishe fermented foods and chia range.';
-          const cardBorder = isObj && store.isCompanyShop ? 'border: 2px solid var(--color-primary); background: #FFFFFF;' : '';
+      filtered.forEach((loc) => {
+        const isPinned = loc.id === pinnedId;
+        const waHref = `https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I would like to visit or check stock at ${loc.name} in ${loc.town}.`)}`;
 
-          html += `
-            <div class="stockist-item-card" data-tilt="true" style="${cardBorder}">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span class="category-label" style="width: fit-content;">${group.town}</span>
-                ${isObj && store.isCompanyShop ? '<span style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(88,144,56,0.15); color: var(--color-primary); font-weight: 700;">Physical Shop</span>' : ''}
-              </div>
-              <h3 style="font-size: 19px; margin-bottom: 6px;">${storeName}</h3>
-              <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 16px;">
-                ${storeDesc}
-              </p>
-              <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 12px; color: var(--color-primary); font-weight: 600;">${storeType}</span>
-                <a href="https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I would like to visit or check stock at ${storeName} in ${group.town}.`)}" target="_blank" rel="noopener noreferrer" class="btn ${isObj && store.isCompanyShop ? 'btn-primary' : 'btn-secondary'} btn-sm">
-                  ${isObj && store.isCompanyShop ? 'Visit / Inquire' : 'Check Stock'}
-                </a>
-              </div>
+        html += `
+          <div class="stockist-item-card ${isPinned ? 'is-pinned' : ''}" data-loc-id="${loc.id}" role="button" tabindex="0" aria-label="Show map pin for ${loc.name} in ${loc.town}" onclick="window.AFYALISHE_APP.pinStockistLocation('${loc.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.AFYALISHE_APP.pinStockistLocation('${loc.id}');}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <span class="category-label" style="width: fit-content;">${loc.town}</span>
+              ${loc.isCompanyShop ? '<span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(88,144,56,0.14); color: var(--color-primary); font-weight: 700;">Company Shop</span>' : ''}
             </div>
-          `;
-        });
+            <h3 style="font-size: 18.5px; margin-bottom: 6px; line-height: 1.25;">${loc.name}</h3>
+            <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 18px; flex-grow: 1;">
+              ${loc.location}
+            </p>
+            <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="stockist-pin-btn" onclick="event.stopPropagation(); window.AFYALISHE_APP.pinStockistLocation('${loc.id}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>${isPinned ? 'Pinned on Map' : 'Show Map Pin'}</span>
+              </button>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn ${loc.isCompanyShop ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="event.stopPropagation();">
+                ${loc.isCompanyShop ? 'Visit / Inquire' : 'Check Stock'}
+              </a>
+            </div>
+          </div>
+        `;
       });
 
       container.innerHTML = html;
@@ -592,11 +866,19 @@ window.AFYALISHE_APP = {
     this.filterTown = (town) => {
       activeTown = town;
       renderTabs();
+      const filtered = activeTown === 'all'
+        ? allLocations
+        : allLocations.filter((l) => l.town === activeTown);
+      if (filtered.length && !filtered.some((l) => l.id === pinnedId)) {
+        pinnedId = filtered[0].id;
+      }
       renderStockistCards();
+      pinLocationOnMap(pinnedId, false);
     };
 
     renderTabs();
     renderStockistCards();
+    pinLocationOnMap(pinnedId, Boolean(paramPin));
   },
 
   // ------------------------------------------------------------------------
@@ -631,26 +913,47 @@ window.AFYALISHE_APP = {
   },
 
   // ------------------------------------------------------------------------
-  // 6. Blog Page
+  // 6. Blog Page (Live WordPress REST API + Graceful Fallback)
   // ------------------------------------------------------------------------
-  initBlogPage() {
+  async initBlogPage() {
     const container = document.getElementById('blog-grid-container');
     if (!container) return;
 
+    // Clean skeleton loading state (Rule 19)
+    container.innerHTML = [1, 2, 3, 4, 5, 6].map(() => `
+      <div class="stockist-item-card" style="padding: 20px; min-height: 330px; cursor: default;">
+        <div class="skeleton-box" style="height: 176px; width: 100%; border-radius: 8px; margin-bottom: 14px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 45%; border-radius: 4px; margin-bottom: 10px;"></div>
+        <div class="skeleton-box" style="height: 20px; width: 90%; border-radius: 4px; margin-bottom: 8px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 95%; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div class="skeleton-box" style="height: 14px; width: 70%; border-radius: 4px;"></div>
+      </div>
+    `).join('');
+
+    await window.AFYALISHE_WC?.init().catch(() => null);
+    const livePosts = await window.AFYALISHE_WC?.fetchWordPressPosts(12);
+    const posts = (livePosts && livePosts.length) ? livePosts : window.AFYALISHE_STORE.blogPosts;
+
     let html = '';
-    window.AFYALISHE_STORE.blogPosts.forEach((post) => {
+    posts.forEach((post) => {
+      const targetUrl = post.link || `https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I read your article "${post.title}" and would like to learn more.`)}`;
+      const ctaLabel = post.link ? 'Read Full Post' : 'Read & Discuss';
       html += `
-        <article class="stockist-item-card" data-tilt="true" style="padding: 20px;">
-          <img src="${post.image}" alt="${post.title}" style="height: 170px; width: 100%; object-fit: cover; border-radius: 6px; margin-bottom: 14px;">
-          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+        <article class="stockist-item-card" data-tilt="true" style="padding: 20px; cursor: default;">
+          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 14px; background: #1B2418;">
+            <img src="${post.image}" alt="${post.title}" loading="lazy" style="height: 185px; width: 100%; object-fit: cover; display: block;">
+          </a>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
             <span class="category-label">${post.category}</span>
             <span style="font-size: 12px; color: var(--color-text-secondary);">${post.readTime}</span>
           </div>
-          <h3 style="font-size: 17px; line-height: 1.35; margin-bottom: 8px;">${post.title}</h3>
-          <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 16px;">${post.excerpt}</p>
-          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+          <h3 style="font-size: 17px; line-height: 1.35; margin-bottom: 8px;">
+            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">${post.title}</a>
+          </h3>
+          <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 16px; flex-grow: 1;">${post.excerpt}</p>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
             <span style="font-size: 12px; color: var(--color-text-tertiary);">${post.date}</span>
-            <a href="https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I read your article "${post.title}" and would like to learn more.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Read & Discuss</a>
+            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${ctaLabel}</a>
           </div>
         </article>
       `;

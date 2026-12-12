@@ -46,8 +46,10 @@
         const shadowX = -normX * 10;
         const shadowY = -normY * 10 + 8;
 
+        card.style.setProperty('--glare-x', `${((mouseX / bounds.width) * 100).toFixed(1)}%`);
+        card.style.setProperty('--glare-y', `${((mouseY / bounds.height) * 100).toFixed(1)}%`);
         card.style.transform = `perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale3d(1.015, 1.015, 1)`;
-        card.style.boxShadow = `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 20px rgba(34, 34, 34, 0.08)`;
+        card.style.boxShadow = `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 24px rgba(24, 34, 20, 0.12)`;
       });
 
       card.addEventListener('mouseleave', () => {

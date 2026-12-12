@@ -29,9 +29,12 @@ window.AFYALISHE_STORE = {
       categoryName: 'Probiotic Drinks & Dairy',
       sizes: ['250ml', '500ml'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/yacon-probiotic-immune-boost.jpg',
+      priceText: 'KES 450',
+      priceNumeric: 450,
+      isInStock: true,
+      image: 'assets/products/ads/yacon-probiotic-immune-boost-ad.webp',
+      poster: 'assets/products/ads/posters/campaign-yacon-poster.webp',
+      accent: '#B8733E',
       badge: 'Gut & Immunity',
       description: 'This drink is made by fermenting Yacon, a root vegetable that is rich in fiber and prebiotics. Great for digestive health and overall immunity.',
       suggestedUse: 'Drink directly or mix with smoothies',
@@ -50,9 +53,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Probiotic Drinks & Dairy',
       sizes: ['500ml', '1L'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/yacon-probiotic-syrup-kefir.jpg',
+      priceText: 'KES 650',
+      priceNumeric: 650,
+      isInStock: true,
+      image: 'assets/products/ads/yacon-probiotic-syrup-kefir-ad.webp',
+      accent: '#8A5A2B',
       badge: 'Dairy-Free & Vegan',
       description: 'A dairy free vegan friendly alternative to traditional kefir with live cultures and yacon syrup. Yacon syrup is a natural source of FOS, a prebiotic fiber that feeds healthy gut bacteria. Supports digestive wellness and overall immunity.',
       suggestedUse: 'Drink directly or mix with smoothies',
@@ -71,9 +76,12 @@ window.AFYALISHE_STORE = {
       categoryName: 'Probiotic Drinks & Dairy',
       sizes: ['250ml', '500ml', '1L', '2L', '5L'],
       flavours: ['Mango', 'Vanilla', 'Strawberry', 'Natural'],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/chia-yoghurt.jpg',
+      priceText: 'KES 380',
+      priceNumeric: 380,
+      isInStock: true,
+      image: 'assets/products/ads/chia-yoghurt-ad.webp',
+      poster: 'assets/products/ads/posters/campaign-chia-yoghurt-poster.webp',
+      accent: '#C2832E',
       badge: 'Probiotic + Omega-3',
       description: 'Combining the goodness of chia seeds with that of rich, probiotic yoghurt to make a filling, tasty and nutrition packed drink.',
       suggestedUse: 'Smoothies, mix with muesli or granola, porridge',
@@ -94,9 +102,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Chia Range',
       sizes: ['100g', '200g', '500g'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/chia-seeds.jpg',
+      priceText: 'KES 300',
+      priceNumeric: 300,
+      isInStock: true,
+      image: 'assets/products/ads/chia-seeds-ad.webp',
+      accent: '#6E9F4A',
       badge: 'Superfood Seeds',
       description: 'Chia seeds are packed with health benefits; Omega-3, calcium, iron, magnesium, zinc, vitamin B1 and B2. They’re great for maintaining a healthy heart, bones, joints and digestive system.',
       suggestedUse: 'Soak overnight in water and drink',
@@ -115,9 +125,12 @@ window.AFYALISHE_STORE = {
       categoryName: 'Chia Range',
       sizes: ['30ml', '60ml', '100ml'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/chia-oil.png',
+      priceText: 'KES 850',
+      priceNumeric: 850,
+      isInStock: true,
+      image: 'assets/products/ads/chia-oil-ad.webp',
+      poster: 'assets/products/ads/posters/campaign-chia-oil-poster.webp',
+      accent: '#5C8D40',
       badge: 'Cold Pressed Virgin',
       description: 'Chia seeds contain the most Omega-3 of any plant source. Chia seed oil offers a range of health and beauty benefits due to its rich content of omega-3 fatty acids (especially heart friendly alpha-linolenic acid or ALA), antioxidants, and essential nutrients.',
       suggestedUse: 'Consume one tablespoon daily',
@@ -136,9 +149,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Chia Range',
       sizes: ['500g', '1kg'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/chia-uji.jpg',
+      priceText: 'KES 420',
+      priceNumeric: 420,
+      isInStock: true,
+      image: 'assets/products/ads/chia-uji-ad.webp',
+      accent: '#4F7A38',
       badge: 'Whole Grain Porridge',
       description: 'This nutrient dense porridge flour contains all the benefits of chia seeds; calcium, protein, dietary fiber, zinc and magnesium. It is a filling well balanced meal for the whole family.',
       suggestedUse: 'Cook and consume like regular porridge',
@@ -159,9 +174,12 @@ window.AFYALISHE_STORE = {
       categoryName: 'Hibiscus & Herbal Teas',
       sizes: ['50g (25 teabags)'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/hibiscus-herbal-blend.jpg',
+      priceText: 'KES 450',
+      priceNumeric: 450,
+      isInStock: true,
+      image: 'assets/products/ads/hibiscus-herbal-blend-ad.webp',
+      poster: 'assets/products/ads/posters/campaign-hibiscus-poster.webp',
+      accent: '#B83660',
       badge: 'Herbal Infusion',
       description: 'These teabags are a refreshing blend of hibiscus, rosemary and lemongrass. They offer an unrivaled aroma that relaxes the body and mind, while boosting immunity.',
       suggestedUse: 'Add a teabag to a cup of hot water, brew for 5 minutes and enjoy',
@@ -180,9 +198,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Hibiscus & Herbal Teas',
       sizes: ['100g'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/hibiscus-dried-flowers.jpg',
+      priceText: 'KES 350',
+      priceNumeric: 350,
+      isInStock: true,
+      image: 'assets/products/ads/hibiscus-dried-flowers-ad.webp',
+      accent: '#9C1F48',
       badge: 'Whole Roselle Calyxes',
       description: 'Hibiscus flowers offer a wide range of health benefits; from being rich in antioxidants, to maintaining a healthy heart and aiding digestion.',
       suggestedUse: 'As a herbal tea or infused in drinking water',
@@ -201,9 +221,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Hibiscus & Herbal Teas',
       sizes: ['100g', '200g'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/hibiscus-powder.jpg',
+      priceText: 'KES 400',
+      priceNumeric: 400,
+      isInStock: true,
+      image: 'assets/products/ads/hibiscus-powder-ad.webp',
+      accent: '#B8423E',
       badge: 'Culinary & Botanical',
       description: 'Hibiscus flowers offer a wide range of health benefits; from being rich in antioxidants, to maintaining a healthy heart and aiding digestion.',
       suggestedUse: 'Add to ready food, salads or baked goods. Mix with water to make a hair or face masque.',
@@ -225,9 +247,11 @@ window.AFYALISHE_STORE = {
       sizes: ['100g', '200g', '400g'],
       flavours: [],
       allergenWarning: 'Contains groundnuts',
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/granola.jpg',
+      priceText: 'KES 500',
+      priceNumeric: 500,
+      isInStock: true,
+      image: 'assets/products/ads/granola-ad.webp',
+      accent: '#9E682B',
       badge: 'Artisan Crunch',
       description: 'A combination of plantain, pumpkin seeds and groundnuts, this healthy snack offers a rich source of fiber and zinc.',
       suggestedUse: 'Snack directly or add yoghurt for a healthy delicious breakfast meal.',
@@ -246,9 +270,11 @@ window.AFYALISHE_STORE = {
       categoryName: 'Snacks & Supplements',
       sizes: ['40-capsule pack'],
       flavours: [],
-      priceText: 'Price on request / WhatsApp to order',
-      priceNumeric: null,
-      image: 'assets/products/yacon-inulin-capsules.jpg',
+      priceText: 'KES 1,200',
+      priceNumeric: 1200,
+      isInStock: true,
+      image: 'assets/products/ads/yacon-inulin-capsules-ad.webp',
+      accent: '#C4386E',
       badge: 'Daily Prebiotic',
       description: 'Yacon Inulin is packed with dietary fiber to support gut health and overall immunity.',
       suggestedUse: 'Take two capsules daily',
@@ -262,45 +288,285 @@ window.AFYALISHE_STORE = {
     }
   ],
 
-  // STOCKISTS & COMPANY PHYSICAL SHOPS
+  // SIGNATURE CAMPAIGN POSTERS (Reference-Inspired Editorial Ads)
+  campaignPosters: [
+    {
+      id: 'chia-oil',
+      title: 'Cold-Pressed Chia Oil',
+      campaign: 'Omega-3 Glow Edition',
+      subtitle: '60%+ plant ALA Omega-3 pressed without heat in Nyeri',
+      image: 'assets/products/ads/posters/campaign-chia-oil-poster.webp',
+      accent: '#5C8D40'
+    },
+    {
+      id: 'chia-yoghurt',
+      title: 'Chia Yoghurt Trio',
+      campaign: 'Probiotic Goodness',
+      subtitle: 'Mango, Vanilla & Strawberry infused with soaked chia',
+      image: 'assets/products/ads/posters/campaign-chia-yoghurt-poster.webp',
+      accent: '#C2832E'
+    },
+    {
+      id: 'hibiscus-herbal-blend',
+      title: 'Hibiscus Herbal Blend',
+      campaign: 'Ruby Infusion',
+      subtitle: 'Caffeine-free roselle, garden rosemary & lemongrass',
+      image: 'assets/products/ads/posters/campaign-hibiscus-poster.webp',
+      accent: '#B83660'
+    },
+    {
+      id: 'yacon-probiotic-immune-boost',
+      title: 'Yacon Immune Boost',
+      campaign: 'Living Ferment',
+      subtitle: '100% natural fermented Kenyan yacon prebiotic FOS',
+      image: 'assets/products/ads/posters/campaign-yacon-poster.webp',
+      accent: '#8A4E22'
+    }
+  ],
+
+  // STOCKISTS & COMPANY PHYSICAL SHOPS (With Exact Map Pin Queries & Landmarks)
   stockists: [
-    { 
-      town: 'Nyeri', 
+    {
+      town: 'Nyeri',
       stores: [
         {
+          id: 'afyalishe-nyeri-uptown',
           name: 'Afyalishe Physical Shop (Nyeri Uptown)',
           type: 'Company Flagship Shop',
           location: 'Nyeri Uptown, near Total petrol station (next to former 019 club)',
+          mapQuery: 'TotalEnergies Nyeri Town, Kimathi Way, Nyeri, Kenya',
+          zoom: 17,
           isCompanyShop: true
         },
-        'Chieni', 
-        'Chieni Downtown', 
-        'Centralmart', 
-        'Carrymore', 
-        'Siel', 
-        'Dekutes'
-      ] 
+        {
+          id: 'chieni-nyeri',
+          name: 'Chieni Supermarket',
+          location: 'Kimathi Way, Nyeri Town CBD',
+          mapQuery: 'Chieni Supermarket, Nyeri, Kenya',
+          zoom: 17
+        },
+        {
+          id: 'chieni-downtown-nyeri',
+          name: 'Chieni Downtown',
+          location: 'Lower Nyeri Town / Downtown Stage Area',
+          mapQuery: 'Chieni Supermarket Downtown, Nyeri, Kenya',
+          zoom: 17
+        },
+        {
+          id: 'centralmart-nyeri',
+          name: 'Centralmart Supermarket',
+          location: 'Nyeri Town Centre, Central Kenya',
+          mapQuery: 'Centralmart Supermarket, Nyeri, Kenya',
+          zoom: 17
+        },
+        {
+          id: 'carrymore-nyeri',
+          name: 'Carrymore Supermarket',
+          location: 'Nyeri Town Commercial Street',
+          mapQuery: 'Carrymore Supermarket, Nyeri, Kenya',
+          zoom: 17
+        },
+        {
+          id: 'siel-nyeri',
+          name: 'Siel Supermarket (Nyeri)',
+          location: 'Nyeri Town Retail Branch',
+          mapQuery: 'Siel Supermarket, Nyeri, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'dekutes-nyeri',
+          name: 'Dekutes Supermarket',
+          location: 'Dedan Kimathi University (DeKUT) Road, Nyeri',
+          mapQuery: 'Dekutes Supermarket, Nyeri, Kenya',
+          zoom: 16
+        }
+      ]
     },
     {
       town: 'Nakuru',
       stores: [
         {
+          id: 'afyalishe-nakuru',
           name: 'Afyalishe Physical Shop (Nakuru)',
           type: 'Company Brand Shop',
           location: 'Hyrax Business Centre, near downtown Naivas Supermarket',
+          mapQuery: 'Hyrax Business Centre, Nakuru, Kenya',
+          zoom: 17,
           isCompanyShop: true
         }
       ]
     },
-    { town: 'Nyahururu', stores: ['JMart Bargain', 'Shirikisho'] },
-    { town: 'Nanyuki', stores: ['Chieni Metro', 'Siel', 'Roadmap Group'] },
-    { town: 'Naromoru', stores: ['Noble'] },
-    { town: 'Meru', stores: ['Bei Sawa'] },
-    { town: 'Embu', stores: ['Cylet'] },
-    { town: 'Mweiga', stores: ['Siel'] },
-    { town: 'Juja', stores: ['Lakewood Mini Mart', 'Ecomatt', 'Alkins', 'County', 'Tea Depot'] },
-    { town: 'Nairobi', stores: ['Mkulima', 'Jambo', 'Skyhome'] },
-    { town: 'Chaka', stores: ['Yeston'] },
+    {
+      town: 'Nyahururu',
+      stores: [
+        {
+          id: 'jmart-nyahururu',
+          name: 'JMart Bargain',
+          location: 'Nyahururu Town Centre, Laikipia',
+          mapQuery: 'JMart Supermarket, Nyahururu, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'shirikisho-nyahururu',
+          name: 'Shirikisho Supermarket',
+          location: 'Nyahururu Town Main Street',
+          mapQuery: 'Shirikisho Supermarket, Nyahururu, Kenya',
+          zoom: 16
+        }
+      ]
+    },
+    {
+      town: 'Nanyuki',
+      stores: [
+        {
+          id: 'chieni-metro-nanyuki',
+          name: 'Chieni Metro',
+          location: 'Kenyatta Highway, Nanyuki Town',
+          mapQuery: 'Chieni Supermarket, Nanyuki, Kenya',
+          zoom: 17
+        },
+        {
+          id: 'siel-nanyuki',
+          name: 'Siel Supermarket (Nanyuki)',
+          location: 'Nanyuki Town Centre',
+          mapQuery: 'Siel Supermarket, Nanyuki, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'roadmap-nanyuki',
+          name: 'Roadmap Group',
+          location: 'Nanyuki Commercial District',
+          mapQuery: 'Nanyuki Town Centre, Laikipia, Kenya',
+          zoom: 15
+        }
+      ]
+    },
+    {
+      town: 'Naromoru',
+      stores: [
+        {
+          id: 'noble-naromoru',
+          name: 'Noble Supermarket',
+          location: 'Naro Moru Town along Nyeri–Nanyuki Highway',
+          mapQuery: 'Noble Supermarket, Naro Moru, Kenya',
+          zoom: 16
+        }
+      ]
+    },
+    {
+      town: 'Meru',
+      stores: [
+        {
+          id: 'beisawa-meru',
+          name: 'Bei Sawa Supermarket',
+          location: 'Meru Town CBD',
+          mapQuery: 'Bei Sawa Supermarket, Meru, Kenya',
+          zoom: 16
+        }
+      ]
+    },
+    {
+      town: 'Embu',
+      stores: [
+        {
+          id: 'cylet-embu',
+          name: 'Cylet Supermarket',
+          location: 'Embu Town Centre',
+          mapQuery: 'Cylet Supermarket, Embu, Kenya',
+          zoom: 16
+        }
+      ]
+    },
+    {
+      town: 'Mweiga',
+      stores: [
+        {
+          id: 'siel-mweiga',
+          name: 'Siel Supermarket (Mweiga)',
+          location: 'Mweiga Town along Nyeri–Nyahururu Road',
+          mapQuery: 'Mweiga Town, Nyeri, Kenya',
+          zoom: 15
+        }
+      ]
+    },
+    {
+      town: 'Juja',
+      stores: [
+        {
+          id: 'lakewood-juja',
+          name: 'Lakewood Mini Mart',
+          location: 'Juja Town / Thika Superhighway',
+          mapQuery: 'Lakewood Mini Mart, Juja, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'ecomatt-juja',
+          name: 'Ecomatt Supermarket',
+          location: 'Juja Town Centre, Kiambu',
+          mapQuery: 'Ecomatt Supermarket, Juja, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'alkins-juja',
+          name: 'Alkins Supermarket',
+          location: 'Juja Gate / Kenyatta Road Area',
+          mapQuery: 'Alkins Supermarket, Juja, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'county-juja',
+          name: 'County Supermarket',
+          location: 'Juja Town Shopping Centre',
+          mapQuery: 'County Supermarket, Juja, Kenya',
+          zoom: 16
+        },
+        {
+          id: 'tea-depot-juja',
+          name: 'Tea Depot',
+          location: 'Juja Town Retail Hub',
+          mapQuery: 'Juja Town, Kiambu, Kenya',
+          zoom: 15
+        }
+      ]
+    },
+    {
+      town: 'Nairobi',
+      stores: [
+        {
+          id: 'mkulima-nairobi',
+          name: 'Mkulima Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Mkulima Supermarket, Nairobi, Kenya',
+          zoom: 15
+        },
+        {
+          id: 'jambo-nairobi',
+          name: 'Jambo Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Jambo Supermarket, Nairobi, Kenya',
+          zoom: 15
+        },
+        {
+          id: 'skyhome-nairobi',
+          name: 'Skyhome Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Skyhome Supermarket, Nairobi, Kenya',
+          zoom: 15
+        }
+      ]
+    },
+    {
+      town: 'Chaka',
+      stores: [
+        {
+          id: 'yeston-chaka',
+          name: 'Yeston Supermarket',
+          location: 'Chaka Town Centre along Nyeri–Nanyuki Road',
+          mapQuery: 'Chaka Town, Nyeri, Kenya',
+          zoom: 16
+        }
+      ]
+    }
   ],
 
   // SERVICES
@@ -356,7 +622,7 @@ window.AFYALISHE_STORE = {
       readTime: '4 min read',
       excerpt: 'Discover why yacon root is nature’s prebiotic miracle. Packed with fructooligosaccharides (FOS), it feeds beneficial gut flora without spiking glucose levels.',
       category: 'Gut Health',
-      image: 'assets/products/yacon-probiotic-immune-boost.jpg'
+      image: 'assets/products/ads/yacon-probiotic-immune-boost-ad.webp'
     },
     {
       id: 'chia-uji-sorghum-millet',
@@ -365,7 +631,7 @@ window.AFYALISHE_STORE = {
       readTime: '3 min read',
       excerpt: 'Revitalizing the traditional Kenyan breakfast. How combining ancient grains with omega-3-packed chia seeds creates sustained morning stamina for all ages.',
       category: 'Family Nutrition',
-      image: 'assets/products/chia-uji.jpg'
+      image: 'assets/products/ads/chia-uji-ad.webp'
     },
     {
       id: 'chia-oil-plant-omega-3',
@@ -374,7 +640,7 @@ window.AFYALISHE_STORE = {
       readTime: '5 min read',
       excerpt: 'Chia oil contains the highest plant-based concentration of ALA omega-3. Learn how a daily spoonful supports cardiovascular flexibility and glowing skin.',
       category: 'Healthy Fats',
-      image: 'assets/products/chia-oil.png'
+      image: 'assets/products/ads/chia-oil-ad.webp'
     },
     {
       id: 'chia-yoghurt-probiotics-nutrition',
@@ -383,7 +649,7 @@ window.AFYALISHE_STORE = {
       readTime: '4 min read',
       excerpt: 'The symbiotic power of live active cultures combined with soaked chia fiber. Why this creamy functional yoghurt is the ultimate afternoon restorative.',
       category: 'Probiotics',
-      image: 'assets/products/chia-yoghurt.jpg'
+      image: 'assets/products/ads/chia-yoghurt-ad.webp'
     },
     {
       id: 'understanding-prebiotics-probiotics',
@@ -392,7 +658,7 @@ window.AFYALISHE_STORE = {
       readTime: '6 min read',
       excerpt: 'Probiotics are the good bacteria; prebiotics are the food that keeps them thriving. Here is how synbiotics transform everyday digestion and vitality.',
       category: 'Science & Wellness',
-      image: 'assets/products/yacon-probiotic-syrup-kefir.jpg'
+      image: 'assets/products/ads/yacon-probiotic-syrup-kefir-ad.webp'
     },
     {
       id: 'food-as-medicine-everyday-wellness',
@@ -401,7 +667,7 @@ window.AFYALISHE_STORE = {
       readTime: '5 min read',
       excerpt: 'Our founding philosophy: nature provides the most potent preventative nourishment. How intentional daily dietary choices build lasting resilience.',
       category: 'Philosophy',
-      image: 'assets/products/hibiscus-dried-flowers.jpg'
+      image: 'assets/products/ads/hibiscus-dried-flowers-ad.webp'
     }
   ],
 
@@ -413,15 +679,84 @@ window.AFYALISHE_STORE = {
   ],
 
   // ------------------------------------------------------------------------
-  // CART STATE & OPERATIONS
+  // CART STATE & OPERATIONS (WooCommerce Store API + Local Fallback Sync)
   // ------------------------------------------------------------------------
+  formatKes(amount) {
+    const num = Number(amount || 0);
+    return `KES ${Math.round(num).toLocaleString('en-KE')}`;
+  },
+
+  isLiveWooCartActive() {
+    const wc = window.AFYALISHE_WC;
+    return Boolean(wc && wc.isWooLive && wc.wooCart && Array.isArray(wc.wooCart.items));
+  },
+
   getCart() {
+    if (this.isLiveWooCartActive()) {
+      const wcCart = window.AFYALISHE_WC.wooCart;
+      const minorUnit = Number((wcCart.totals && wcCart.totals.currency_minor_unit) ?? 2);
+      const divisor = Math.pow(10, minorUnit);
+      return wcCart.items.map((item) => {
+        const unitMinor = Number((item.prices && item.prices.price) || 0);
+        const lineMinor = Number((item.totals && item.totals.line_total) || unitMinor * item.quantity);
+        const unitPrice = unitMinor / divisor;
+        const lineTotal = lineMinor / divisor;
+        const variationLabels = (item.variation || []).map((v) => v.value).filter(Boolean);
+        return {
+          key: item.key,
+          wcId: item.id,
+          id: item.slug || `wc-${item.id}`,
+          name: window.AFYALISHE_WC.stripHtml(item.name),
+          category: '',
+          image: (item.images && item.images[0] && item.images[0].src) || 'assets/products/ads/chia-oil-ad.webp',
+          size: variationLabels[0] || '',
+          flavour: variationLabels[1] || null,
+          quantity: item.quantity,
+          unitPrice,
+          lineTotal,
+          priceText: this.formatKes(unitPrice),
+          isWooItem: true
+        };
+      });
+    }
+
     try {
       const stored = localStorage.getItem('afyalishe_cart');
-      return stored ? JSON.parse(stored) : [];
+      const items = stored ? JSON.parse(stored) : [];
+      return items.map((item) => {
+        const catalogMatch = this.products.find((p) => p.id === item.id);
+        const unitPrice = Number(item.unitPrice || (catalogMatch && catalogMatch.priceNumeric) || 0);
+        const qty = Math.max(1, Number(item.quantity || 1));
+        return {
+          ...item,
+          unitPrice,
+          lineTotal: unitPrice * qty,
+          priceText: unitPrice > 0 ? this.formatKes(unitPrice) : (item.priceText || 'KES 0'),
+          isWooItem: false
+        };
+      });
     } catch (e) {
       return [];
     }
+  },
+
+  getCartSubtotal() {
+    if (this.isLiveWooCartActive() && window.AFYALISHE_WC.wooCart.totals) {
+      const t = window.AFYALISHE_WC.wooCart.totals;
+      const minorUnit = Number(t.currency_minor_unit ?? 2);
+      return Number(t.total_items || 0) / Math.pow(10, minorUnit);
+    }
+    return this.getCart().reduce((sum, item) => sum + Number(item.lineTotal || 0), 0);
+  },
+
+  getAppliedCoupons() {
+    if (this.isLiveWooCartActive() && Array.isArray(window.AFYALISHE_WC.wooCart.coupons)) {
+      return window.AFYALISHE_WC.wooCart.coupons.map((c) => ({
+        code: c.code,
+        discount: Number((c.totals && c.totals.total_discount) || 0) / Math.pow(10, Number((c.totals && c.totals.currency_minor_unit) ?? 2))
+      }));
+    }
+    return [];
   },
 
   saveCart(cart) {
@@ -433,20 +768,43 @@ window.AFYALISHE_STORE = {
     }
   },
 
-  addToCart(productId, size = null, flavour = null, quantity = 1) {
+  async addToCart(productId, size = null, flavour = null, quantity = 1) {
     const product = this.products.find((p) => p.id === productId);
-    if (!product) return;
+    if (!product) return this.getCart();
 
-    const chosenSize = size || (product.sizes.length ? product.sizes[0] : 'Standard');
-    const chosenFlavour = flavour || (product.flavours.length ? product.flavours[0] : null);
+    const chosenSize = size || (product.sizes && product.sizes.length ? product.sizes[0] : 'Standard');
+    const chosenFlavour = flavour || (product.flavours && product.flavours.length ? product.flavours[0] : null);
+    const qty = Math.max(1, parseInt(quantity, 10) || 1);
 
-    const cart = this.getCart();
+    // 1. Live WooCommerce Store API mode
+    if (product.wcId && window.AFYALISHE_WC) {
+      let targetId = product.wcId;
+      const variationPayload = [];
+      if (product.wcType === 'variable' && Array.isArray(product.wcVariations) && product.wcVariations.length) {
+        const matchedVar = product.wcVariations.find((v) => {
+          const vals = (v.attributes || []).map((a) => String(a.value || '').toLowerCase());
+          return vals.includes(String(chosenSize).toLowerCase()) || (chosenFlavour && vals.includes(String(chosenFlavour).toLowerCase()));
+        });
+        if (matchedVar && matchedVar.id) {
+          targetId = matchedVar.id;
+        }
+      }
+      await window.AFYALISHE_WC.addWooItem(targetId, qty, variationPayload);
+      const updated = this.getCart();
+      window.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: updated } }));
+      return updated;
+    }
+
+    // 2. Graceful local catalog fallback (pre-WooCommerce catalog population)
+    const cart = this.getCart().filter((i) => !i.isWooItem);
     const existingIndex = cart.findIndex(
       (item) => item.id === productId && item.size === chosenSize && item.flavour === chosenFlavour
     );
 
+    const unitPrice = Number(product.priceNumeric || 0);
     if (existingIndex > -1) {
-      cart[existingIndex].quantity += quantity;
+      cart[existingIndex].quantity += qty;
+      cart[existingIndex].lineTotal = unitPrice * cart[existingIndex].quantity;
     } else {
       cart.push({
         id: product.id,
@@ -455,8 +813,10 @@ window.AFYALISHE_STORE = {
         image: product.image,
         size: chosenSize,
         flavour: chosenFlavour,
-        quantity: quantity,
-        priceText: product.priceText,
+        quantity: qty,
+        unitPrice,
+        lineTotal: unitPrice * qty,
+        priceText: unitPrice > 0 ? this.formatKes(unitPrice) : product.priceText
       });
     }
 
@@ -464,23 +824,45 @@ window.AFYALISHE_STORE = {
     return cart;
   },
 
-  updateQuantity(index, delta) {
+  async updateQuantity(index, delta) {
     const cart = this.getCart();
-    if (cart[index]) {
-      cart[index].quantity += delta;
-      if (cart[index].quantity <= 0) {
-        cart.splice(index, 1);
+    const target = cart[index];
+    if (!target) return;
+
+    const nextQty = target.quantity + delta;
+
+    if (target.isWooItem && target.key && window.AFYALISHE_WC) {
+      if (nextQty <= 0) {
+        await window.AFYALISHE_WC.removeWooItem(target.key);
+      } else {
+        await window.AFYALISHE_WC.updateWooItem(target.key, nextQty);
       }
-      this.saveCart(cart);
+      window.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: this.getCart() } }));
+      return;
     }
+
+    if (nextQty <= 0) {
+      cart.splice(index, 1);
+    } else {
+      cart[index].quantity = nextQty;
+      cart[index].lineTotal = Number(cart[index].unitPrice || 0) * nextQty;
+    }
+    this.saveCart(cart);
   },
 
-  removeFromCart(index) {
+  async removeFromCart(index) {
     const cart = this.getCart();
-    if (cart[index]) {
-      cart.splice(index, 1);
-      this.saveCart(cart);
+    const target = cart[index];
+    if (!target) return;
+
+    if (target.isWooItem && target.key && window.AFYALISHE_WC) {
+      await window.AFYALISHE_WC.removeWooItem(target.key);
+      window.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: this.getCart() } }));
+      return;
     }
+
+    cart.splice(index, 1);
+    this.saveCart(cart);
   },
 
   clearCart() {
@@ -489,7 +871,7 @@ window.AFYALISHE_STORE = {
 
   getCartCount() {
     const cart = this.getCart();
-    return cart.reduce((total, item) => total + item.quantity, 0);
+    return cart.reduce((total, item) => total + Number(item.quantity || 0), 0);
   },
 
   // Generates a pre-filled WhatsApp link for direct ordering or product inquiry

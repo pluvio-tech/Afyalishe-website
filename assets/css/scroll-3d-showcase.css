@@ -1,0 +1,395 @@
+/* ==========================================================================
+   AFYALISHE WELLNESS - REALISTIC 3D SCROLL-ROTATING PRODUCT SHOWCASE
+   Pinned stage with 11x140vh scroll track, PBR Three.js canvas,
+   parallax watermark, geometric typography, and accessible rail.
+   Guarantees ZERO overlap between product and editorial text.
+   ========================================================================== */
+
+.showcase-scroll-container {
+  position: relative;
+  width: 100%;
+  background-color: #EFE9E6;
+  overflow: visible;
+}
+
+/* Pinned Fullscreen Stage */
+.showcase-stage-pin {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+/* Radial Tinted Studio Background */
+.showcase-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 35% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(239, 233, 230, 0.95) 55%, #EFE9E6 100%);
+  transition: background 0.8s ease;
+}
+
+/* Parallax Watermark Text Behind 3D Mesh */
+.showcase-watermark {
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(3.5rem, 12vw, 13rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: #6FB03A;
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 2;
+  transition: color 0.6s ease, transform 0.1s linear;
+}
+
+/* 3D WebGL Canvas Layer */
+.showcase-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.showcase-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Editorial Info Panel: Right Column on Desktop / Bottom on Mobile */
+.showcase-info-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  padding: 0 max(2rem, 4vw);
+  box-sizing: border-box;
+}
+
+.showcase-info-col {
+  grid-column: 2;
+  max-width: 480px;
+  margin-left: auto;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  background: rgba(255, 253, 250, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2.25rem 2.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 45px -10px rgba(28, 33, 24, 0.08);
+  opacity: 1; /* Always visible for active product */
+  transform: translateY(0);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Brand Eyebrow & Mode Indicator */
+.showcase-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2E6F24;
+}
+
+.showcase-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6FB03A;
+  box-shadow: 0 0 8px #6FB03A;
+}
+
+.showcase-mode-flag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #555E54;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Typography (Poppins-style geometric sans) */
+.showcase-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #1A1F18;
+  margin: 0;
+}
+
+.showcase-sizes {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #4A5546;
+  margin-top: -0.45rem;
+}
+
+.showcase-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #2D372E;
+  margin: 0;
+}
+
+.showcase-use {
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #A35824; /* Italic clay as required */
+  background: rgba(163, 88, 36, 0.08);
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.75rem;
+  border-left: 3px solid #A35824;
+  margin: 0;
+}
+
+/* WhatsApp CTA Button */
+.showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: #25D366;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 18px -4px rgba(37, 211, 102, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  width: fit-content;
+}
+
+.showcase-cta:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -4px rgba(37, 211, 102, 0.48);
+}
+
+.showcase-cta svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+/* Vertical Progress Rail & Mono Counter */
+.showcase-rail {
+  position: absolute;
+  left: max(1.25rem, 2.5vw);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.showcase-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1A1F18;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.2rem;
+}
+
+.showcase-ticks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.showcase-tick-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(26, 31, 24, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.showcase-tick-btn:hover {
+  transform: scale(1.35);
+  background: rgba(26, 31, 24, 0.5);
+}
+
+.showcase-tick-btn.active {
+  background: #6FB03A;
+  transform: scale(1.6);
+  box-shadow: 0 0 10px rgba(111, 176, 58, 0.6);
+}
+
+.showcase-tick-btn:focus-visible {
+  outline: 2px solid #2E6F24;
+  outline-offset: 3px;
+}
+
+/* Fallback for No-WebGL */
+.showcase-no-webgl {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 15vw;
+  z-index: 6;
+}
+
+.showcase-no-webgl img {
+  max-height: 60vh;
+  max-width: 35vw;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+}
+
+/* Accessibility: Hidden Screen Reader Live List */
+.showcase-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tablet Layout (821px - 1024px) */
+@media (max-width: 1024px) and (min-width: 821px) {
+  .showcase-info-layer {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
+  .showcase-info-col {
+    max-width: 420px;
+    padding: 1.85rem 2rem;
+    gap: 0.95rem;
+  }
+  .showcase-title {
+    font-size: 2rem;
+  }
+  .showcase-desc {
+    font-size: 0.88rem;
+  }
+}
+
+/* Mobile Responsiveness (<= 820px) */
+@media (max-width: 820px) {
+  .showcase-info-layer {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40vh 1fr;
+    padding: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .showcase-info-col {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 100%;
+    margin: 0;
+    margin-top: auto;
+    padding: 1.25rem 1.4rem;
+    border-radius: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .showcase-title {
+    font-size: 1.5rem;
+  }
+
+  .showcase-sizes {
+    font-size: 0.82rem;
+  }
+
+  .showcase-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .showcase-use {
+    font-size: 0.80rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .showcase-rail {
+    left: auto;
+    right: 0.75rem;
+    top: 80px;
+    transform: none;
+  }
+
+  .showcase-watermark {
+    font-size: 16vw;
+    top: 22%;
+  }
+
+  .showcase-no-webgl {
+    justify-content: center;
+    padding-left: 0;
+    align-items: flex-start;
+    padding-top: 5vh;
+  }
+
+  .showcase-no-webgl img {
+    max-height: 32vh;
+    max-width: 70vw;
+  }
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-info-col {
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+}

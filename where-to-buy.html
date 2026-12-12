@@ -59,9 +59,58 @@
         </div>
       </div>
 
+      <!-- Interactive Live Map Pin Stage (Updates when tapping any shop or supermarket) -->
+      <section class="stockist-map-panel" id="stockist-map-panel" aria-label="Selected Location Map Pin">
+        <div class="stockist-map-stage">
+          <div class="stockist-map-loading" id="stockist-map-loading" aria-hidden="true">
+            <span class="spinner"></span>
+            <span>Pinning exact location...</span>
+          </div>
+          <iframe
+            id="stockist-map-iframe"
+            title="Selected Afyalishe location map pin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="stockist-map-bar" aria-live="polite">
+          <div class="stockist-map-pin-info">
+            <span class="stockist-map-pin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <div>
+              <div class="stockist-map-kicker" id="map-pin-kicker">Nyeri · Company Flagship Shop</div>
+              <h2 class="stockist-map-title" id="map-pin-title">Afyalishe Physical Shop (Nyeri Uptown)</h2>
+              <p class="stockist-map-desc" id="map-pin-address">Nyeri Uptown, near Total petrol station (next to former 019 club)</p>
+            </div>
+          </div>
+
+          <div class="stockist-map-actions">
+            <a id="map-directions-link" href="https://www.google.com/maps/search/?api=1&query=TotalEnergies+Nyeri+Town,+Kimathi+Way,+Nyeri,+Kenya" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span>Open Directions</span>
+            </a>
+            <a id="map-whatsapp-link" href="https://wa.me/254759561657" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <span>Check Stock</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Stockists Cards Grid (Rule 8: Group with spacing) -->
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+        <h2 style="font-size: 20px; margin: 0;">Tap Any Supermarket or Shop to Pin Its Exact Location</h2>
+        <span style="font-size: 13.5px; color: var(--color-text-secondary);">Map updates instantly above</span>
+      </div>
       <div class="grid grid-3" id="stockists-grid" style="margin-bottom: 48px;">
-        <!-- Injected dynamically via main.js with 3D tilt cards -->
+        <!-- Injected dynamically via main.js -->
       </div>
 
       <!-- Retail Distribution Banner -->
@@ -94,7 +143,9 @@
   <!-- Floating WhatsApp & Cart Drawer -->
   <div class="floating-whatsapp">
     <a href="https://wa.me/254759561657" target="_blank" class="floating-whatsapp-btn" aria-label="WhatsApp" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.947 2.796.947 3.179 0 5.766-2.587 5.767-5.766.001-3.187-2.575-5.77-5.772zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.182-.076.355.101.173.45 1.011 1.233 1.708.783.697 1.447.915 1.65.987.202.072.321.058.44-.08.118-.138.506-.59.64-.792.134-.202.268-.17.447-.101.179.07 1.134.535 1.33.633.196.098.326.145.373.226.047.081.047.468-.097.873z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
     </a>
   </div>
 
@@ -119,9 +170,10 @@
   <script src="assets/js/custom-cursor.js"></script>
   <script src="assets/js/magnetic-btn.js"></script>
   <script src="assets/js/tilt-card.js"></script>
-  <script src="assets/js/store.js?v=3"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/wc-client.js?v=1"></script>
+  <script src="assets/js/store.js?v=6"></script>
+  <script src="assets/js/ui.js?v=2"></script>
+  <script src="assets/js/main.js?v=6"></script>
   <script src="assets/js/chatbot-widget.js?v=1" defer></script>
 </body>
 </html>

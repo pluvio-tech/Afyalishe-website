@@ -42,36 +42,44 @@
 
   const SLIDE_META = {
     chia: {
-      index: '01 / 04 · Food as medicine',
+      index: '01 / 05 · Food as medicine',
       title: 'Chia Oil',
       sub: '100 ml · 60 ml · 30 ml — Consume one tablespoon daily',
       href: 'product.html?id=chia-oil',
-      cta: 'Shop Chia',
-      bg: '#6E9F4A'
+      cta: 'Shop Chia Oil',
+      bg: '#527D3B'
+    },
+    yoghurt: {
+      index: '02 / 05 · Food as medicine',
+      title: 'Chia Yoghurt Trio',
+      sub: 'Mango · Vanilla · Strawberry · Natural — Probiotic + Omega-3',
+      href: 'product.html?id=chia-yoghurt',
+      cta: 'Shop Yoghurt',
+      bg: '#C07C28'
     },
     yacon: {
-      index: '02 / 04 · Food as medicine',
+      index: '03 / 05 · Food as medicine',
       title: 'Yacon Probiotic Boost',
       sub: '250 ml · 500 ml — Living fermented yacon prebiotic FOS',
       href: 'product.html?id=yacon-probiotic-immune-boost',
       cta: 'Shop Yacon',
-      bg: '#B8733E'
+      bg: '#8C4B1F'
     },
     hibiscus: {
-      index: '03 / 04 · Food as medicine',
+      index: '04 / 05 · Food as medicine',
       title: 'Hibiscus Herbal Blend',
       sub: '50 g (25 teabags) — Caffeine-free roselle, rosemary & lemongrass',
       href: 'product.html?id=hibiscus-herbal-blend',
       cta: 'Shop Hibiscus',
-      bg: '#B8456E'
+      bg: '#A62C54'
     },
     granola: {
-      index: '04 / 04 · Food as medicine',
+      index: '05 / 05 · Food as medicine',
       title: 'Artisan Granola',
       sub: '100 g · 200 g · 400 g — Plantain, pepitas & groundnuts',
       href: 'product.html?id=granola',
       cta: 'Shop Granola',
-      bg: '#A97D38'
+      bg: '#8A5C27'
     }
   };
 
@@ -367,6 +375,37 @@
       inner.style.setProperty('--dur', `${dur}s`);
       inner.style.setProperty('--delay', `${delay}s`);
     });
+
+    // Subtle pointer-reactive tilt on active transparent Hero Cutout
+    if (!reduceMotionQuery.matches && window.matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener(
+        'pointermove',
+        (e) => {
+          if (isAnimating) return;
+          const activeSlide = slides[currentIdx];
+          const cutoutImg = activeSlide?.querySelector('.ms-bottle-img');
+          if (!cutoutImg) return;
+
+          const rect = hero.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+          cutoutImg.style.setProperty('--hty', `${(nx * 12).toFixed(2)}deg`);
+          cutoutImg.style.setProperty('--htx', `${(-ny * 8).toFixed(2)}deg`);
+        },
+        { passive: true }
+      );
+
+      hero.addEventListener('pointerleave', () => {
+        slides.forEach((s) => {
+          const cutoutImg = s.querySelector('.ms-bottle-img');
+          if (cutoutImg) {
+            cutoutImg.style.setProperty('--hty', '0deg');
+            cutoutImg.style.setProperty('--htx', '0deg');
+          }
+        });
+      });
+    }
 
     // Autoplay cycle
     setInterval(() => {

@@ -1,0 +1,80 @@
+# ==============================================================================
+# AFYALISHE WELLNESS — DIRECT cPANEL APACHE (.htaccess) CONFIGURATION
+# Compatible with cPanel ea-php74 / Apache 2.4 / LiteSpeed
+# ==============================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Preserve cPanel AutoSSL verification path
+  RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+  # 2. Enforce HTTPS on production domain (skip localhost)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 3. Block direct public access to sensitive dotfiles, configs, docs & repo artifacts
+  RewriteRule ^(\.git|\.env|\.dev\.vars|\.htaccess|\.htpasswd) - [F,L,NC]
+  RewriteRule ^api/config\.php$ - [F,L,NC]
+  RewriteRule ^api/router\.php$ - [F,L,NC]
+  RewriteRule \.(docx|md|sql|bak|log|zip|tar|gz)$ - [F,L,NC]
+  RewriteRule ^wp-config\.php$ - [F,L,NC]
+
+  # 4. Route all /api/* calls to our PHP 7.4 same-origin API proxy
+  RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+  # 5. Custom vanity redirect
+  RewriteRule ^shipping-returns/?$ /privacy-terms [R=301,L]
+
+  # 6. Clean extensionless URL routing for Afyalishe HTML pages
+  #    Only rewrites when the request does not match an existing file or directory
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(shop|product|checkout|order-confirmed|blog|where-to-buy|about|services|contact|showcase|privacy-terms)/?$ $1.html [QSA,L]
+</IfModule>
+
+# Secondary file-access protection for Apache 2.4
+<FilesMatch "^(\.env|\.dev\.vars|config\.php|router\.php|wp-config\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ==============================================================================
+# Enterprise Security Headers (Preserving Google Maps, YouTube & Cloudflare AI Chatbot)
+# ==============================================================================
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; connect-src 'self' https://wa.me https://api.afyalishewellness.co.ke https://afyalishe-chat-api.pluviotech99.workers.dev https://afyalishewellness.co.ke https://store.afyalishewellness.co.ke https://*.cloudflare.com; form-action 'self' https://wa.me; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;"
+
+  # HTML & API: always revalidate fresh
+  <FilesMatch "\.(html|htm|php)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # Static media & vendor assets: long-term immutable caching
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # CSS & JS assets: 24h cache + stale-while-revalidate
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>

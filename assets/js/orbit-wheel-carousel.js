@@ -17,8 +17,8 @@
       desc: 'Chia seeds contain the most Omega-3 of any plant source. Chia seed oil offers a range of health and beauty benefits due to its rich content of omega-3 fatty acids (especially heart friendly alpha-linolenic acid or ALA), antioxidants, and essential nutrients.',
       use: 'Suggested use: consume one tablespoon daily',
       accent: '#6FB03A',
-      image: 'assets/products/chia-oil.png',
-      fallback: 'assets/products/chia-oil.webp'
+      image: 'assets/products/ads/chia-oil-ad.webp',
+      fallback: 'assets/products/ads/chia-oil-ad.jpg'
     },
     {
       slug: 'chia-seeds',
@@ -28,8 +28,8 @@
       desc: "Chia seeds are packed with health benefits; Omega-3, calcium, iron, magnesium, zinc, vitamin B1 and B2. They're great for maintaining a healthy heart, bones, joints and digestive system.",
       use: 'Suggested use: soak overnight in water and drink',
       accent: '#6FB03A',
-      image: 'assets/products/chia-seeds.webp',
-      fallback: 'assets/products/chia-seeds.jpg'
+      image: 'assets/products/ads/chia-seeds-ad.webp',
+      fallback: 'assets/products/ads/chia-seeds-ad.jpg'
     },
     {
       slug: 'chia-uji',
@@ -39,8 +39,8 @@
       desc: 'This nutrient dense porridge flour contains all the benefits of chia seeds; calcium, protein, dietary fiber, zinc and magnesium. It is a filling well balanced meal for the whole family.',
       use: 'Suggested use: cook and consume like regular porridge',
       accent: '#6FB03A',
-      image: 'assets/products/chia-uji.webp',
-      fallback: 'assets/products/chia-uji.jpg'
+      image: 'assets/products/ads/chia-uji-ad.webp',
+      fallback: 'assets/products/ads/chia-uji-ad.jpg'
     },
     {
       slug: 'chia-yoghurt',
@@ -50,8 +50,8 @@
       desc: 'Combining the goodness of chia seeds with that of rich, probiotic yoghurt to make a filling, tasty and nutrition packed drink. Flavours: Mango, Vanilla, Strawberry, Natural.',
       use: 'Suggested use: smoothies, mix with muesli or granola, porridge',
       accent: '#6FB03A',
-      image: 'assets/products/chia-yoghurt.webp',
-      fallback: 'assets/products/chia-yoghurt.jpg'
+      image: 'assets/products/ads/chia-yoghurt-ad.webp',
+      fallback: 'assets/products/ads/chia-yoghurt-ad.jpg'
     },
     {
       slug: 'hibiscus-blend',
@@ -61,8 +61,8 @@
       desc: 'These teabags are a refreshing blend of hibiscus, rosemary and lemongrass. They offer an unrivaled aroma that relaxes the body and mind, while boosting immunity.',
       use: 'Suggested use: add a teabag to a cup of hot water, brew for 5 minutes and enjoy',
       accent: '#E0559B',
-      image: 'assets/products/hibiscus-blend.webp',
-      fallback: 'assets/products/hibiscus-herbal-blend.jpg'
+      image: 'assets/products/ads/hibiscus-herbal-blend-ad.webp',
+      fallback: 'assets/products/ads/hibiscus-herbal-blend-ad.jpg'
     },
     {
       slug: 'hibiscus-dried',
@@ -72,8 +72,8 @@
       desc: 'Hibiscus flowers offer a wide range of health benefits; from being rich in antioxidants, to maintaining a healthy heart and aiding digestion.',
       use: 'Suggested use: as a herbal tea or infused in drinking water',
       accent: '#E0559B',
-      image: 'assets/products/hibiscus-dried.webp',
-      fallback: 'assets/products/hibiscus-dried-flowers.jpg'
+      image: 'assets/products/ads/hibiscus-dried-flowers-ad.webp',
+      fallback: 'assets/products/ads/hibiscus-dried-flowers-ad.jpg'
     },
     {
       slug: 'hibiscus-powder',
@@ -83,8 +83,8 @@
       desc: 'Hibiscus flowers offer a wide range of health benefits; from being rich in antioxidants, to maintaining a healthy heart and aiding digestion.',
       use: 'Suggested use: add to ready food, salads or baked goods. Mix with water to make a hair or face masque',
       accent: '#E0559B',
-      image: 'assets/products/hibiscus-powder.webp',
-      fallback: 'assets/products/hibiscus-powder.jpg'
+      image: 'assets/products/ads/hibiscus-powder-ad.webp',
+      fallback: 'assets/products/ads/hibiscus-powder-ad.jpg'
     },
     {
       slug: 'yacon-immune',
@@ -94,8 +94,8 @@
       desc: 'This drink is made by fermenting Yacon, a root vegetable that is rich in prebiotic FOS (fructooligosaccharides) which nourishes good gut bacteria, aiding digestion, boosting immunity, and regulating blood sugar.',
       use: 'Suggested use: drink directly or mix with smoothies',
       accent: '#8A5A2B',
-      image: 'assets/products/yacon-immune.webp',
-      fallback: 'assets/products/yacon-probiotic-immune-boost.jpg'
+      image: 'assets/products/ads/yacon-probiotic-immune-boost-ad.webp',
+      fallback: 'assets/products/ads/yacon-probiotic-immune-boost-ad.jpg'
     },
     {
       slug: 'yacon-kefir',
@@ -105,8 +105,8 @@
       desc: 'Fermented yacon root syrup blended into an active kefir tonic designed to support microbiome balance, healthy insulin response, and smooth daily digestion.',
       use: 'Suggested use: drink directly or mix with smoothies',
       accent: '#8A5A2B',
-      image: 'assets/products/yacon-kefir.webp',
-      fallback: 'assets/products/yacon-probiotic-syrup-kefir.jpg'
+      image: 'assets/products/ads/yacon-probiotic-syrup-kefir-ad.webp',
+      fallback: 'assets/products/ads/yacon-probiotic-syrup-kefir-ad.jpg'
     },
     {
       slug: 'yacon-inulin',
@@ -116,8 +116,8 @@
       desc: 'Pure prebiotic fiber extract milled from highland-grown yacon tubers into convenient capsules. Feeds bifidobacteria, promotes satiety, and stabilizes metabolic wellness.',
       use: 'Suggested use: take two capsules daily',
       accent: '#C72462',
-      image: 'assets/products/yacon-inulin.webp',
-      fallback: 'assets/products/yacon-inulin-capsules.jpg'
+      image: 'assets/products/ads/yacon-inulin-capsules-ad.webp',
+      fallback: 'assets/products/ads/yacon-inulin-capsules-ad.jpg'
     },
     {
       slug: 'granola',
@@ -127,8 +127,8 @@
       desc: 'A delicious wholesome blend of rolled oats, roasted chia seeds, highland honey, raw nuts, and botanical spices. Naturally nutrient-dense with crunchy golden clusters.',
       use: 'Suggested use: snack directly or pair with fresh yoghurt and fruit for breakfast',
       accent: '#C47A3A',
-      image: 'assets/products/granola.webp',
-      fallback: 'assets/products/granola.jpg'
+      image: 'assets/products/ads/granola-ad.webp',
+      fallback: 'assets/products/ads/granola-ad.jpg'
     }
   ];
 

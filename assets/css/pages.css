@@ -253,6 +253,119 @@
   border-color: var(--color-primary);
 }
 
+.stockist-map-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: 10px;
+  margin-bottom: 36px;
+  box-shadow: 0 16px 40px -14px rgba(18, 28, 14, 0.12);
+}
+
+.stockist-map-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 440px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #E8EDE4;
+}
+
+.stockist-map-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.stockist-map-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(242, 245, 239, 0.86);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.stockist-map-loading.is-visible {
+  opacity: 1;
+}
+
+.stockist-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 14px 8px;
+}
+
+.stockist-map-pin-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.stockist-map-pin-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(88, 144, 56, 0.14);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stockist-map-pin-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stockist-map-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.stockist-map-title {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.2;
+  margin: 0 0 4px;
+  color: var(--color-text-primary);
+}
+
+.stockist-map-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.stockist-map-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .stockist-item-card {
   background: var(--color-bg-surface);
   border-radius: var(--radius-card-outer);
@@ -261,11 +374,98 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--duration-fast) ease;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, background-color var(--duration-fast) ease;
 }
 
 .stockist-item-card:hover {
   border-color: var(--color-primary);
+}
+
+.stockist-item-card.is-pinned {
+  border: 2px solid var(--color-primary);
+  background: #FFFFFF;
+  box-shadow: 0 16px 34px -10px rgba(88, 144, 56, 0.24);
+}
+
+.stockist-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(88, 144, 56, 0.10);
+  color: var(--color-primary);
+  border: 1px solid rgba(88, 144, 56, 0.28);
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.stockist-pin-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.stockist-item-card:hover .stockist-pin-btn,
+.stockist-item-card.is-pinned .stockist-pin-btn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.home-location-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #FFFFFF;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-location-card.is-flagship {
+  border: 2px solid var(--color-primary);
+}
+
+.home-location-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 26px -10px rgba(20, 40, 14, 0.16);
+}
+
+.home-location-pin-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: 4px;
+}
+
+.home-location-pin-row svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 720px) {
+  .stockist-map-bar {
+    padding: 14px 8px 6px;
+  }
+  .stockist-map-actions {
+    width: 100%;
+  }
+  .stockist-map-actions .btn {
+    flex: 1;
+  }
 }
 
 /* --------------------------------------------------------------------------

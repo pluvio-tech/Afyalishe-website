@@ -14,6 +14,18 @@ desktop.ini
 *.tar.gz
 *.log
 
-# Temporary test files
+# Temporary test files & secrets
 scratch/
 test/
+.dev.vars
+.env
+.env.*
+wp-config.php
+
+# Internal cPanel / operational manuals (never commit to site repo)
+Afyalishe_cPanel_Folder_Manual.docx
+*.docx
+
+# Local cPanel deployment bundles
+dist-cpanel/
+afyalishe-cpanel-deploy.zip

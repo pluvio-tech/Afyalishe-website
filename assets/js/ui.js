@@ -21,6 +21,14 @@ window.AFYALISHE_UI = {
       this.updateCartBadge();
       this.renderCartDrawerItems();
     });
+
+    window.addEventListener('wc:cart-synced', () => {
+      this.updateCartBadge();
+      this.renderCartDrawerItems();
+    });
+
+    // Boot Headless WooCommerce & WP REST client globally
+    window.AFYALISHE_WC?.init();
   },
 
   // ------------------------------------------------------------------------
@@ -74,20 +82,111 @@ window.AFYALISHE_UI = {
   renderCartDrawerItems() {
     const container = document.getElementById('cart-drawer-items');
     const countBadge = document.getElementById('drawer-items-count');
+    const drawerPanel = document.querySelector('.cart-drawer-panel:not(.mobile-nav-drawer)');
     if (!container) return;
 
+    // Normalize drawer heading & footer for full In-Web Shopping Cart
+    const heading = drawerPanel?.querySelector('.cart-drawer-head h3');
+    if (heading) {
+      const count = window.AFYALISHE_STORE.getCartCount();
+      heading.innerHTML = `Your Cart <span id="drawer-items-count" class="tabular-nums" style="font-size: 13px; color: var(--color-primary); font-weight: 700; margin-left: 6px;">${count} ${count === 1 ? 'item' : 'items'}</span>`;
+    } else if (countBadge) {
+      const count = window.AFYALISHE_STORE.getCartCount();
+      countBadge.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+    }
+
     const cart = window.AFYALISHE_STORE.getCart();
-    const count = window.AFYALISHE_STORE.getCartCount();
-    if (countBadge) countBadge.textContent = `${count} items`;
+    const subtotal = window.AFYALISHE_STORE.getCartSubtotal();
+    const coupons = window.AFYALISHE_STORE.getAppliedCoupons();
+
+    // Ensure clean Subtotal + Coupon + Checkout footer
+    const foot = drawerPanel?.querySelector('.cart-drawer-foot');
+    if (foot) {
+      const isWooLive = window.AFYALISHE_STORE.isLiveWooCartActive();
+      const couponRow = cart.length > 0
+        ? `
+          <form id="drawer-coupon-form" style="display: flex; gap: 6px; margin-bottom: 10px;">
+            <input type="text" id="drawer-coupon-input" placeholder="Promo or coupon code" aria-label="Coupon code" style="flex: 1; padding: 7px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 12.5px; background: #FFFFFF;">
+            <button type="submit" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 12px;">Apply</button>
+          </form>
+        `
+        : '';
+
+      const appliedCouponHtml = coupons.length
+        ? coupons.map((c) => `
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--color-primary); margin-bottom: 6px;">
+            <span>Coupon: <strong>${c.code}</strong></span>
+            <span class="tabular-nums">-${window.AFYALISHE_STORE.formatKes(c.discount)}</span>
+          </div>
+        `).join('')
+        : '';
+
+      const subtotalRow = cart.length > 0
+        ? `
+          ${couponRow}
+          ${appliedCouponHtml}
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 12px; border-top: 1px solid var(--color-border-subtle); font-size: 15px;">
+            <span style="color: var(--color-text-secondary); font-weight: 500;">Subtotal</span>
+            <strong class="tabular-nums" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary);">${window.AFYALISHE_STORE.formatKes(subtotal)}</strong>
+          </div>
+        `
+        : '';
+
+      const wooHandoffHtml = isWooLive && cart.length > 0
+        ? `<a id="woo-native-checkout-link" href="${(window.AFYALISHE_WC && window.AFYALISHE_WC.config.checkoutUrl) || 'https://afyalishewellness.co.ke/checkout/'}" class="btn btn-secondary btn-sm btn-full" style="font-size: 12.5px;">Pay via WooCommerce Checkout</a>`
+        : '';
+
+      foot.innerHTML = `
+        ${subtotalRow}
+        <a href="checkout.html" class="btn btn-primary btn-full ${cart.length === 0 ? 'disabled' : ''}" ${cart.length === 0 ? 'aria-disabled="true" style="opacity:0.5; pointer-events:none;"' : ''}>Proceed to Checkout</a>
+        ${wooHandoffHtml}
+        <button type="button" class="btn btn-secondary btn-sm btn-full" id="drawer-whatsapp-btn" style="font-size: 12.5px;">Need help? Send Cart on WhatsApp</button>
+      `;
+
+      const waBtn = foot.querySelector('#drawer-whatsapp-btn');
+      waBtn?.addEventListener('click', () => {
+        const link = window.AFYALISHE_STORE.getWhatsAppOrderLink(window.AFYALISHE_STORE.getCart());
+        window.open(link, '_blank', 'noopener,noreferrer');
+      });
+
+      const couponForm = foot.querySelector('#drawer-coupon-form');
+      couponForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = couponForm.querySelector('#drawer-coupon-input');
+        const code = (input?.value || '').trim();
+        if (!code) return;
+        const btn = couponForm.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '...';
+        }
+        try {
+          if (window.AFYALISHE_STORE.isLiveWooCartActive() && window.AFYALISHE_WC) {
+            await window.AFYALISHE_WC.applyWooCoupon(code);
+            this.showToast(`Coupon "${code}" applied.`);
+          } else {
+            this.showToast('Coupons apply automatically once live WooCommerce checkout is enabled.');
+          }
+          if (input) input.value = '';
+        } catch (err) {
+          this.showToast(err.message || `Coupon "${code}" could not be applied.`);
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Apply';
+          }
+        }
+      });
+    }
 
     if (cart.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 48px 16px;">
-          <h4 style="margin-bottom: 6px;">Your inquiry bag is empty</h4>
+          <h4 style="margin-bottom: 6px;">Your cart is empty</h4>
           <p style="font-size: 13.5px; color: var(--color-text-secondary); margin-bottom: 16px;">
-            Explore our probiotic beverages, chia seeds, and herbal teas.
+            Explore our probiotic drinks, cold-pressed chia oil, and herbal teas.
           </p>
-          <a href="shop.html" class="btn btn-secondary btn-sm" onclick="window.AFYALISHE_UI.closeCartDrawer()">Browse Products</a>
+          <a href="shop.html" class="btn btn-primary btn-sm" onclick="window.AFYALISHE_UI.closeCartDrawer()">Shop All Products</a>
         </div>
       `;
       return;
@@ -95,31 +194,54 @@ window.AFYALISHE_UI = {
 
     let html = '';
     cart.forEach((item, index) => {
+      const lineDisplay = window.AFYALISHE_STORE.formatKes(item.lineTotal || (item.unitPrice * item.quantity));
       html += `
         <div class="cart-drawer-item">
           <div class="cart-drawer-item-img">
-            <img src="${item.image}" alt="${item.name}">
+            <img src="${item.image}" alt="${item.name}" style="object-fit: cover; border-radius: 6px;">
           </div>
-          <div>
-            <h4 style="font-size: 14px; margin-bottom: 2px;">${item.name}</h4>
+          <div style="min-width: 0;">
+            <h4 style="font-size: 14px; margin-bottom: 2px; line-height: 1.25;">${item.name}</h4>
             <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">
               ${item.size ? `<span class="tabular-nums">${item.size}</span>` : ''}
               ${item.flavour ? ` &bull; ${item.flavour}` : ''}
             </div>
-            <div class="cart-stepper">
-              <button class="cart-stepper-btn" onclick="window.AFYALISHE_STORE.updateQuantity(${index}, -1)" aria-label="Decrease">&minus;</button>
-              <span class="cart-stepper-val">${item.quantity}</span>
-              <button class="cart-stepper-btn" onclick="window.AFYALISHE_STORE.updateQuantity(${index}, 1)" aria-label="Increase">+</button>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <div class="cart-stepper">
+                <button class="cart-stepper-btn" onclick="window.AFYALISHE_UI.handleDrawerQty(${index}, -1, this)" aria-label="Decrease">&minus;</button>
+                <span class="cart-stepper-val tabular-nums">${item.quantity}</span>
+                <button class="cart-stepper-btn" onclick="window.AFYALISHE_UI.handleDrawerQty(${index}, 1, this)" aria-label="Increase">+</button>
+              </div>
+              <strong class="tabular-nums" style="font-size: 13px; color: var(--color-primary);">${lineDisplay}</strong>
             </div>
           </div>
           <div>
-            <button class="cart-stepper-btn" style="color: var(--color-allergen);" onclick="window.AFYALISHE_STORE.removeFromCart(${index})" title="Remove item" aria-label="Remove item">&times;</button>
+            <button class="cart-stepper-btn" style="color: var(--color-allergen);" onclick="window.AFYALISHE_UI.handleDrawerRemove(${index}, this)" title="Remove item" aria-label="Remove item">&times;</button>
           </div>
         </div>
       `;
     });
 
     container.innerHTML = html;
+  },
+
+  async handleDrawerQty(index, delta, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      await window.AFYALISHE_STORE.updateQuantity(index, delta);
+    } catch (err) {
+      this.showToast(err.message || 'Could not update cart quantity.');
+    }
+  },
+
+  async handleDrawerRemove(index, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      await window.AFYALISHE_STORE.removeFromCart(index);
+      this.showToast('Item removed from cart.');
+    } catch (err) {
+      this.showToast(err.message || 'Could not remove item.');
+    }
   },
 
   updateCartBadge() {

@@ -1,0 +1,11 @@
+# Local / Cloudflare Pages Environment Variables
+# Copy to .dev.vars for local wrangler dev (never commit .dev.vars)
+
+# WordPress + WooCommerce Headless Backend Base URL
+# During testing: https://afyalishewellness.co.ke
+# At cutover:     https://store.afyalishewellness.co.ke
+WP_BASE_URL=https://afyalishewellness.co.ke
+
+# Optional: Umami Analytics (if used)
+# UMAMI_SCRIPT_URL=
+# UMAMI_WEBSITE_ID=
