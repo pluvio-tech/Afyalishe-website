@@ -397,6 +397,41 @@ window.AFYALISHE_STORE = {
       ]
     },
     {
+      town: 'Nairobi',
+      stores: [
+        {
+          id: 'afyalishe-nairobi-jamia',
+          name: 'Afyalishe Physical Shop — Jamia Mall (Shop F33)',
+          type: 'Company Brand Shop',
+          location: 'Jamia Mall Rent-a-Shelf, Shop F33, Nairobi CBD (Banda Street / Tubman Road)',
+          mapQuery: 'Jamia Mall, Nairobi, Kenya',
+          zoom: 18,
+          isCompanyShop: true
+        },
+        {
+          id: 'mkulima-nairobi',
+          name: 'Mkulima Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Mkulima Supermarket, Nairobi, Kenya',
+          zoom: 15
+        },
+        {
+          id: 'jambo-nairobi',
+          name: 'Jambo Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Jambo Supermarket, Nairobi, Kenya',
+          zoom: 15
+        },
+        {
+          id: 'skyhome-nairobi',
+          name: 'Skyhome Supermarket',
+          location: 'Nairobi Metro Retail Outlet',
+          mapQuery: 'Skyhome Supermarket, Nairobi, Kenya',
+          zoom: 15
+        }
+      ]
+    },
+    {
       town: 'Nyahururu',
       stores: [
         {
@@ -525,32 +560,6 @@ window.AFYALISHE_STORE = {
           name: 'Tea Depot',
           location: 'Juja Town Retail Hub',
           mapQuery: 'Juja Town, Kiambu, Kenya',
-          zoom: 15
-        }
-      ]
-    },
-    {
-      town: 'Nairobi',
-      stores: [
-        {
-          id: 'mkulima-nairobi',
-          name: 'Mkulima Supermarket',
-          location: 'Nairobi Metro Retail Outlet',
-          mapQuery: 'Mkulima Supermarket, Nairobi, Kenya',
-          zoom: 15
-        },
-        {
-          id: 'jambo-nairobi',
-          name: 'Jambo Supermarket',
-          location: 'Nairobi Metro Retail Outlet',
-          mapQuery: 'Jambo Supermarket, Nairobi, Kenya',
-          zoom: 15
-        },
-        {
-          id: 'skyhome-nairobi',
-          name: 'Skyhome Supermarket',
-          location: 'Nairobi Metro Retail Outlet',
-          mapQuery: 'Skyhome Supermarket, Nairobi, Kenya',
           zoom: 15
         }
       ]
