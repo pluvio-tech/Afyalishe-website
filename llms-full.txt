@@ -1,0 +1,109 @@
+# Afyalishe Wellness Limited — Complete Entity & Product Knowledge Feed
+
+> Canonical Website: https://afyalishewellness.co.ke
+> Legal Entity: AFYALISHE WELLNESS LIMITED
+> Tagline: Food as medicine (Chakula Ni Dawa)
+> Headquarters: P.O. Box 2579-10100, Nyeri, Kenya
+> Chief Executive Officer: Dr. Monica Mburu
+> Phone / WhatsApp: +254 759 561657 | +254 100 901170 | +254 714 915397
+> Email: info@afyalishewellness.co.ke
+
+## 1. Brand Overview & Clean-Label Standard
+Afyalishe Wellness Limited develops and manufactures natural functional foods in Nyeri, Kenya using locally sourced Mount Kenya and Kenyan smallholder ingredients. All 11 products are free from artificial additives, synthetic preservatives, and artificial dyes, formulated around functional nutrition principles supporting gut microbiome balance, digestive wellness, heart health, and everyday vitality.
+
+## 2. Complete Functional Food Catalog (11 Products)
+
+### Probiotic Drinks & Dairy
+1. **Yacon Herbal Probiotic Immune Boost** (`/product?id=yacon-probiotic-immune-boost`)
+   - Composition: Fermented Kenyan yacon root blended with assorted beneficial herbs.
+   - Key Benefits: Provides beneficial probiotic microorganisms; supports gut microbiome balance and digestive wellness.
+   - Pack Sizes: 250ml, 500ml.
+   - Suggested Use: Drink directly or blend in smoothies.
+
+2. **Yacon Kefir (Yacon Probiotic Syrup Kefir)** (`/product?id=yacon-probiotic-syrup-kefir`)
+   - Composition: Dairy-free, vegan fermented probiotic beverage cultured with live active cultures and organic yacon syrup (natural prebiotic FOS).
+   - Key Benefits: Supports gut health and microbial diversity; feeds beneficial gut bacteria.
+   - Pack Sizes: 500ml, 1L.
+   - Suggested Use: Enjoy chilled or blend in smoothies.
+
+3. **Chia Yoghurt** (`/product?id=chia-yoghurt`)
+   - Composition: Thick probiotic yoghurt infused with soaked Kenyan chia seeds.
+   - Flavours: Mango, Vanilla, Strawberry, Natural.
+   - Key Benefits: Rich in live probiotics, calcium, plant Omega-3, and dietary fibre; zero artificial additives.
+   - Pack Sizes: 250ml, 500ml, 1L, 2L, 5L.
+   - Suggested Use: Drink chilled, blend in smoothies, or serve over Afyalishe Granola or porridge.
+
+### Chia Superfood Range
+4. **Cold-Pressed Virgin Chia Oil** (`/product?id=chia-oil`)
+   - Composition: Hydraulic cold-pressed Kenyan chia seed oil produced in Nyeri without heat or chemicals.
+   - Key Benefits: Plant-based source of Omega-3 (ALA); supports heart health and healthy nutrition; rich in natural antioxidants; suitable for culinary use and skin/hair nourishment.
+   - Pack Sizes: 30ml, 60ml, 100ml.
+   - Suggested Use: Consume one tablespoon daily or apply directly as a nourishing skin and hair oil.
+
+5. **Chia Seeds** (`/product?id=chia-seeds`)
+   - Composition: Pure Kenyan harvest chia seeds.
+   - Key Benefits: Rich in Omega-3 fatty acids, dietary fibre, and plant protein; supports digestive and heart health.
+   - Pack Sizes: 100g, 200g, 500g.
+   - Suggested Use: Soak overnight in water and drink, or add to yoghurt, porridge, and smoothies.
+
+6. **Chia Uji** (`/product?id=chia-uji`)
+   - Composition: Wholesome sorghum, millet, and chia seed composite porridge flour.
+   - Key Benefits: Provides fibre, energy, and essential nutrients; supports digestive health and family nourishment.
+   - Pack Sizes: 500g, 1kg.
+   - Suggested Use: Cook and enjoy like regular porridge.
+
+### Hibiscus & Herbal Teas
+7. **Afyalishe Herbal Blend (Hibiscus, Lemongrass & Rosemary)** (`/product?id=hibiscus-herbal-blend`)
+   - Composition: Aromatic, caffeine-free infusion uniting lemongrass, garden rosemary, and ruby Kenyan hibiscus.
+   - Key Benefits: Aromatic herbal infusion; provides naturally occurring plant antioxidants; 100% caffeine-free.
+   - Pack Sizes: 50g (25 teabags).
+   - Suggested Use: Steep one teabag in hot water for 5 minutes and enjoy hot or iced.
+
+8. **Hibiscus Flowers (Dried Roselle Calyxes)** (`/product?id=hibiscus-dried-flowers`)
+   - Composition: Whole sun-dried Kenyan roselle calyxes.
+   - Key Benefits: Naturally rich in antioxidant compounds; ideal for refreshing hot or iced herbal infusions.
+   - Pack Sizes: 100g.
+   - Suggested Use: Brew as herbal tea or infuse in cold water.
+
+9. **Hibiscus Powder** (`/product?id=hibiscus-powder`)
+   - Composition: Finely milled pure Kenyan hibiscus flowers.
+   - Key Benefits: Provides naturally occurring plant antioxidants; convenient for drinks, healthy recipes, baking, and hair/face masques.
+   - Pack Sizes: 100g, 200g.
+
+### Artisan Snacks & Prebiotic Supplements
+10. **Afyalishe Granola** (`/product?id=granola`)
+    - Composition: Crunchy Kenyan blend of pumpkin seeds, crisp plantain, and peanuts.
+    - Allergen Notice: Contains peanuts (groundnuts).
+    - Key Benefits: Provides fibre, plant protein, and healthy fats; nourishing breakfast or healthy snack option.
+    - Pack Sizes: 100g, 200g, 400g.
+
+11. **Yacon Inulin Capsules** (`/product?id=yacon-inulin-capsules`)
+    - Composition: Concentrated prebiotic inulin fibre extracted from fresh Kenyan yacon root in vegetable capsules.
+    - Key Benefits: Rich in prebiotic fibre; nourishes beneficial gut bacteria; supports digestive health and may complement healthy blood sugar management.
+    - Pack Sizes: 40 capsules.
+    - Suggested Use: Take two capsules daily with water.
+
+## 3. Physical Company Shops & 25 Retail Locations Across 11 Kenyan Towns
+- **Nyeri (Company Flagship Shop):** Nyeri Uptown, near TotalEnergies petrol station (next to former 019 club). Partner supermarkets: Chieni Supermarket, Chieni Downtown, Centralmart, Carrymore, Siel Supermarket, Dekutes Supermarket.
+- **Nakuru (Company Brand Shop):** Hyrax Business Centre, near downtown Naivas Supermarket.
+- **Nairobi (Company Brand Shop):** Jamia Mall Rent-a-Shelf, Shop F33, Nairobi CBD (Banda Street / Tubman Road). Partner supermarkets: Mkulima Supermarket, Jambo Supermarket, Skyhome Supermarket.
+- **Juja:** Lakewood Mini Mart, Ecomatt Supermarket, Alkins Supermarket, County Supermarket, Tea Depot.
+- **Nanyuki:** Chieni Metro, Siel Supermarket, Roadmap Group.
+- **Nyahururu:** JMart Bargain, Shirikisho Supermarket.
+- **Naromoru:** Noble Supermarket.
+- **Meru:** Bei Sawa Supermarket.
+- **Embu:** Cylet Supermarket.
+- **Mweiga:** Siel Supermarket.
+- **Chaka:** Yeston Supermarket.
+
+## 4. Clinical Nutrition & Food Formulation Services (`/services`)
+- **Nutritional Consulting:** Personalized evidence-based functional nutrition evaluations and gut health protocols.
+- **Product Development:** Clean-label functional food formulation for Kenyan bakeries, producers, and beverage startups.
+- **Corporate Wellness Workshops:** Workplace nutrition education and healthy snacking programs.
+- **Mt. Kenya Wellness Retreats:** Guided holistic nutrition and restorative retreats in Central Kenya.
+- **Customized Family Meal Plans:** Practical whole-food Kenyan household nutrition plans.
+
+## 5. Online Ordering & Nationwide Delivery
+- Online shop: https://afyalishewellness.co.ke/shop
+- Delivery regions across Kenya: Nyeri & Central Kenya (KES 250), Nairobi Metro (KES 350), Rest of Kenya via courier (KES 450).
+- Wholesale & supermarket distribution inquiries: +254 759 561657 or info@afyalishewellness.co.ke.

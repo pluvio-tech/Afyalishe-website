@@ -1,10 +1,47 @@
-# Afyalishe Wellness LTD - Search Spider & Security Policy
+# Afyalishe Wellness LTD — Search & AI Crawler Policy (2026)
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /functions/
-Disallow: /checkout.html?confirmed=
+Disallow: /checkout
+Disallow: /checkout.html
+Disallow: /order-confirmed
+Disallow: /order-confirmed.html
+Disallow: /showcase
+Disallow: /showcase.html
 Disallow: /assets/vendor/
 
-# Canonical Sitemap
+# Citation-Capable AI Search Crawlers (GEO Permitted)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# High-Frequency Non-Citation Scrapers Blocked
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+# Canonical Dynamic XML Sitemap & AI Discovery Manifest
 Sitemap: https://afyalishewellness.co.ke/sitemap.xml

@@ -408,8 +408,10 @@
           const wpImageCandidate = media && (media.source_url || (media.media_details && media.media_details.sizes && media.media_details.sizes.medium_large && media.media_details.sizes.medium_large.source_url));
           const safeWpImage = wpImageCandidate && /^https?:\/\//i.test(wpImageCandidate) ? wpImageCandidate : '';
 
+          const postSlug = post.slug ? String(post.slug).replace(/[^a-zA-Z0-9_-]/g, '') : '';
           return {
-            id: post.slug || `wp-${post.id}`,
+            id: postSlug || `wp-${post.id}`,
+            slug: postSlug,
             wpId: post.id,
             title: titleText,
             date: dateStr,
@@ -417,7 +419,8 @@
             excerpt: excerpt || 'Read this functional nutrition article from Afyalishe Wellness.',
             category: catName,
             image: safeWpImage || pickArticleImage(titleText, idx),
-            link: post.link || this.config.blogUrl,
+            link: postSlug ? `/blog/${encodeURIComponent(postSlug)}` : '/blog',
+            externalWpLink: post.link || this.config.blogUrl,
             isLiveWp: true
           };
         });

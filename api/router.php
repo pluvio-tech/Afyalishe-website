@@ -24,6 +24,19 @@ if (strpos($uriPath, '/api/') === 0) {
     return true;
 }
 
+// 2b. Dynamic XML Sitemap (/sitemap.xml -> sitemap.php)
+if ($uriPath === '/sitemap.xml') {
+    require $docRoot . '/sitemap.php';
+    return true;
+}
+
+// 2c. Modern Server-Rendered Blog Reader (/blog/<slug> -> blog-post.php)
+if (preg_match('#^/blog/([a-zA-Z0-9_-]+)/?$#', $uriPath, $m)) {
+    $_GET['slug'] = $m[1];
+    require $docRoot . '/blog-post.php';
+    return true;
+}
+
 // 3. Vanity redirect
 if (preg_match('#^/shipping-returns/?$#i', $uriPath)) {
     header('Location: /privacy-terms', true, 301);

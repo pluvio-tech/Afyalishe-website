@@ -15,12 +15,16 @@ if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $dist 'api') | Out-Null
 
-# 1. Public HTML pages
+# 1. Public HTML pages & server-rendered PHP SEO/Blog endpoints
 Copy-Item (Join-Path $root '*.html') $dist -Force
+Copy-Item (Join-Path $root 'sitemap.php') $dist -Force
+Copy-Item (Join-Path $root 'blog-post.php') $dist -Force
 
-# 2. Apache .htaccess, robots.txt, and .well-known
+# 2. Apache .htaccess, robots.txt, AI discovery feeds (llms.txt), and .well-known
 Copy-Item (Join-Path $root '.htaccess') $dist -Force
 Copy-Item (Join-Path $root 'robots.txt') $dist -Force
+Copy-Item (Join-Path $root 'llms.txt') $dist -Force
+Copy-Item (Join-Path $root 'llms-full.txt') $dist -Force
 Copy-Item (Join-Path $root '.well-known') (Join-Path $dist '.well-known') -Recurse -Force
 
 # 3. PHP 7.4 API Proxy (exclude dev-only router.php)

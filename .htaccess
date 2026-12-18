@@ -27,14 +27,27 @@ DirectoryIndex index.html
   # 4. Route all /api/* calls to our PHP 7.4 same-origin API proxy
   RewriteRule ^api/(.*)$ api/index.php [QSA,L]
 
-  # 5. Custom vanity redirect
+  # 5. Dynamic XML Sitemap (/sitemap.xml -> sitemap.php)
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+  # 6. Modern Server-Rendered In-Site Blog Reader (/blog/<slug> -> blog-post.php)
+  RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ blog-post.php?slug=$1 [QSA,L]
+
+  # 7. Canonical 301 Redirects: strip redundant .html extensions (avoid duplicate URLs)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(shop|product|checkout|order-confirmed|blog|where-to-buy|about|services|contact|privacy-terms|sitemap)\.html[\s?] [NC]
+  RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+  # 8. Custom vanity redirect
   RewriteRule ^shipping-returns/?$ /privacy-terms [R=301,L]
 
-  # 6. Clean extensionless URL routing for Afyalishe HTML pages
+  # 9. Clean extensionless URL routing for Afyalishe HTML pages
   #    Only rewrites when the request does not match an existing file or directory
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(shop|product|checkout|order-confirmed|blog|where-to-buy|about|services|contact|showcase|privacy-terms)/?$ $1.html [QSA,L]
+  RewriteRule ^(shop|product|checkout|order-confirmed|blog|where-to-buy|about|services|contact|showcase|privacy-terms|sitemap)/?$ $1.html [QSA,L]
 </IfModule>
 
 # Secondary file-access protection for Apache 2.4

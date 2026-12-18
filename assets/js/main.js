@@ -222,12 +222,12 @@ window.AFYALISHE_APP = {
     const posts = (livePosts && livePosts.length) ? livePosts : window.AFYALISHE_STORE.blogPosts.slice(0, 3);
 
     grid.innerHTML = posts.map((post) => {
-      const href = post.link || ((window.AFYALISHE_WC && window.AFYALISHE_WC.config.blogUrl) || 'blog.html');
+      const href = post.link || (post.slug ? `/blog/${encodeURIComponent(post.slug)}` : '/blog');
       const isExternal = /^https?:\/\//i.test(href);
       return `
         <article class="stockist-item-card" style="padding: 18px; cursor: default;">
           <a href="${href}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} style="display: block; overflow: hidden; border-radius: 10px; margin-bottom: 14px; background: #1B2418;">
-            <img src="${post.image}" alt="${post.title}" loading="lazy" style="height: 180px; width: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;">
+            <img src="${post.image}" alt="${post.title}" width="400" height="225" loading="lazy" style="height: 180px; width: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;">
           </a>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
             <span class="category-label">${post.category}</span>
@@ -462,6 +462,59 @@ window.AFYALISHE_APP = {
     const product = window.AFYALISHE_STORE.products.find((p) => p.id === productId) || window.AFYALISHE_STORE.products[0];
     const container = document.getElementById('product-detail-view');
     if (!container) return;
+
+    // Dynamic Product SEO Metadata & 2026 @graph Product JSON-LD
+    const canonicalUrl = `https://afyalishewellness.co.ke/product?id=${encodeURIComponent(product.id)}`;
+    const absImg = /^https?:\/\//i.test(product.image)
+      ? product.image
+      : `https://afyalishewellness.co.ke/${String(product.image || '').replace(/^\/+/, '')}`;
+    document.title = `${product.name} | Afyalishe Wellness Kenya`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && product.description) {
+      metaDesc.setAttribute('content', `${product.name} by Afyalishe Wellness Kenya. ${product.description}`.slice(0, 158));
+    }
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+    let ldEl = document.getElementById('dynamic-product-jsonld');
+    if (!ldEl) {
+      ldEl = document.createElement('script');
+      ldEl.type = 'application/ld+json';
+      ldEl.id = 'dynamic-product-jsonld';
+      document.head.appendChild(ldEl);
+    }
+    ldEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Product',
+          '@id': `${canonicalUrl}#product`,
+          name: product.name,
+          description: product.description,
+          image: [absImg],
+          sku: product.id,
+          brand: { '@type': 'Brand', name: 'Afyalishe Wellness' },
+          offers: {
+            '@type': 'Offer',
+            url: canonicalUrl,
+            priceCurrency: product.currencyCode || 'KES',
+            price: product.priceNumeric || 450,
+            availability: product.isInStock === false
+              ? 'https://schema.org/OutOfStock'
+              : 'https://schema.org/InStock',
+            seller: { '@type': 'Organization', name: 'AFYALISHE WELLNESS LIMITED' }
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumbs`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://afyalishewellness.co.ke/' },
+            { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://afyalishewellness.co.ke/shop' },
+            { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
+          ]
+        }
+      ]
+    });
 
     let sizeChipsHtml = '';
     product.sizes.forEach((s, idx) => {
@@ -936,24 +989,26 @@ window.AFYALISHE_APP = {
 
     let html = '';
     posts.forEach((post) => {
-      const targetUrl = post.link || `https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I read your article "${post.title}" and would like to learn more.`)}`;
-      const ctaLabel = post.link ? 'Read Full Post' : 'Read & Discuss';
+      const targetUrl = post.link || (post.slug ? `/blog/${encodeURIComponent(post.slug)}` : `https://wa.me/${window.AFYALISHE_STORE.whatsappNumber}?text=${encodeURIComponent(`Hello, I read your article "${post.title}" and would like to learn more.`)}`);
+      const isExternal = /^https?:\/\//i.test(targetUrl);
+      const linkAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+      const ctaLabel = post.link || post.slug ? 'Read Article' : 'Read & Discuss';
       html += `
         <article class="stockist-item-card" data-tilt="true" style="padding: 20px; cursor: default;">
-          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 14px; background: #1B2418;">
-            <img src="${post.image}" alt="${post.title}" loading="lazy" style="height: 185px; width: 100%; object-fit: cover; display: block;">
+          <a href="${targetUrl}" ${linkAttrs} style="display: block; border-radius: 8px; overflow: hidden; margin-bottom: 14px; background: #1B2418;">
+            <img src="${post.image}" alt="${post.title}" width="400" height="225" loading="lazy" style="height: 185px; width: 100%; object-fit: cover; display: block;">
           </a>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
             <span class="category-label">${post.category}</span>
             <span style="font-size: 12px; color: var(--color-text-secondary);">${post.readTime}</span>
           </div>
-          <h3 style="font-size: 17px; line-height: 1.35; margin-bottom: 8px;">
-            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">${post.title}</a>
-          </h3>
+          <h2 style="font-size: 17px; line-height: 1.35; margin-bottom: 8px;">
+            <a href="${targetUrl}" ${linkAttrs} style="color: inherit; text-decoration: none;">${post.title}</a>
+          </h2>
           <p style="font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 16px; flex-grow: 1;">${post.excerpt}</p>
           <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
             <span style="font-size: 12px; color: var(--color-text-tertiary);">${post.date}</span>
-            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${ctaLabel}</a>
+            <a href="${targetUrl}" ${linkAttrs} class="btn btn-secondary btn-sm">${ctaLabel}</a>
           </div>
         </article>
       `;

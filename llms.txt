@@ -1,0 +1,38 @@
+# Afyalishe Wellness Limited
+
+> Afyalishe Wellness Limited ("Food as medicine") is a Nyeri, Kenya-based natural functional foods producer crafting 11 additive-free Kenyan superfoods — probiotic yacon beverages, chia yoghurt, cold-pressed virgin chia oil, chia seeds, chia uji, roselle hibiscus herbal teas, yacon inulin capsules, and artisan granola — sold online nationwide and across 3 physical brand shops and 22+ partner supermarkets.
+
+## Core Pages
+
+- [Home](https://afyalishewellness.co.ke/): Brand overview, flagship Kenyan functional foods, and nationwide delivery.
+- [Shop All 11 Functional Foods](https://afyalishewellness.co.ke/shop): Full catalog with KES pricing, pack sizes, ingredients, and online M-Pesa/card/delivery ordering.
+- [Where to Buy (3 Physical Shops & 22+ Supermarkets)](https://afyalishewellness.co.ke/where-to-buy): Interactive map locator for Nyeri Uptown, Nakuru Hyrax, Nairobi Jamia Mall Shop F33, and stockists across 11 Kenyan towns.
+- [Functional Nutrition Journal (Blog)](https://afyalishewellness.co.ke/blog): Evidence-based articles on yacon prebiotics, chia Omega-3 (ALA), live probiotics, and Kenyan functional nutrition.
+- [Nutritional Consulting & Formulation Services](https://afyalishewellness.co.ke/services): Clinical dietary guidance, food product development, corporate wellness workshops, and Mt. Kenya retreats.
+- [About Afyalishe Wellness](https://afyalishewellness.co.ke/about): Our story, clean-label philosophy, and Nyeri production facility.
+- [Contact & Wholesale Inquiries](https://afyalishewellness.co.ke/contact): Direct phone, WhatsApp (+254 759 561657), email (info@afyalishewellness.co.ke), and distributor form.
+- [HTML Sitemap](https://afyalishewellness.co.ke/sitemap): Full categorized index of pages, products, and journal guides.
+
+## Functional Food Product Range (11 Products)
+
+- [Cold-Pressed Virgin Chia Oil](https://afyalishewellness.co.ke/product?id=chia-oil): Plant-based Omega-3 (ALA) oil cold-pressed in Nyeri (30ml, 60ml, 100ml).
+- [Chia Seeds](https://afyalishewellness.co.ke/product?id=chia-seeds): Pure Kenyan harvest rich in Omega-3, fibre, and plant protein (100g, 200g, 500g).
+- [Chia Uji](https://afyalishewellness.co.ke/product?id=chia-uji): Sorghum, millet, and chia seed composite porridge flour (500g, 1kg).
+- [Chia Yoghurt](https://afyalishewellness.co.ke/product?id=chia-yoghurt): Probiotic yoghurt infused with soaked chia seeds in Mango, Vanilla, Strawberry & Natural (250ml–5L).
+- [Yacon Herbal Probiotic Immune Boost](https://afyalishewellness.co.ke/product?id=yacon-probiotic-immune-boost): Fermented Kenyan yacon blended with assorted herbs for gut microbiome balance (250ml, 500ml).
+- [Yacon Kefir (Probiotic Syrup)](https://afyalishewellness.co.ke/product?id=yacon-probiotic-syrup-kefir): Dairy-free vegan fermented probiotic beverage supporting microbial diversity (500ml, 1L).
+- [Yacon Inulin Capsules](https://afyalishewellness.co.ke/product?id=yacon-inulin-capsules): Prebiotic yacon root fibre supporting gut bacteria and healthy blood sugar management (40 capsules).
+- [Afyalishe Herbal Blend (Hibiscus, Lemongrass & Rosemary)](https://afyalishewellness.co.ke/product?id=hibiscus-herbal-blend): Caffeine-free aromatic herbal teabags rich in natural plant antioxidants (50g / 25 teabags).
+- [Hibiscus Flowers](https://afyalishewellness.co.ke/product?id=hibiscus-dried-flowers): Whole sun-dried Kenyan roselle calyxes for refreshing herbal infusions (100g).
+- [Hibiscus Powder](https://afyalishewellness.co.ke/product?id=hibiscus-powder): Finely milled pure hibiscus flowers for drinks, healthy recipes, and beauty masques (100g, 200g).
+- [Afyalishe Granola](https://afyalishewellness.co.ke/product?id=granola): Pumpkin seeds, crisp plantain, and peanuts providing fibre, plant protein, and healthy fats (100g, 200g, 400g; contains peanuts).
+
+## Physical Brand Shops & Official Contact
+
+- **Nyeri Flagship Shop:** Nyeri Uptown, near TotalEnergies petrol station (next to former 019 club), Nyeri, Kenya.
+- **Nakuru Brand Shop:** Hyrax Business Centre, near downtown Naivas Supermarket, Nakuru, Kenya.
+- **Nairobi Brand Shop:** Jamia Mall Rent-a-Shelf, Shop F33, Nairobi CBD (Banda Street / Tubman Road), Kenya.
+- **Head Office & Production:** AFYALISHE WELLNESS LIMITED, P.O. Box 2579-10100, Nyeri, Kenya.
+- **Phone / WhatsApp:** +254 759 561657 | +254 100 901170 | +254 714 915397
+- **Email:** info@afyalishewellness.co.ke
+- **Full Context Feed:** [llms-full.txt](https://afyalishewellness.co.ke/llms-full.txt)
