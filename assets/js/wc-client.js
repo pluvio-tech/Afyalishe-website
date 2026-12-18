@@ -393,7 +393,8 @@
         return posts.map((post, idx) => {
           const media = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0];
           const terms = post._embedded && post._embedded['wp:term'] && post._embedded['wp:term'][0];
-          const catName = terms && terms[0] ? stripHtml(terms[0].name) : 'Wellness Journal';
+          const rawCatName = terms && terms[0] ? stripHtml(terms[0].name) : '';
+          const catName = (rawCatName && rawCatName.toLowerCase() !== 'uncategorized') ? rawCatName : 'Functional Nutrition';
           const dateObj = post.date ? new Date(post.date) : null;
           const dateStr = dateObj && !Number.isNaN(dateObj.getTime())
             ? dateObj.toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' })

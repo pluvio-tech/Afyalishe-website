@@ -269,17 +269,25 @@ if ($post) {
     }
 
     if (!empty($post['_embedded']['wp:term'][0][0]['name'])) {
-        $categoryName = afyalishe_plain_text($post['_embedded']['wp:term'][0][0]['name']);
+        $wpCat = afyalishe_plain_text($post['_embedded']['wp:term'][0][0]['name']);
+        if ($wpCat !== '' && strtolower($wpCat) !== 'uncategorized') {
+            $categoryName = $wpCat;
+        }
     }
     if (!empty($post['_embedded']['author'][0]['name'])) {
         $wpAuthor = afyalishe_plain_text($post['_embedded']['author'][0]['name']);
+        // Strip accidental phone numbers/digits from WordPress display names
+        $wpAuthor = trim((string) preg_replace('/\b\d{6,}\b/', '', $wpAuthor));
+        $wpAuthor = trim((string) preg_replace('/\s+/', ' ', $wpAuthor));
         if ($wpAuthor !== '' && strtolower($wpAuthor) !== 'admin') {
-            $authorName = $wpAuthor;
+            $authorName = $wpAuthor . ' · Afyalishe Editorial';
         }
     }
-    $parts = preg_split('/\s+/', $authorName);
-    if (is_array($parts) && count($parts) >= 2) {
-        $authorInitials = strtoupper(substr($parts[0], 0, 1) . substr($parts[1], 0, 1));
+    $cleanNameParts = preg_split('/\s+/', trim((string) preg_replace('/[^a-zA-Z\s]/', '', $authorName)), -1, PREG_SPLIT_NO_EMPTY);
+    if (is_array($cleanNameParts) && count($cleanNameParts) >= 2) {
+        $authorInitials = strtoupper(substr($cleanNameParts[0], 0, 1) . substr($cleanNameParts[1], 0, 1));
+    } elseif (is_array($cleanNameParts) && count($cleanNameParts) === 1) {
+        $authorInitials = strtoupper(substr($cleanNameParts[0], 0, 2));
     }
 
     $wpMedia = isset($post['_embedded']['wp:featuredmedia'][0]['source_url'])
@@ -310,7 +318,8 @@ if (is_array($recentResp)) {
         $rpImg = ($rpMedia !== '' && preg_match('/^https?:\/\//i', $rpMedia))
             ? preg_replace('/^http:\/\//i', 'https://', $rpMedia)
             : afyalishe_pick_fallback_image($rpTitle);
-        $rpCat = !empty($rp['_embedded']['wp:term'][0][0]['name']) ? afyalishe_plain_text($rp['_embedded']['wp:term'][0][0]['name']) : 'Wellness Journal';
+        $rawRpCat = !empty($rp['_embedded']['wp:term'][0][0]['name']) ? afyalishe_plain_text($rp['_embedded']['wp:term'][0][0]['name']) : '';
+        $rpCat = ($rawRpCat !== '' && strtolower($rawRpCat) !== 'uncategorized') ? $rawRpCat : 'Functional Nutrition';
         $rpDateTs = !empty($rp['date_gmt']) ? strtotime((string) $rp['date_gmt'] . ' UTC') : false;
         $relatedPosts[] = array(
             'slug'     => preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $rp['slug']),
@@ -420,7 +429,7 @@ if (!$isNotFound) {
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css?v=3">
   <link rel="stylesheet" href="/assets/css/pages.css?v=3">
-  <link rel="stylesheet" href="/assets/css/blog-reader.css?v=1">
+  <link rel="stylesheet" href="/assets/css/blog-reader.css?v=2">
   <link rel="stylesheet" href="/assets/css/chatbot-widget.css?v=1">
 </head>
 <body>
@@ -499,7 +508,7 @@ if (!$isNotFound) {
           </header>
 
           <figure class="article-cover">
-            <img src="<?php echo htmlspecialchars($coverImg, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?>" width="1200" height="675" fetchpriority="high">
+            <img src="<?php echo htmlspecialchars($coverImg, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?>" fetchpriority="high">
           </figure>
 
           <div class="article-layout">
